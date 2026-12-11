@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestione Albergo — Progetto OOP completo</title>
+  <meta name="description" content="Documentazione tecnica, OOP, test, etica professionale e presentazione del progetto Gestione Albergo.">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --navy: #10233f;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --green: #16a36a;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --paper: #ffffff;
+      --cloud: #f4f7fb;
+      --line: #dbe4ef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cloud);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 auto 0;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 4vw;
+      background: rgba(16, 35, 63, .94);
+      backdrop-filter: blur(12px);
+      color: white;
+      box-shadow: 0 8px 30px rgba(16,35,63,.12);
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
+    .brand span { color: var(--cyan); }
+    nav { margin-left: auto; display: flex; gap: 4px; }
+    nav a {
+      padding: 8px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .22s ease;
+    }
+    nav a:hover, nav a.active { background: rgba(56,189,248,.16); color: #7dd3fc; }
+    .menu { display: none; border: 0; background: transparent; color: white; font-size: 24px; }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      align-items: center;
+      padding: 110px 7vw 70px;
+      color: white;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(56,189,248,.28), transparent 19%),
+        radial-gradient(circle at 10% 75%, rgba(37,99,235,.28), transparent 24%),
+        linear-gradient(135deg, #0b1930 0%, #18365f 62%, #17618a 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(125,211,252,.18);
+      border-radius: 50%;
+      animation: orbit 14s linear infinite;
+    }
+    .hero::before { right: -80px; top: 130px; }
+    .hero::after { right: 90px; top: 300px; width: 160px; height: 160px; animation-duration: 9s; animation-direction: reverse; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .hero-inner { max-width: 820px; position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border: 1px solid rgba(125,211,252,.5);
+      border-radius: 999px;
+      color: #bae6fd;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; max-width: 760px; font-size: clamp(48px, 7vw, 82px); line-height: 1.02; letter-spacing: -3px; }
+    .hero p { max-width: 680px; margin: 24px 0 30px; color: #d8e8f8; font-size: 19px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(56,189,248,.25); }
+    .button.secondary { background: rgba(255,255,255,.08); color: white; border: 1px solid rgba(255,255,255,.25); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 70px; }
+    section { padding: 58px 0 20px; scroll-margin-top: 68px; }
+    .section-head { margin-bottom: 28px; }
+    .kicker { color: var(--blue); font-size: 13px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; }
+    h2 { margin: 5px 0 12px; font-size: clamp(29px, 4vw, 43px); line-height: 1.12; letter-spacing: -1.4px; }
+    .lead { max-width: 790px; color: var(--muted); font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      grid-column: span 4;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(23,32,51,.06);
+      transition: transform .28s, box-shadow .28s, border-color .28s;
+    }
+    .card:hover { transform: translateY(-7px); border-color: #b6c6da; box-shadow: 0 20px 45px rgba(23,32,51,.11); }
+    .card.wide { grid-column: span 6; }
+    .card.full { grid-column: span 12; }
+    .card h3 { margin: 8px 0 8px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: #eaf2ff;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 19px;
+    }
+    .number {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--blue);
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    .tag {
+      display: inline-block;
+      margin: 4px 5px 4px 0;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf4ff;
+      color: #315f9e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .source-layout {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .file-tabs { display: flex; flex-direction: column; gap: 8px; }
+    .file-tab {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .file-tab:hover, .file-tab:focus-visible, .file-tab.active {
+      border-color: var(--blue);
+      outline: 3px solid rgba(37,99,235,.12);
+      color: var(--blue);
+    }
+    .source-view {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .source-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid #25334a;
+      color: #bfdbfe;
+      font-size: 13px;
+    }
+    .source-view pre {
+      height: 420px;
+      margin: 0;
+      padding: 18px;
+      overflow: auto;
+      color: #dbeafe;
+      font: 13px/1.55 Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    .generator {
+      display: grid;
+      grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+      gap: 18px;
+    }
+    .generator form {
+      display: grid;
+      gap: 12px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+    label { display: grid; gap: 6px; font-size: 13px; font-weight: 800; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #bcc8d7;
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      outline: 3px solid rgba(37,99,235,.12);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .csv-preview {
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .csv-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .status { color: var(--muted); font-size: 13px; }
+    .status.error { color: #b91c1c; }
+    .status.ok { color: #166534; }
+    #csvOutput {
+      width: 100%;
+      min-height: 460px;
+      border: 0;
+      border-radius: 0;
+      padding: 14px;
+      font: 12px/1.55 Consolas, monospace;
+      background: #f8fafc;
+      resize: vertical;
+    }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: step; }
+    .flow-item {
+      position: relative;
+      min-height: 150px;
+      padding: 24px 18px 18px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .flow-item::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 34px; height: 34px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-weight: 900;
+    }
+    .flow-item strong { display: block; margin-bottom: 5px; }
+    .flow-item span { color: var(--muted); font-size: 14px; }
+
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: white; }
+    tr:last-child td { border-bottom: 0; }
+
+    .architecture { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .layer {
+      position: relative;
+      padding: 22px;
+      border-radius: 14px;
+      color: white;
+      overflow: hidden;
+    }
+    .layer::after {
+      content: "";
+      position: absolute;
+      right: -30px; bottom: -55px;
+      width: 130px; height: 130px;
+      border: 18px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .layer:nth-child(1) { background: #1d4ed8; }
+    .layer:nth-child(2) { background: #0f766e; }
+    .layer:nth-child(3) { background: #334155; }
+    .layer h3 { margin: 0 0 8px; }
+    .layer p { margin: 0; color: rgba(255,255,255,.82); }
+
+    .chart-box {
+      grid-column: span 12;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      padding: 26px;
+    }
+    .chart-row { display: grid; grid-template-columns: 190px 1fr 85px; align-items: center; gap: 14px; margin: 18px 0; }
+    .track { height: 24px; border-radius: 999px; background: #edf2f7; overflow: hidden; }
+    .bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width 1.2s cubic-bezier(.2,.75,.25,1);
+    }
+    .bar.green { background: linear-gradient(90deg, #15803d, #22c55e); }
+    .bar.slate { background: linear-gradient(90deg, #475569, #94a3b8); }
+    .bar.amber { background: linear-gradient(90deg, #c2410c, #f59e0b); }
+    .chart-row.visible .bar { width: var(--value); }
+    .metric { text-align: right; font-weight: 900; }
+    .code {
+      border-radius: 12px;
+      background: #0f172a;
+      color: #dbeafe;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    .callout {
+      border-left: 5px solid var(--amber);
+      border-radius: 8px;
+      background: #fff8e9;
+      padding: 18px 20px;
+    }
+    .callout.danger { border-color: var(--rose); background: #fff1f2; }
+    .callout.success { border-color: var(--green); background: #effcf5; }
+    .roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .roadmap div { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .roadmap strong { display: block; color: var(--blue); }
+    .quote {
+      position: relative;
+      padding: 32px 38px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      font-size: 18px;
+      font-style: italic;
+    }
+    .quote::before { content: "“"; position: absolute; left: 12px; top: -20px; color: #93c5fd; font-size: 90px; font-style: normal; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    footer { margin-top: 45px; padding: 38px 28px; background: var(--navy); color: #dbeafe; text-align: center; }
+    footer strong { color: white; }
+
+    @media (max-width: 980px) {
+      nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 4vw; background: var(--navy); flex-wrap: wrap; }
+      nav.open { display: flex; }
+      .menu { display: block; margin-left: auto; }
+      .card { grid-column: span 6; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .architecture { grid-template-columns: 1fr; }
+      .source-layout, .generator { grid-template-columns: 1fr; }
+      .file-tabs { flex-direction: row; flex-wrap: wrap; }
+      .file-tab { flex: 1 1 150px; }
+    }
+    @media (max-width: 650px) {
+      .topbar { height: 60px; }
+      nav { top: 60px; }
+      .hero { min-height: 560px; padding: 95px 24px 50px; }
+      h1 { font-size: 47px; }
+      main { padding: 10px 18px 50px; }
+      section { scroll-margin-top: 60px; }
+      .card, .card.wide { grid-column: span 12; }
+      .flow, .roadmap { grid-template-columns: 1fr; }
+      .chart-row { grid-template-columns: 120px 1fr 60px; gap: 8px; }
+      table { font-size: 13px; }
+      th, td { padding: 9px 7px; }
+    }
+    @media print {
+      .topbar, .hero-actions, .menu { display: none; }
+      body { background: white; }
+      .hero { min-height: 0; padding: 40px; print-color-adjust: exact; }
+      main { max-width: none; }
+      section { padding: 28px 0 10px; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+      .card { break-inside: avoid; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">GESTIONE <span>ALBERGO</span></div>
+    <button class="menu" type="button" aria-label="Apri menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#prodotto">Prodotto</a>
+      <a href="#requisiti">Requisiti</a>
+      <a href="#architettura">Architettura</a>
+      <a href="#codice">Codice</a>
+      <a href="#test">Test</a>
+      <a href="#qualita">Qualità</a>
+      <a href="#etica">Etica</a>
+      <a href="#csv-generator">CSV</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Informatica · Progressivo Esercizi 07</div>
+      <h1>Gestione Albergo</h1>
+      <p>Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.</p>
+      <div class="hero-actions">
+        <a class="button" href="#prodotto">Esplora il progetto</a>
+        <a class="button secondary" href="#codice">Esamina il codice</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="prodotto" class="reveal">
+      <div class="section-head">
+        <div class="kicker">01 · Il prodotto</div>
+        <h2>Una ricerca alberghiera più rapida e controllata</h2>
+        <p class="lead">Un prototipo Java da riga di comando progettato per consultare le disponibilità di più strutture e registrare una prenotazione aggiornando un archivio CSV.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">01</div><h3>Esigenza reale</h3><p>Ridurre tempi di ricerca, incoerenze e rischio di doppie prenotazioni rispetto a elenchi manuali o non strutturati.</p></article>
+        <article class="card"><div class="icon">02</div><h3>Funzionamento</h3><p>L’operatore inserisce tipologia, categoria e preferenze sui servizi; il sistema mostra solo unità <strong>LIBERE</strong> corrispondenti.</p></article>
+        <article class="card"><div class="icon">03</div><h3>Valore</h3><p>Può diventare una base per uniformare le ricerche, limitare gli errori e personalizzare l’offerta delle strutture ricettive.</p></article>
+      </div>
+      <div class="callout success" style="margin-top:18px">
+        <strong>Perimetro corretto:</strong> il progetto è una base didattica funzionante ed estendibile, non un gestionale alberghiero (PMS) pronto per la distribuzione commerciale.
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-head">
+        <div class="kicker">Come si usa</div>
+        <h2>Flusso operativo</h2>
+      </div>
+      <div class="flow">
+        <div class="flow-item"><strong>CSV</strong><span>Il sistema legge camere, stato e servizi dal file UTF-8.</span></div>
+        <div class="flow-item"><strong>Preferenze</strong><span>L’operatore sceglie tipologia, categoria e servizi desiderati.</span></div>
+        <div class="flow-item"><strong>Risultati</strong><span>Vengono mostrati hotel, piano, numero e dotazioni.</span></div>
+        <div class="flow-item"><strong>Scelta</strong><span>L’utente seleziona un numero dall’elenco e conferma i servizi.</span></div>
+        <div class="flow-item"><strong>Prenotazione</strong><span>La camera viene aggiornata da LIBERA a OCCUPATA.</span></div>
+      </div>
+    </section>
+
+    <section id="requisiti" class="reveal">
+      <div class="section-head">
+        <div class="kicker">02 · Analisi dei requisiti</div>
+        <h2>Requisiti funzionali e vincoli architetturali</h2>
+      </div>
+      <div class="grid">
+        <article class="card full">
+          <table>
+            <thead><tr><th>ID</th><th>Denominazione</th><th>Specifica tecnica</th></tr></thead>
+            <tbody>
+              <tr><td><strong>RF1</strong></td><td>Acquisizione dati</td><td>Parsing di <code>database_alberghi.csv</code> con sette colonne.</td></tr>
+              <tr><td><strong>RF2</strong></td><td>Filtraggio</td><td>Solo camere <code>LIBERA</code> conformi a tipologia, categoria e servizi.</td></tr>
+              <tr><td><strong>RF3</strong></td><td>Presentazione</td><td>Struttura, piano, numero camera e servizi in console.</td></tr>
+              <tr><td><strong>RF4</strong></td><td>Prenotazione</td><td>Selezione numerica e aggiornamento persistente da LIBERA a OCCUPATA.</td></tr>
+              <tr><td><strong>RF5</strong></td><td>Validazione</td><td>Ritento per sì/no e indici; rilevamento di record CSV malformati.</td></tr>
+              <tr><td><strong>RF6</strong></td><td>Concorrenza</td><td>Lock inter-processo e verifica aggiornata dello stato prima della scrittura.</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <article class="card"><h3>Integrità e correttezza</h3><p>Esclusione delle camere occupate e riscrittura sicura senza perdita dei record coinvolti.</p></article>
+        <article class="card"><h3>Affidabilità e usabilità</h3><p>Errore esplicito per I/O e formato; prompt comprensibili e correttivi agli errori di digitazione.</p></article>
+        <article class="card"><h3>Manutenibilità e portabilità</h3><p>Separazione interazione/persistenza e implementazione Java con caratteri UTF-8.</p></article>
+      </div>
+    </section>
+
+    <section id="architettura" class="reveal">
+      <div class="section-head">
+        <div class="kicker">03 · Architettura software</div>
+        <h2>Responsabilità separate e dati incapsulati</h2>
+      </div>
+      <div class="architecture">
+        <article class="layer"><h3>GestioneAlbergo</h3><p>Controller/CLI. Coordina input, filtri, selezione e esito.</p></article>
+        <article class="layer"><h3>lettoreDatabase</h3><p>Data Access Layer. Legge, valida, protegge e aggiorna il CSV.</p></article>
+        <article class="layer"><h3>DatiCamera</h3><p>Data Transfer/Value Object. Campi privati final e servizi non modificabili.</p></article>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <article class="card wide">
+          <h3>Principi OOP applicati</h3>
+          <p><span class="tag">Incapsulamento</span><span class="tag">Separazione delle responsabilità</span><span class="tag">Immutabilità dei dati</span></p>
+          <p style="margin-top:12px">I dati della camera sono protetti da getter e campi final; lettura, interazione e scrittura hanno responsabilità distinte.</p>
+        </article>
+        <article class="card wide">
+          <h3>Limiti strutturali attuali</h3>
+          <p>La logica eseguibile è concentrata nel <code>main</code> e in metodi statici. Non sono impiegati ereditarietà o polimorfismo nel flusso principale.</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <strong>Componenti da integrare:</strong> <code>Hotel</code>, <code>Camera</code>, <code>stato</code>, <code>servizi_extra</code> e <code>Assistente</code> sono attualmente separati dalla prenotazione principale e rappresentano predisposizioni per sviluppi futuri.
+      </div>
+      <h3 style="margin-top:28px">Protezione della prenotazione</h3>
+      <div class="code">lock inter-processo
+  → rilettura aggiornata del CSV
+  → verifica stato == LIBERA
+  → riscrittura atomica della riga
+  → rilascio lock / esito all’utente</div>
+    </section>
+
+    <section id="codice" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Esplora il progetto</div>
+        <h2>Il codice, spiegato per file</h2>
+        <p class="lead">Scegli un file per vedere la sua funzione principale nel progetto. L’anteprima può aprire i sorgenti presenti nella stessa cartella quando la pagina viene servita da un sito locale o web.</p>
+      </div>
+      <div class="source-layout">
+        <div class="file-tabs" role="tablist" aria-label="File sorgente">
+          <button class="file-tab active" role="tab" aria-selected="true" data-file="GestioneAlbergo.java" type="button">GestioneAlbergo.java</button>
+          <button class="file-tab" role="tab" aria-selected="false" data-file="lettoreDatabase.java" type="button">lettoreDatabase.java</button>
+          <button class="file-tab" role="tab" aria-selected="false" data-file="Hotel.java" type="button">Hotel.java</button>
+          <button class="file-tab" role="tab" aria-selected="false" data-file="Camera.java" type="button">Camera.java</button>
+          <button class="file-tab" role="tab" aria-selected="false" data-file="Assistente.java" type="button">Assistente.java</button>
+        </div>
+        <article class="source-view">
+          <div class="source-title"><strong id="sourceName">GestioneAlbergo.java</strong><span id="sourceStatus">Sorgente locale</span></div>
+          <pre id="sourceOutput" tabindex="0" aria-label="Contenuto del file sorgente"></pre>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:18px" id="sourceExplanation">
+        <strong>GestioneAlbergo.java:</strong> coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.
+      </div>
+    </section>
+
+    <section id="test" class="reveal">
+      <div class="section-head">
+        <div class="kicker">04 · Verifica sperimentale</div>
+        <h2>Risultati dello stress test</h2>
+        <p class="lead">Le prove sono state effettuate su copie isolate del CSV con JDK 23.0.2.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="number" data-count="100">0</span><h3>scenari funzionali</h3><p>Combinazioni variabili di criteri e input utente.</p></article>
+        <article class="card"><span class="number" data-count="67">0</span><h3>prenotazioni completate</h3><p>Esito positivo in 67 dei 100 scenari.</p></article>
+        <article class="card"><span class="number" data-count="33">0</span><h3>ricerche senza risultati</h3><p>Esito corretto senza camere corrispondenti.</p></article>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="chart-box">
+          <h3>Esiti dei test funzionali</h3>
+          <div class="chart-row"><span>Prenotazioni riuscite</span><div class="track"><div class="bar green" style="--value:67%"></div></div><span class="metric">67%</span></div>
+          <div class="chart-row"><span>Nessuna corrispondenza</span><div class="track"><div class="bar slate" style="--value:33%"></div></div><span class="metric">33%</span></div>
+          <h3 style="margin-top:28px">Prenotazioni concorrenti sulla stessa camera</h3>
+          <div class="chart-row"><span>Prenotazione riuscita</span><div class="track"><div class="bar" style="--value:5%"></div></div><span class="metric">1 / 20</span></div>
+          <div class="chart-row"><span>Richieste rifiutate</span><div class="track"><div class="bar amber" style="--value:95%"></div></div><span class="metric">19 / 20</span></div>
+        </div>
+      </div>
+      <div class="callout success" style="margin-top:18px">
+        <strong>Esito:</strong> 0 eccezioni non gestite nei 100 scenari funzionali. Nel test concorrente una sola camera è stata prenotata e tutte le altre richieste sono state rifiutate.
+      </div>
+      <p style="color:var(--muted)">Perimetro: il test verifica un nodo locale e una contesa immediata. Non copre carichi prolungati, file system condivisi in rete, guasti hardware o modifiche esterne al CSV.</p>
+    </section>
+
+    <section id="qualita" class="reveal">
+      <div class="section-head">
+        <div class="kicker">05 · Qualità e norme</div>
+        <h2>Un quadro tecnico, non una certificazione</h2>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">F</div><h3>Funzionalità</h3><p>Ricerca, filtri, selezione, validazione e aggiornamento dello stato.</p></article>
+        <article class="card"><div class="icon">R</div><h3>Affidabilità</h3><p>Gestione esplicita degli errori e protezione dalla doppia prenotazione.</p></article>
+        <article class="card"><div class="icon">U</div><h3>Usabilità</h3><p>Prompt chiari, messaggi di esito e possibilità di correggere gli input.</p></article>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <article class="card wide">
+          <h3>Riferimenti normativi</h3>
+          <p>ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici. Per una valutazione attuale conviene considerare la famiglia <strong>ISO/IEC 25000 (SQuaRE)</strong>, il modello qualità prodotto <strong>ISO/IEC 25010</strong> e, per prodotti pronti all’uso, <strong>ISO/IEC 25051</strong>, verificando l’edizione vigente sul catalogo ufficiale ISO.</p>
+        </article>
+        <article class="card wide">
+          <h3>Nota di conformità</h3>
+          <p>I test sono verifiche tecniche di prototipazione. Non equivalgono ad audit di sicurezza, valutazione formale di conformità o certificazione di prodotto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="etica" class="reveal">
+      <div class="section-head">
+        <div class="kicker">06 · Educazione civica</div>
+        <h2>Condotta etica, professionale e deontologica</h2>
+      </div>
+      <div class="grid">
+        <article class="card wide"><h3>Trasparenza</h3><p><code>OCCUPATA</code> indica uno stato senza date: non verifica disponibilità per intervalli né crea un impegno contrattuale.</p></article>
+        <article class="card wide"><h3>Privacy e minimizzazione</h3><p>Il flusso attuale usa dati delle camere, non nominativi degli ospiti. Una futura anagrafica richiede minimizzazione, finalità, accessi e conservazione definiti nel rispetto del GDPR.</p></article>
+        <article class="card wide"><h3>Sicurezza dell’archivio</h3><p>Il lock coordina solo istanze Java. Non sostituisce le garanzie ACID di un DBMS e non protegge da modifiche manuali o accessi esterni.</p></article>
+        <article class="card wide"><h3>Credenziali e servizi esterni</h3><p>La classe non integrata <code>Assistente</code> contiene una credenziale da rimuovere dal sorgente, revocare presso il provider e sostituire con una configurazione esterna al repository.</p></article>
+      </div>
+      <div class="callout danger" style="margin-top:18px">
+        <strong>Responsabilità professionale:</strong> i limiti devono essere dichiarati con precisione; la presenza di un lock o di un controllo non può essere presentata come certificazione, conformità normativa o sicurezza completa.
+      </div>
+    </section>
+
+    <section id="csv-generator" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Generatore compatibile</div>
+        <h2>Crea un nuovo database CSV</h2>
+        <p class="lead">Genera un archivio con il formato richiesto dal programma. Google AI Studio è scelto come opzione predefinita; Groq può essere usato come alternativa. La chiave viene letta solo nella sessione del browser e non viene salvata nel documento.</p>
+      </div>
+      <div class="generator">
+        <form id="csvForm">
+          <label>Fornitore API
+            <select id="provider" name="provider">
+              <option value="google">Google AI Studio — Gemini</option>
+              <option value="groq">Groq Cloud</option>
+            </select>
+          </label>
+          <label>API key
+            <input id="apiKey" type="password" autocomplete="off" placeholder="Inserisci la tua chiave gratuita">
+          </label>
+          <div class="form-row">
+            <label>Numero strutture
+              <input id="hotelCount" type="number" min="1" max="20" value="3" required>
+            </label>
+            <label>Camere per struttura
+              <input id="roomCount" type="number" min="1" max="100" value="25" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Piani
+              <input id="floorCount" type="number" min="1" max="20" value="5" required>
+            </label>
+            <label>Percentuale libera
+              <input id="freePercent" type="number" min="0" max="100" value="55" required>
+            </label>
+          </div>
+          <label>Preferenza hotel o configurazione
+            <textarea id="generatorPrompt" placeholder="Esempio: nomi Hotel Roma, Milano e Napoli; più camere Senior Suite con colazione e parcheggio."></textarea>
+          </label>
+          <button class="button" type="submit" id="generateButton">Genera CSV</button>
+        </form>
+        <div class="csv-preview">
+          <div class="csv-toolbar">
+            <span id="csvStatus" class="status">In attesa di dati</span>
+            <button class="button secondary" type="button" id="downloadCsv" disabled>Scarica CSV</button>
+          </div>
+          <textarea id="csvOutput" readonly aria-label="Anteprima CSV" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <strong>Controllo compatibilità:</strong> il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Gestione Albergo</strong><br>
+    Documentazione completa — Informatica · Progressivo Esercizi 07
+  </footer>
+
+  <script>
+    const sourceExplanations = {
+      "GestioneAlbergo.java": "<strong>GestioneAlbergo.java:</strong> coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.",
+      "lettoreDatabase.java": "<strong>lettoreDatabase.java:</strong> legge e valida il CSV, protegge la scrittura con un lock inter-processo e aggiorna lo stato della camera.",
+      "Hotel.java": "<strong>Hotel.java:</strong> rappresenta una struttura con nome, luogo, descrizione e array di camere. Nel flusso attuale non riceve ancora dati dal database.",
+      "Camera.java": "<strong>Camera.java:</strong> modella numero, tipologia, descrizione e categoria della camera. È separata dal valore <code>DatiCamera</code> usato dal CSV.",
+      "Assistente.java": "<strong>Assistente.java:</strong> contiene una demo di chat con un API remoto. Prima dell’uso pubblico va configurata tramite credenziale esterna e non tramite codice sorgente."
+    };
+
+    async function loadSource(fileName) {
+      const output = document.getElementById("sourceOutput");
+      const status = document.getElementById("sourceStatus");
+      document.getElementById("sourceName").textContent = fileName;
+      document.getElementById("sourceExplanation").innerHTML = sourceExplanations[fileName];
+      status.textContent = "Caricamento...";
+      try {
+        const response = await fetch("./" + encodeURIComponent(fileName));
+        if (!response.ok) throw new Error("File non disponibile");
+        output.textContent = await response.text();
+        status.textContent = "Sorgente locale";
+      } catch (error) {
+        status.textContent = "Anteprima descrittiva";
+        output.textContent =
+          "// Il file sorgente viene caricato automaticamente quando la pagina\n" +
+          "// viene pubblicata nella stessa cartella dei file .java.\n\n" +
+          "// File selezionato: " + fileName + "\n\n" +
+          sourceExplanations[fileName].replace(/<[^>]+>/g, "");
+      }
+    }
+
+    document.querySelectorAll(".file-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".file-tab").forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        loadSource(tab.dataset.file);
+      });
+    });
+    loadSource("GestioneAlbergo.java");
+
+    const HEADER = "hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra";
+    const TIPOLOGIE = ["SGL", "DUS", "TPL", "TWN", "DBL", "QUAD", "FAM"];
+    const CATEGORIE = ["Standard", "Superior", "Deluxe", "Junior Suite", "Suite"];
+    const STATI = ["LIBERA", "OCCUPATA"];
+
+    function escapeCsv(value) {
+      const text = String(value);
+      return /[,\"]|\n|\r/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+    }
+
+    function localCsv(hotelCount, roomCount, floorCount, freePercent) {
+      const names = [];
+      const defaultNames = ["Hotel Roma", "Hotel Milano", "Hotel Napoli", "Hotel Firenze"];
+      for (let h = 0; h < hotelCount; h++) {
+        names.push(defaultNames[h] || "Hotel " + (h + 1));
+      }
+      const rows = [HEADER];
+      let seed = hotelCount * 1000 + roomCount * 100 + floorCount;
+      for (let h = 0; h < hotelCount; h++) {
+        for (let r = 1; r <= roomCount; r++) {
+          const floor = floorCount > 1 ? ((r - 1) % floorCount) + 1 : 1;
+          const number = floor * 100 + Math.floor((r - 1) / floorCount) + 1;
+          seed = (seed * 9301 + 49297) % 233280;
+          const tipologia = TIPOLOGIE[Math.floor(seed / 233280 * TIPOLOGIE.length)];
+          seed = (seed * 9301 + 49297) % 233280;
+          const categoria = CATEGORIE[Math.floor(seed / 233280 * CATEGORIE.length)];
+          seed = (seed * 9301 + 49297) % 233280;
+          const stato = seed / 233280 * 100 < freePercent ? "LIBERA" : "OCCUPATA";
+          seed = (seed * 9301 + 49297) % 233280;
+          const choice = seed / 233280;
+          let services = "";
+          if (choice < .22) services = "colazione";
+          else if (choice < .44) services = "parcheggio";
+          else if (choice < .66) services = "colazione;parcheggio";
+          rows.push([
+            escapeCsv(names[h]), floor, number, tipologia, categoria, stato,
+            escapeCsv(services)
+          ].join(","));
+        }
+      }
+      return rows.join("\n");
+    }
+
+    function parseCsvLine(line) {
+      const fields = [];
+      let field = "";
+      let quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+          if (quoted && line[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (char === "," && !quoted) {
+          fields.push(field);
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+      if (quoted) throw new Error("Campo CSV tra virgolette non terminato.");
+      fields.push(field);
+      return fields;
+    }
+
+    function validateCsv(csv) {
+      const text = csv.replace(/^\uFEFF/, "").trim();
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      if (!lines.length) throw new Error("Il risultato è vuoto.");
+      if (lines[0].trim() !== HEADER) throw new Error("Intestazione CSV non valida.");
+      const hotelNumbers = new Set();
+      for (let i = 1; i < lines.length; i++) {
+        const fields = parseCsvLine(lines[i]);
+        if (fields.length !== 7) throw new Error("Riga " + (i + 1) + ": sono richiesti 7 campi.");
+        const [hotel, floor, number, tipologia, categoria, stato, services] = fields.map((v) => v.trim());
+        if (!hotel || !Number.isInteger(Number(floor)) || !Number.isInteger(Number(number))) {
+          throw new Error("Riga " + (i + 1) + ": dati numerici o hotel non validi.");
+        }
+        if (!TIPOLOGIE.includes(tipologia) || !CATEGORIE.includes(categoria) || !STATI.includes(stato)) {
+          throw new Error("Riga " + (i + 1) + ": tipologia, categoria o stato non validi.");
+        }
+        const key = hotel + "|" + number;
+        if (hotelNumbers.has(key)) throw new Error("Riga " + (i + 1) + ": numero camera duplicato per hotel.");
+        hotelNumbers.add(key);
+        if (services) {
+          const allowed = services.split(";").map((item) => item.trim());
+          if (allowed.some((item) => item !== "colazione" && item !== "parcheggio")) {
+            throw new Error("Riga " + (i + 1) + ": servizio extra non valido.");
+          }
+        }
+      }
+      return text;
+    }
+
+    function extractGeneratedCsv(text) {
+      let value = text.trim();
+      value = value.replace(/^```(?:csv|text)?\s*/i, "").replace(/\s*```$/, "").trim();
+      const start = value.indexOf(HEADER);
+      return start >= 0 ? value.slice(start) : value;
+    }
+
+    async function generateWithGoogle(apiKey, prompt) {
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" +
+        encodeURIComponent(apiKey),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: {
+              parts: [{ text: "Rispondi solo con il CSV richiesto, senza markdown, spiegazioni o testo aggiuntivo." }]
+            },
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.2, maxOutputTokens: 12000 }
+          })
+        }
+      );
+      if (!response.ok) throw new Error("Google AI Studio ha restituito HTTP " + response.status);
+      const data = await response.json();
+      const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("") || "";
+      if (!text) throw new Error("Google non ha restituito testo.");
+      return extractGeneratedCsv(text);
+    }
+
+    async function generateWithGroq(apiKey, prompt) {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          temperature: 0.2,
+          max_tokens: 12000,
+          messages: [
+            { role: "system", content: "Rispondi solo con il CSV richiesto, senza markdown, spiegazioni o testo aggiuntivo." },
+            { role: "user", content: prompt }
+          ]
+        })
+      });
+      if (!response.ok) throw new Error("Groq ha restituito HTTP " + response.status);
+      const data = await response.json();
+      const text = data.choices?.[0]?.message?.content || "";
+      if (!text) throw new Error("Groq non ha restituito testo.");
+      return extractGeneratedCsv(text);
+    }
+
+    document.getElementById("csvForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const provider = document.getElementById("provider").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const hotelCount = Math.max(1, Math.min(20, Number(document.getElementById("hotelCount").value)));
+      const roomCount = Math.max(1, Math.min(100, Number(document.getElementById("roomCount").value)));
+      const floorCount = Math.max(1, Math.min(20, Number(document.getElementById("floorCount").value)));
+      const freePercent = Math.max(0, Math.min(100, Number(document.getElementById("freePercent").value)));
+      const preference = document.getElementById("generatorPrompt").value.trim();
+      const status = document.getElementById("csvStatus");
+      const output = document.getElementById("csvOutput");
+      const download = document.getElementById("downloadCsv");
+      const generate = document.getElementById("generateButton");
+
+      const prompt =
+        "Crea esclusivamente un CSV compatibile con il progetto Java Gestione Albergo. " +
+        "Usa la prima riga esatta: " + HEADER + ". " +
+        "Crea " + hotelCount + " strutture, " + roomCount + " camere per struttura e " +
+        floorCount + " piani al massimo. Il piano deve essere un intero da 1 a " + floorCount + ". " +
+        "Il numero_camera deve essere intero. Non usare lo stesso numero_camera per la stessa struttura. " +
+        "Tipologia ammessa: " + TIPOLOGIE.join(", ") + ". " +
+        "Categoria ammessa: " + CATEGORIE.join(", ") + ". " +
+        "Stato ammesso: LIBERA oppure OCCUPATA. Circa " + freePercent + "% delle camere deve essere LIBERA. " +
+        "Servizi extra vuoto oppure colazione, parcheggio o colazione;parcheggio. " +
+        "Hotel, piano, numero_camera, tipologia, categoria, stato e servizi_extra devono essere separati da virgole. " +
+        (preference ? "Preferenze dell’utente: " + preference : "");
+
+      output.value = "";
+      download.disabled = true;
+      generate.disabled = true;
+      status.className = "status";
+      status.textContent = "Generazione in corso...";
+      try {
+        let csv;
+        if (apiKey) {
+          csv = provider === "google"
+            ? await generateWithGoogle(apiKey, prompt)
+            : await generateWithGroq(apiKey, prompt);
+        } else {
+          csv = localCsv(hotelCount, roomCount, floorCount, freePercent);
+        }
+        try {
+          csv = validateCsv(csv);
+          status.className = "status ok";
+          status.textContent = "CSV valido e compatibile";
+        } catch (validationError) {
+          csv = localCsv(hotelCount, roomCount, floorCount, freePercent);
+          csv = validateCsv(csv);
+          status.className = "status";
+          status.textContent = "Risposta AI non valida: creato CSV coerente locale";
+        }
+        output.value = csv;
+        download.disabled = false;
+      } catch (error) {
+        const csv = validateCsv(localCsv(hotelCount, roomCount, floorCount, freePercent));
+        output.value = csv;
+        download.disabled = false;
+        status.className = "status";
+        status.textContent = "API non disponibile: creato CSV locale coerente";
+      } finally {
+        generate.disabled = false;
+      }
+    });
+
+    document.getElementById("downloadCsv").addEventListener("click", () => {
+      const csv = document.getElementById("csvOutput").value;
+      if (!csv) return;
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "database_alberghi.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        entry.target.querySelectorAll("[data-count]").forEach((el) => {
+          const target = Number(el.dataset.count);
+          const duration = 900;
+          const start = performance.now();
+          const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            el.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3)));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    document.querySelectorAll(".chart-row").forEach((el) => observer.observe(el));
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const links = [...document.querySelectorAll("nav a")];
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach((section) => navObserver.observe(section));
+  </script>
+</body>
+</html>

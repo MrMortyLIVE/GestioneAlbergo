@@ -1,0 +1,28 @@
+GESTIONE ALBERGO - CODICE SORGENTE
+
+Requisiti:
+- JDK 11 o superiore installato (javac e java disponibili nel PATH)
+- database_alberghi.csv nella stessa cartella
+- Il progetto e' stato provato con JDK 23.0.2
+
+Avvio su Windows:
+1. Estrai tutti i file ZIP nella stessa cartella.
+2. Verifica che database_alberghi.csv sia accanto ai file Java.
+3. Fai doppio clic su Avvia_Gestione_Albergo.bat.
+
+Avvio da terminale:
+  apri il terminale nella cartella estratta, quindi esegui:
+  javac *.java
+  java GestioneAlbergo
+
+Una prenotazione cambia database_alberghi.csv da LIBERA a OCCUPATA.
+Per provare senza modificare i dati originali, duplica prima il CSV o tutta
+la cartella del progetto.
+
+Assistente.java è un modulo separato dal flusso principale. Se viene usato,
+la chiave Gemini va configurata nella variabile d'ambiente GEMINI_API_KEY.
+Non inserire mai chiavi API nei sorgenti o nel repository.
+
+Il progetto e' un prototipo didattico: non gestisce date, tariffe, pagamenti,
+dati degli ospiti, account o backup e non e' un gestionale alberghiero pronto
+per l'utilizzo commerciale. Non usare dati personali o prenotazioni reali.

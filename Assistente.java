@@ -14,7 +14,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Assistente {
-    private String apiKey = "AQ.Ab8RN6KWzU1SFpQ4ZX1Zq_z5khzbQ3OBO9ANGFIIvxMy6orVmQ";
+    private String apiKey = System.getenv("GEMINI_API_KEY");
 
     public Assistente() {}
 
@@ -31,6 +31,10 @@ public class Assistente {
     }
 
     public void avviaChat(Scanner in) {
+        if (apiKey == null || apiKey.isBlank()) {
+            System.out.println("Imposta la variabile d'ambiente GEMINI_API_KEY per usare l'assistente.");
+            return;
+        }
         HttpClient client = HttpClient.newHttpClient();
         List<String> contenuti = new ArrayList<>();
         System.out.println("Chat Gemini avviata. Scrivi 0 per uscire.");

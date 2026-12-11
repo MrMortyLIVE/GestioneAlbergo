@@ -11,12 +11,13 @@
       --muted: #64748b;
       --navy: #10233f;
       --blue: #2563eb;
-      --cyan: #38bdf8;
+      --cyan: #9bd0cc;
       --green: #16a36a;
       --amber: #d97706;
       --rose: #e11d48;
       --paper: #ffffff;
       --cloud: #f4f7fb;
+      --cloud-rgb: 244,247,251;
       --line: #dbe4ef;
     }
     * { box-sizing: border-box; }
@@ -38,10 +39,12 @@
       align-items: center;
       gap: 20px;
       padding: 0 4vw;
-      background: rgba(16, 35, 63, .94);
-      backdrop-filter: blur(12px);
+      background: rgba(17, 43, 53, .58);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
       color: white;
-      box-shadow: 0 8px 30px rgba(16,35,63,.12);
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 8px 30px rgba(16,35,63,.1);
     }
     .brand { font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
     .brand span { color: var(--cyan); }
@@ -54,11 +57,27 @@
       font-weight: 700;
       transition: .22s ease;
     }
-    nav a:hover, nav a.active { background: rgba(56,189,248,.16); color: #7dd3fc; }
+    nav a:hover, nav a.active { background: rgba(155,208,204,.18); color: #c8eeea; }
     .menu { display: none; border: 0; background: transparent; color: white; font-size: 24px; }
+    .language-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #eef6f4;
+      font-size: 12px;
+    }
+    .language-picker select {
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 7px;
+      padding: 7px 9px;
+      background: rgba(15,38,47,.42);
+      color: white;
+      font: inherit;
+    }
+    .language-picker select:focus-visible { outline: 3px solid #c8eeea; outline-offset: 2px; }
 
     .hero {
-      min-height: 620px;
+      min-height: 670px;
       display: grid;
       align-items: center;
       padding: 110px 7vw 70px;
@@ -66,50 +85,53 @@
       overflow: hidden;
       position: relative;
       background:
-        radial-gradient(circle at 82% 24%, rgba(56,189,248,.28), transparent 19%),
-        radial-gradient(circle at 10% 75%, rgba(37,99,235,.28), transparent 24%),
-        linear-gradient(135deg, #0b1930 0%, #18365f 62%, #17618a 100%);
+        linear-gradient(90deg, rgba(16,35,42,.72) 0%, rgba(24,49,53,.5) 48%, rgba(20,43,48,.2) 100%),
+        url("hotel-resort.jpg") center 52% / cover no-repeat;
+      background-color: #18365f;
     }
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border: 1px solid rgba(125,211,252,.18);
-      border-radius: 50%;
-      animation: orbit 14s linear infinite;
-    }
-    .hero::before { right: -80px; top: 130px; }
-    .hero::after { right: 90px; top: 300px; width: 160px; height: 160px; animation-duration: 9s; animation-direction: reverse; }
-    @keyframes orbit { to { transform: rotate(360deg); } }
     .hero-inner { max-width: 820px; position: relative; z-index: 2; }
+    .hero-credit {
+      position: absolute;
+      right: 22px;
+      bottom: 14px;
+      z-index: 2;
+      color: rgba(255,255,255,.82);
+      font-size: 11px;
+    }
+    .hero-credit a { color: white; }
     .eyebrow {
       display: inline-block;
       margin-bottom: 16px;
       padding: 7px 12px;
-      border: 1px solid rgba(125,211,252,.5);
+      border: 1px solid rgba(200,238,234,.54);
       border-radius: 999px;
-      color: #bae6fd;
+      color: #d3f0ed;
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 1.2px;
       text-transform: uppercase;
     }
     h1 { margin: 0; max-width: 760px; font-size: clamp(48px, 7vw, 82px); line-height: 1.02; letter-spacing: -3px; }
-    .hero p { max-width: 680px; margin: 24px 0 30px; color: #d8e8f8; font-size: 19px; }
+    .hero p { max-width: 680px; margin: 24px 0 30px; color: #edf5f2; font-size: 19px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button {
       display: inline-block;
       padding: 12px 18px;
       border-radius: 10px;
-      background: var(--cyan);
-      color: var(--navy);
+      background: rgba(155,208,204,.88);
+      color: #17343c;
       text-decoration: none;
       font-weight: 800;
-      transition: transform .2s, box-shadow .2s;
+      border: 1px solid rgba(255,255,255,.48);
+      box-shadow: 0 5px 18px rgba(12,35,42,.12);
+      transition: transform .2s, box-shadow .2s, background .2s;
     }
-    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(56,189,248,.25); }
-    .button.secondary { background: rgba(255,255,255,.08); color: white; border: 1px solid rgba(255,255,255,.25); }
+    .button:hover { transform: translateY(-2px); background: rgba(185,224,220,.96); box-shadow: 0 12px 28px rgba(12,35,42,.24); }
+    .button.secondary { background: rgba(24,43,48,.3); color: white; border: 1px solid rgba(255,255,255,.52); backdrop-filter: blur(8px); }
+    .button:focus-visible, nav a:focus-visible {
+      outline: 3px solid #e6faf7;
+      outline-offset: 3px;
+    }
 
     main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 70px; }
     section { padding: 58px 0 20px; scroll-margin-top: 68px; }
@@ -205,6 +227,133 @@
       font: 13px/1.55 Consolas, monospace;
       white-space: pre-wrap;
     }
+    .source-download {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--navy);
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .source-download:hover { background: #edf4ff; }
+    .source-download:focus-visible { outline: 3px solid rgba(37,99,235,.35); outline-offset: 3px; }
+    .simulator {
+      display: grid;
+      grid-template-columns: minmax(270px, .8fr) minmax(0, 1.2fr);
+      gap: 18px;
+    }
+    .csv-input-panel {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+    .csv-input-panel textarea {
+      min-height: 270px;
+      font: 12px/1.5 Consolas, monospace;
+    }
+    .terminal {
+      display: flex;
+      min-height: 470px;
+      max-height: 620px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #233348;
+      border-radius: 13px;
+      background: #101923;
+      color: #e2e8f0;
+      box-shadow: 0 12px 34px rgba(16,35,63,.12);
+    }
+    .terminal-bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid #283749;
+      color: #a7bac9;
+      font-size: 12px;
+    }
+    .terminal-output {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+      font: 13px/1.6 Consolas, monospace;
+    }
+    .terminal-output p { margin: 0; white-space: pre-wrap; }
+    .terminal-output .terminal-error { color: #fca5a5; }
+    .terminal-output .terminal-success { color: #86efac; }
+    .terminal-prompt {
+      display: block;
+      padding: 4px 16px 16px;
+      border: 0;
+      background: transparent;
+      font: 12px/1.6 Consolas, monospace;
+    }
+    .terminal-prompt-label { white-space: pre-wrap; }
+    .terminal-prompt select, .terminal-prompt input {
+      display: inline-block;
+      width: 7ch;
+      min-width: 5ch;
+      padding: 0 3px;
+      border: 0;
+      border-radius: 4px;
+      outline: 0;
+      background: rgba(255,255,255,.09);
+      color: #fff;
+      font: inherit;
+      vertical-align: baseline;
+    }
+    .terminal-prompt button, .terminal-action {
+      border: 1px solid #91c9c4;
+      border-radius: 7px;
+      padding: 9px 13px;
+      background: #9bd0cc;
+      color: #17343c;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .terminal-prompt button:focus-visible, .terminal-action:focus-visible {
+      outline: 3px solid #c8eeea;
+      outline-offset: 2px;
+    }
+    .terminal-action { margin: 4px 8px 8px 0; }
+    .terminal-prompt button { margin-left: 8px; }
+    .closing-photo {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      background: #153341;
+    }
+    .closing-photo::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(var(--cloud-rgb),1) 0%,
+        rgba(var(--cloud-rgb),.72) 13%,
+        rgba(var(--cloud-rgb),0) 38%,
+        rgba(var(--cloud-rgb),0) 80%,
+        rgba(var(--cloud-rgb),.42) 92%,
+        rgba(var(--cloud-rgb),1) 100%
+      );
+    }
+    .closing-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 56%;
+    }
     .generator {
       display: grid;
       grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
@@ -250,6 +399,7 @@
       padding: 10px 12px;
       border-bottom: 1px solid var(--line);
     }
+    .csv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .status { color: var(--muted); font-size: 13px; }
     .status.error { color: #b91c1c; }
     .status.ok { color: #166534; }
@@ -335,6 +485,7 @@
     .bar.amber { background: linear-gradient(90deg, #c2410c, #f59e0b); }
     .chart-row.visible .bar { width: var(--value); }
     .metric { text-align: right; font-weight: 900; }
+    .table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
     .code {
       border-radius: 12px;
       background: #0f172a;
@@ -370,14 +521,226 @@
     footer { margin-top: 45px; padding: 38px 28px; background: var(--navy); color: #dbeafe; text-align: center; }
     footer strong { color: white; }
 
+    @media (max-width: 650px) {
+    :root {
+      --ink: #17313c;
+      --muted: #58707a;
+      --navy: #163d49;
+      --blue: #287c8d;
+      --cyan: #8edbcf;
+      --green: #178866;
+      --amber: #c98231;
+      --rose: #c74c62;
+      --paper: rgba(255,255,255,.56);
+      --cloud: #eaf2f3;
+      --cloud-rgb: 234,242,243;
+      --line: rgba(255,255,255,.72);
+      --glass-fill: rgba(255,255,255,.48);
+      --glass-edge: rgba(255,255,255,.76);
+      --glass-shadow: 0 18px 48px rgba(27,65,78,.11), inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(161,219,211,.34), transparent 34rem),
+        radial-gradient(ellipse at 88% 42%, rgba(180,208,218,.36), transparent 38rem),
+        linear-gradient(145deg, #edf5f4, #e6eef1 52%, #f4f7f6);
+      background-attachment: fixed;
+    }
+    .topbar {
+      inset: 12px 3vw auto;
+      width: 94vw;
+      height: 62px;
+      padding: 0 20px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 22px;
+      background: rgba(20,49,58,.62);
+      box-shadow: 0 14px 38px rgba(14,47,58,.2), inset 0 1px rgba(255,255,255,.2);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+    }
+    .topbar nav a { border-radius: 13px; }
+    .topbar nav a:hover, .topbar nav a.active { background: rgba(222,250,247,.16); }
+    .language-picker select {
+      border-radius: 13px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16,43,48,.58), rgba(22,55,59,.24) 64%, rgba(20,43,48,.06)),
+        url("hotel-resort.jpg") center 52% / cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 840px;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 32px;
+      background: rgba(15,45,51,.24);
+      box-shadow: 0 28px 80px rgba(10,32,40,.16), inset 0 1px rgba(255,255,255,.2);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+    }
+    .button {
+      border-radius: 17px;
+      background: rgba(218,248,241,.76);
+      box-shadow: 0 12px 28px rgba(13,42,49,.16), inset 0 1px rgba(255,255,255,.88);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+    }
+    .button.secondary { background: rgba(20,45,51,.3); }
+    .card, .csv-input-panel, .generator form, .csv-preview, .chart-box,
+    .roadmap div, .source-download, .file-tab, .callout, .quote {
+      border: 1px solid var(--glass-edge);
+      background: var(--glass-fill);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+    }
+    .card, .csv-input-panel, .generator form, .csv-preview, .chart-box { border-radius: 24px; }
+    .card { transition: transform .28s, box-shadow .28s, border-color .28s; }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.94);
+      box-shadow: 0 24px 58px rgba(23,65,79,.16), inset 0 1px 0 rgba(255,255,255,.86);
+    }
+    .icon, .tag, .track { background: rgba(255,255,255,.48); }
+    .icon { border: 1px solid rgba(255,255,255,.72); color: var(--blue); }
+    .tag { color: #286577; border: 1px solid rgba(255,255,255,.66); }
+    .file-tab { border-radius: 15px; }
+    .file-tab:hover, .file-tab:focus-visible, .file-tab.active {
+      border-color: rgba(48,134,148,.58);
+      outline-color: rgba(69,160,169,.18);
+      color: #176a7b;
+    }
+    .source-view, .code, .terminal {
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 24px;
+      box-shadow: 0 22px 58px rgba(16,48,59,.18), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+    .source-view { background: rgba(17,35,47,.88); }
+    .terminal {
+      border-color: rgba(255,255,255,.32);
+      background: rgba(20,39,47,.74);
+      box-shadow: 0 24px 60px rgba(18,55,66,.2), inset 0 1px rgba(255,255,255,.22);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+    }
+    .terminal-bar {
+      border-bottom-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+    }
+    .terminal-output { color: #effbf9; }
+    .terminal-prompt input:focus-visible {
+      outline: 1px solid rgba(171,239,225,.9);
+      background: rgba(255,255,255,.16);
+    }
+    .terminal-prompt button, .terminal-action {
+      border-radius: 14px;
+      border-color: rgba(255,255,255,.7);
+      background: rgba(210,247,239,.8);
+      box-shadow: 0 8px 20px rgba(8,33,40,.16), inset 0 1px rgba(255,255,255,.9);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+    }
+    input, select, textarea {
+      border-color: rgba(91,129,140,.28);
+      border-radius: 14px;
+      background: rgba(255,255,255,.54);
+      box-shadow: inset 0 1px 2px rgba(30,65,75,.04);
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(40,124,141,.62);
+      outline: 3px solid rgba(79,170,178,.16);
+    }
+    .csv-preview { background: rgba(255,255,255,.48); }
+    .csv-toolbar { border-bottom-color: rgba(255,255,255,.78); }
+    #csvOutput { background: rgba(245,252,251,.48); }
+    .callout { border-left-width: 4px; border-radius: 18px; }
+    .callout.danger { background: rgba(255,237,239,.54); }
+    .callout.success { background: rgba(229,250,239,.55); }
+    .quote { border-radius: 28px; }
+    .closing-photo {
+      min-height: 360px;
+      margin: 24px 3vw 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(20,54,66,.18), inset 0 1px rgba(255,255,255,.72);
+    }
+    .closing-photo img { object-position: center 57%; }
+    .csv-actions { gap: 8px; }
+    .csv-actions .button { margin: 0; padding: 10px 13px; }
+
+    @supports not ((backdrop-filter: blur(1px))) {
+      .card, .csv-input-panel, .generator form, .csv-preview, .chart-box,
+      .roadmap div, .source-download, .file-tab, .callout, .quote {
+        background: rgba(255,255,255,.94);
+      }
+    }
+    }
+
+    .terminal {
+      border: 1px solid #303030;
+      border-radius: 8px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      box-shadow: 0 12px 34px rgba(16,35,63,.12);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 38px;
+      padding: 0 12px;
+      border-bottom: 1px solid #333;
+      background: #252526;
+      color: #ccc;
+      font: 10px/1.2 "Segoe UI", Arial, sans-serif;
+    }
+    .terminal-tabs, .terminal-shell-name {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      white-space: nowrap;
+    }
+    .terminal-tabs { overflow: hidden; }
+    .terminal-tabs span { padding: 13px 0 10px; color: #9da2a6; }
+    .terminal-tabs span.active { border-bottom: 1px solid #007acc; color: #fff; }
+    .terminal-shell-name { gap: 10px; color: #c5c5c5; }
+    .terminal-output { color: #d4d4d4; }
+    .terminal-output .terminal-command { color: #569cd6; }
+    .terminal-output .terminal-shell-prompt { color: #569cd6; }
+    .terminal-prompt input {
+      background: transparent;
+      color: #d4d4d4;
+      caret-color: #fff;
+    }
+    .terminal-prompt input:focus-visible {
+      outline: none;
+      background: transparent;
+    }
+    .terminal-action { border-radius: 7px; }
+
     @media (max-width: 980px) {
       nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 4vw; background: var(--navy); flex-wrap: wrap; }
-      nav.open { display: flex; }
+      nav.open {
+        display: flex;
+        background: rgba(17,43,53,.76);
+        backdrop-filter: blur(16px) saturate(125%);
+        -webkit-backdrop-filter: blur(16px) saturate(125%);
+      }
       .menu { display: block; margin-left: auto; }
       .card { grid-column: span 6; }
       .flow { grid-template-columns: repeat(2, 1fr); }
       .architecture { grid-template-columns: 1fr; }
       .source-layout, .generator { grid-template-columns: 1fr; }
+      .simulator { grid-template-columns: 1fr; }
       .file-tabs { flex-direction: row; flex-wrap: wrap; }
       .file-tab { flex: 1 1 150px; }
     }
@@ -388,9 +751,34 @@
       h1 { font-size: 47px; }
       main { padding: 10px 18px 50px; }
       section { scroll-margin-top: 60px; }
-      .card, .card.wide { grid-column: span 12; }
+      .grid { grid-template-columns: minmax(0,1fr); }
+      .card, .card.wide, .card.full { grid-column: 1; min-width: 0; }
       .flow, .roadmap { grid-template-columns: 1fr; }
+      .simulator { grid-template-columns: minmax(0,1fr); }
+      .csv-input-panel, .terminal { min-width: 0; }
+      .csv-input-panel > * { min-width: 0; max-width: 100%; }
+      .csv-input-panel code { overflow-wrap: anywhere; }
+      .csv-input-panel small { overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      .table-scroll table { min-width: 560px; }
       .chart-row { grid-template-columns: 120px 1fr 60px; gap: 8px; }
+      .language-picker { margin-left: auto; }
+      .language-picker label { display: none; }
+      .language-picker select { max-width: 108px; }
+      .topbar { inset: 8px 3vw auto; width: 94vw; padding: 0 12px; }
+      .topbar { gap: 8px; padding: 0 8px; }
+      .brand { font-size: 12px; letter-spacing: 0; }
+      .menu { flex: 0 0 auto; padding: 0; font-size: 20px; }
+      .language-picker { flex: 0 0 auto; gap: 0; }
+      .language-picker select { width: 72px; min-width: 72px; padding: 5px 4px; }
+      .hero-inner { padding: 24px; border-radius: 24px; }
+      .closing-photo { min-height: 260px; margin-right: 18px; margin-left: 18px; }
+      .terminal-bar { gap: 10px; padding: 0 8px; }
+      .terminal-tabs { flex: 1 1 auto; min-width: 0; gap: 6px; }
+      .terminal-tabs span:not(.active) { display: none; }
+      .terminal-tabs span { font-size: 9px; }
+      .terminal-shell-name { flex: 0 0 auto; gap: 6px; }
+      .csv-input-panel .status { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
       table { font-size: 13px; }
       th, td { padding: 9px 7px; }
     }
@@ -423,11 +811,21 @@
       <a href="#requisiti">Requisiti</a>
       <a href="#architettura">Architettura</a>
       <a href="#codice">Codice</a>
+      <a href="#simulatore">Simulatore</a>
       <a href="#test">Test</a>
       <a href="#qualita">Qualità</a>
       <a href="#etica">Etica</a>
+      <a href="#pubblicazione">Pubblicazione</a>
       <a href="#csv-generator">CSV</a>
     </nav>
+    <div class="language-picker">
+      <label for="siteLanguage">Lingua</label>
+      <select id="siteLanguage" aria-label="Seleziona lingua">
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
   </header>
 
   <div class="hero">
@@ -473,6 +871,32 @@
       </div>
     </section>
 
+    <section id="limiti" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Perimetro d’uso</div>
+        <h2>Limiti attuali del progetto</h2>
+        <p class="lead">È un prototipo didattico da provare con dati di esempio. Pubblicare il sito non trasforma il programma in un servizio di prenotazione pronto per hotel o clienti reali.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Prenotazione dimostrativa</h3>
+          <p>Il programma cambia nel CSV lo stato di una camera da LIBERA a OCCUPATA. Non gestisce date di soggiorno, disponibilità per intervallo, tariffe, pagamenti, cancellazioni o conferme contrattuali.</p>
+        </article>
+        <article class="card">
+          <h3>Archivio e accessi</h3>
+          <p>Il CSV è un archivio locale, senza account, ruoli, audit trail, backup automatici o ripristino. Non inserire nominativi, contatti o altri dati personali reali: non sono necessari al flusso attuale.</p>
+        </article>
+        <article class="card">
+          <h3>Concorrenza e infrastruttura</h3>
+          <p>Il lock coordina istanze Java compatibili sullo stesso archivio locale; non offre garanzie per cartelle di rete o sistemi distribuiti. I test riportati non certificano carichi prolungati, alta disponibilità o recupero da guasti.</p>
+        </article>
+        <article class="card">
+          <h3>Generatore con servizi AI</h3>
+          <p>Se scegli un provider AI, la richiesta e la chiave inserita vengono inviate dal browser al provider selezionato. Usa solo una tua chiave, non condividerla e non includere dati personali o riservati nel prompt; consulta le condizioni e le informative del provider.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="requisiti" class="reveal">
       <div class="section-head">
         <div class="kicker">02 · Analisi dei requisiti</div>
@@ -480,17 +904,19 @@
       </div>
       <div class="grid">
         <article class="card full">
-          <table>
-            <thead><tr><th>ID</th><th>Denominazione</th><th>Specifica tecnica</th></tr></thead>
-            <tbody>
-              <tr><td><strong>RF1</strong></td><td>Acquisizione dati</td><td>Parsing di <code>database_alberghi.csv</code> con sette colonne.</td></tr>
-              <tr><td><strong>RF2</strong></td><td>Filtraggio</td><td>Solo camere <code>LIBERA</code> conformi a tipologia, categoria e servizi.</td></tr>
-              <tr><td><strong>RF3</strong></td><td>Presentazione</td><td>Struttura, piano, numero camera e servizi in console.</td></tr>
-              <tr><td><strong>RF4</strong></td><td>Prenotazione</td><td>Selezione numerica e aggiornamento persistente da LIBERA a OCCUPATA.</td></tr>
-              <tr><td><strong>RF5</strong></td><td>Validazione</td><td>Ritento per sì/no e indici; rilevamento di record CSV malformati.</td></tr>
-              <tr><td><strong>RF6</strong></td><td>Concorrenza</td><td>Lock inter-processo e verifica aggiornata dello stato prima della scrittura.</td></tr>
-            </tbody>
-          </table>
+          <div class="table-scroll" role="region" aria-label="Requisiti funzionali" tabindex="0">
+            <table>
+              <thead><tr><th>ID</th><th>Denominazione</th><th>Specifica tecnica</th></tr></thead>
+              <tbody>
+                <tr><td><strong>RF1</strong></td><td>Acquisizione dati</td><td>Parsing di <code>database_alberghi.csv</code> con sette colonne.</td></tr>
+                <tr><td><strong>RF2</strong></td><td>Filtraggio</td><td>Solo camere <code>LIBERA</code> conformi a tipologia, categoria e servizi.</td></tr>
+                <tr><td><strong>RF3</strong></td><td>Presentazione</td><td>Struttura, piano, numero camera e servizi in console.</td></tr>
+                <tr><td><strong>RF4</strong></td><td>Prenotazione</td><td>Selezione numerica e aggiornamento persistente da LIBERA a OCCUPATA.</td></tr>
+                <tr><td><strong>RF5</strong></td><td>Validazione</td><td>Ritento per sì/no e indici; rilevamento di record CSV malformati.</td></tr>
+                <tr><td><strong>RF6</strong></td><td>Concorrenza</td><td>Lock inter-processo e verifica aggiornata dello stato prima della scrittura.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </article>
       </div>
       <div class="grid" style="margin-top:18px">
@@ -554,6 +980,55 @@
       <div class="callout" style="margin-top:18px" id="sourceExplanation">
         <strong>GestioneAlbergo.java:</strong> coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.
       </div>
+      <a class="source-download" href="Gestione_Albergo_Sorgenti.zip" download>Scarica i sorgenti Java <span aria-hidden="true">↓</span></a>
+      <p class="status">Archivio ZIP con sorgenti, CSV di esempio e avvio Windows. Richiede un JDK (non basta il solo JRE).</p>
+      <article class="card" style="margin-top:18px">
+        <h3>Avvia il programma sul tuo computer</h3>
+        <ol>
+          <li>Scarica ed estrai tutto lo ZIP in una cartella. Tieni <code>database_alberghi.csv</code> accanto ai file Java.</li>
+          <li>Installa un JDK 11 o successivo e verifica che java e javac siano disponibili nel terminale. Il progetto è stato provato con JDK 23.0.2.</li>
+          <li>Apri PowerShell nella cartella estratta e compila con <code>javac *.java</code>.</li>
+          <li>Avvia con <code>java GestioneAlbergo</code>. Su Windows puoi anche eseguire <code>Avvia_Gestione_Albergo.bat</code>.</li>
+        </ol>
+        <p><strong>Attenzione:</strong> una prenotazione modifica il CSV nella cartella di esecuzione. Per fare prove, duplica prima la cartella o il file.</p>
+      </article>
+    </section>
+
+    <section id="simulatore" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Prova interattiva</div>
+        <h2>Simula il terminale del programma</h2>
+        <p class="lead">Usa il CSV di esempio, incolla il tuo archivio oppure importane uno. La simulazione gira nel browser e non modifica il file originale.</p>
+      </div>
+      <div class="simulator">
+        <div class="csv-input-panel">
+          <label for="simCsvInput">Archivio CSV da provare</label>
+          <textarea id="simCsvInput" spellcheck="false" aria-describedby="csvFormatHelp"></textarea>
+          <small id="csvFormatHelp">Intestazione richiesta: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra</small>
+          <label for="simCsvFile">Importa un file CSV</label>
+          <input id="simCsvFile" type="file" accept=".csv,text/csv">
+          <button type="button" class="terminal-action" id="useSampleCsv">Ripristina esempio</button>
+          <span id="simCsvStatus" class="status" role="status">CSV di esempio pronto</span>
+        </div>
+        <div class="terminal" aria-label="Simulatore interattivo del terminale">
+          <div class="terminal-bar">
+            <div class="terminal-tabs" aria-label="Pannelli del terminale">
+              <span>PROBLEMS</span>
+              <span>OUTPUT</span>
+              <span class="active" aria-current="page">TERMINAL</span>
+              <span>DEBUG CONSOLE</span>
+            </div>
+            <div class="terminal-shell-name"><span id="terminalShellName">PowerShell</span><span aria-hidden="true">⌄</span><span aria-hidden="true">+</span></div>
+          </div>
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+            <p>Premi “Avvia simulazione” per iniziare la ricerca guidata.</p>
+          </div>
+          <div class="terminal-prompt" id="terminalPrompt">
+            <button type="button" id="startSimulation">Avvia simulazione</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" style="margin-top:12px">La finestra riproduce i prompt del programma; nel browser la simulazione è eseguita in JavaScript e non modifica il CSV originale.</p>
     </section>
 
     <section id="test" class="reveal">
@@ -596,11 +1071,52 @@
       <div class="grid" style="margin-top:18px">
         <article class="card wide">
           <h3>Riferimenti normativi</h3>
-          <p>ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici. Per una valutazione attuale conviene considerare la famiglia <strong>ISO/IEC 25000 (SQuaRE)</strong>, il modello qualità prodotto <strong>ISO/IEC 25010</strong> e, per prodotti pronti all’uso, <strong>ISO/IEC 25051</strong>, verificando l’edizione vigente sul catalogo ufficiale ISO.</p>
+          <ul>
+            <li><a href="https://www.iso.org/standard/78176.html" target="_blank" rel="noopener noreferrer">ISO/IEC 25010:2023</a>: modello per valutare la qualità del prodotto software; è un riferimento per l’analisi, non una certificazione automatica.</li>
+            <li><a href="https://www.iso.org/standards.html" target="_blank" rel="noopener noreferrer">ISO/IEC 25051</a>: requisiti e prove per prodotti software pronti all’uso. Verificare nel catalogo ISO l’edizione applicabile e se il perimetro del prodotto rientra nello standard.</li>
+            <li><a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">ISO/IEC 27001:2022</a>: requisiti per un sistema di gestione della sicurezza delle informazioni di un’organizzazione; non è un obbligo generale né una certificazione del singolo sito.</li>
+            <li>ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici: non dichiarare conformità attuale sulla loro sola base. Consultare il catalogo ufficiale per edizioni, revisioni e stato.</li>
+          </ul>
         </article>
         <article class="card wide">
           <h3>Nota di conformità</h3>
           <p>I test sono verifiche tecniche di prototipazione. Non equivalgono ad audit di sicurezza, valutazione formale di conformità o certificazione di prodotto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pubblicazione" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Prima della messa online</div>
+        <h2>Checklist per una pubblicazione responsabile</h2>
+        <p class="lead">Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Diritti e responsabilità</h3>
+          <p>Definisci titolare, contatto, scopo del sito e licenza del codice prima di distribuire i sorgenti. Verifica e documenta i diritti d’uso di fotografie, font e altri materiali; se la licenza delle immagini locali non è chiara, sostituiscile con contenuti originali o con licenza verificata.</p>
+        </article>
+        <article class="card">
+          <h3>Privacy e servizi esterni</h3>
+          <p>Il flusso di prenotazione d’esempio non richiede dati degli ospiti. Se abiliti il generatore AI, descrivi chiaramente quali dati e credenziali sono inviati a Google o Groq e consulta le loro condizioni. Se raccogli dati personali, valuta GDPR, basi giuridiche, informativa, conservazione e fornitori; chiedi una verifica professionale.</p>
+        </article>
+        <article class="card">
+          <h3>Sicurezza delle chiavi</h3>
+          <p>La pagina statica non può custodire una chiave condivisa di servizio: non inserirla nel JavaScript, nell’HTML, nello ZIP o nel repository. L’uso attuale richiede che la persona inserisca la propria chiave nel browser. Per offrire un servizio condiviso serve un backend protetto, con controlli di accesso, limiti d’uso e gestione delle credenziali.</p>
+        </article>
+        <article class="card">
+          <h3>Accessibilità e test</h3>
+          <p>Usa <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a> come riferimento e verifica tastiera, focus, contrasto, zoom, lettori di schermo e movimento ridotto. Prova download, link, simulatore e layout sulla versione effettivamente ospitata; l’applicabilità di obblighi come l’European Accessibility Act dipende dal servizio e dal soggetto.</p>
+        </article>
+        <article class="card full">
+          <h3>Controlli tecnici prima del rilascio</h3>
+          <ul>
+            <li>Pubblica tramite hosting HTTPS; controlla che HTML, immagini e ZIP si carichino con i percorsi relativi previsti.</li>
+            <li>Verifica i link e i download dal dominio pubblico, non soltanto aprendo il file in locale.</li>
+            <li>Distribuisci solo CSV sintetici e necessari. Escludi chiavi, dati personali, file temporanei e artefatti di compilazione non richiesti.</li>
+            <li>Ripeti test funzionali, accessibilità e responsive dopo ogni aggiornamento; conserva una copia del rilascio e un modo per ripristinarla.</li>
+            <li>Prima di una reale attività commerciale, definisci licenza, informativa privacy, termini e contatti con professionisti competenti per il tuo caso e la tua giurisdizione.</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -614,7 +1130,7 @@
         <article class="card wide"><h3>Trasparenza</h3><p><code>OCCUPATA</code> indica uno stato senza date: non verifica disponibilità per intervalli né crea un impegno contrattuale.</p></article>
         <article class="card wide"><h3>Privacy e minimizzazione</h3><p>Il flusso attuale usa dati delle camere, non nominativi degli ospiti. Una futura anagrafica richiede minimizzazione, finalità, accessi e conservazione definiti nel rispetto del GDPR.</p></article>
         <article class="card wide"><h3>Sicurezza dell’archivio</h3><p>Il lock coordina solo istanze Java. Non sostituisce le garanzie ACID di un DBMS e non protegge da modifiche manuali o accessi esterni.</p></article>
-        <article class="card wide"><h3>Credenziali e servizi esterni</h3><p>La classe non integrata <code>Assistente</code> contiene una credenziale da rimuovere dal sorgente, revocare presso il provider e sostituire con una configurazione esterna al repository.</p></article>
+        <article class="card wide"><h3>Credenziali e servizi esterni</h3><p>La classe non integrata <code>Assistente</code> legge la chiave dalla variabile d’ambiente <code>GEMINI_API_KEY</code>. Se una chiave è stata condivisa in precedenza, revocala e generane una nuova.</p></article>
       </div>
       <div class="callout danger" style="margin-top:18px">
         <strong>Responsabilità professionale:</strong> i limiti devono essere dichiarati con precisione; la presenza di un lock o di un controllo non può essere presentata come certificazione, conformità normativa o sicurezza completa.
@@ -625,7 +1141,7 @@
       <div class="section-head">
         <div class="kicker">Generatore compatibile</div>
         <h2>Crea un nuovo database CSV</h2>
-        <p class="lead">Genera un archivio con il formato richiesto dal programma. Google AI Studio è scelto come opzione predefinita; Groq può essere usato come alternativa. La chiave viene letta solo nella sessione del browser e non viene salvata nel documento.</p>
+        <p class="lead">Genera un archivio con il formato richiesto dal programma. Senza una chiave API il CSV viene creato localmente; con una chiave puoi usare Google AI Studio o Groq. La chiave resta nella sessione del browser e non viene salvata nel documento.</p>
       </div>
       <div class="generator">
         <form id="csvForm">
@@ -662,7 +1178,10 @@
         <div class="csv-preview">
           <div class="csv-toolbar">
             <span id="csvStatus" class="status">In attesa di dati</span>
-            <button class="button secondary" type="button" id="downloadCsv" disabled>Scarica CSV</button>
+            <div class="csv-actions">
+              <button class="button secondary" type="button" id="useGeneratedCsv" disabled>Usa nel simulatore</button>
+              <button class="button secondary" type="button" id="downloadCsv" disabled>Scarica CSV</button>
+            </div>
           </div>
           <textarea id="csvOutput" readonly aria-label="Anteprima CSV" spellcheck="false"></textarea>
         </div>
@@ -674,12 +1193,850 @@
 
   </main>
 
-  <footer>
-    <strong>Gestione Albergo</strong><br>
-    Documentazione completa — Informatica · Progressivo Esercizi 07
-  </footer>
+  <div class="closing-photo" role="img" aria-label="Piscina e hotel illuminato al crepuscolo">
+    <img src="hotel-footer.jpg" alt="">
+  </div>
 
   <script>
+    const localeText = {
+      en: {
+        "Gestione Albergo — Progetto OOP completo": "Hotel Management — Complete OOP Project",
+        "Prodotto": "Overview", "Requisiti": "Requirements", "Architettura": "Architecture",
+        "Codice": "Source", "Simulatore": "Try it", "Test": "Testing", "Qualità": "Quality",
+        "Etica": "Ethics", "Pubblicazione": "Publishing", "CSV": "CSV",
+        "Lingua": "Language", "Seleziona lingua": "Select language",
+        "Informatica · Progressivo Esercizi 07": "Computing · Exercise 07",
+        "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Project documentation for the Java application: requirements, OOP architecture, stress testing, software quality and professional responsibility.",
+        "Esplora il progetto": "Explore the project", "Esamina il codice": "Browse the source",
+        "01 · Il prodotto": "01 · Overview", "Una ricerca alberghiera più rapida e controllata": "A faster, more controlled room search",
+        "Un prototipo Java da riga di comando progettato per consultare le disponibilità di più strutture e registrare una prenotazione aggiornando un archivio CSV.": "A Java command-line prototype for checking rooms across several hotels and recording a booking in a CSV file.",
+        "Esigenza reale": "The need", "Ridurre tempi di ricerca, incoerenze e rischio di doppie prenotazioni rispetto a elenchi manuali o non strutturati.": "Reduce search time, inconsistent records and duplicate-booking risk compared with manual lists.",
+        "Funzionamento": "How it works", "L’operatore inserisce tipologia, categoria e preferenze sui servizi; il sistema mostra solo unità": "The operator enters room type, category and service preferences; the system shows only",
+        "corrispondenti.": "matching rooms.", "Valore": "The benefit",
+        "Può diventare una base per uniformare le ricerche, limitare gli errori e personalizzare l’offerta delle strutture ricettive.": "It provides a starting point for consistent searches, fewer selection errors and hotel-specific configuration.",
+        "Perimetro corretto:": "Current scope:", "il progetto è una base didattica funzionante ed estendibile, non un gestionale alberghiero (PMS) pronto per la distribuzione commerciale.": "This is a working educational prototype, not a property-management system ready for commercial use.",
+        "Come si usa": "How to use it", "Flusso operativo": "Workflow",
+        "Il sistema legge camere, stato e servizi dal file UTF-8.": "The application reads rooms, availability and services from a UTF-8 file.",
+        "Preferenze": "Preferences", "L’operatore sceglie tipologia, categoria e servizi desiderati.": "The operator selects a room type, category and desired services.",
+        "Risultati": "Results", "Vengono mostrati hotel, piano, numero e dotazioni.": "The hotel, floor, room number and services are displayed.",
+        "Scelta": "Selection", "L’utente seleziona un numero dall’elenco e conferma i servizi.": "The user chooses a result and confirms whether to use its services.",
+        "Prenotazione": "Booking", "La camera viene aggiornata da LIBERA a OCCUPATA.": "The room status changes from LIBERA to OCCUPATA.",
+        "Perimetro d’uso": "Scope of use", "Limiti attuali del progetto": "Current project limits",
+        "È un prototipo didattico da provare con dati di esempio. Pubblicare il sito non trasforma il programma in un servizio di prenotazione pronto per hotel o clienti reali.": "This is an educational prototype intended for sample data. Publishing the website does not make the program a booking service ready for real hotels or customers.",
+        "Prenotazione dimostrativa": "Demonstration booking",
+        "Il programma cambia nel CSV lo stato di una camera da LIBERA a OCCUPATA. Non gestisce date di soggiorno, disponibilità per intervallo, tariffe, pagamenti, cancellazioni o conferme contrattuali.": "The program changes a room's CSV status from LIBERA to OCCUPATA. It does not handle stay dates, availability by date range, rates, payments, cancellations or contractual confirmations.",
+        "Archivio e accessi": "Data file and access",
+        "Il CSV è un archivio locale, senza account, ruoli, audit trail, backup automatici o ripristino. Non inserire nominativi, contatti o altri dati personali reali: non sono necessari al flusso attuale.": "The CSV is a local data file without accounts, roles, audit trail, automatic backups or recovery. Do not enter real names, contact details or other personal data; they are not needed for the current workflow.",
+        "Concorrenza e infrastruttura": "Concurrency and infrastructure",
+        "Il lock coordina istanze Java compatibili sullo stesso archivio locale; non offre garanzie per cartelle di rete o sistemi distribuiti. I test riportati non certificano carichi prolungati, alta disponibilità o recupero da guasti.": "The lock coordinates compatible Java instances using the same local file; it does not guarantee safe operation on network folders or distributed systems. The reported tests do not certify sustained loads, high availability or failure recovery.",
+        "Generatore con servizi AI": "AI-assisted generator",
+        "Se scegli un provider AI, la richiesta e la chiave inserita vengono inviate dal browser al provider selezionato. Usa solo una tua chiave, non condividerla e non includere dati personali o riservati nel prompt; consulta le condizioni e le informative del provider.": "If you select an AI provider, the request and entered key are sent from your browser to that provider. Use only your own key, do not share it, and do not include personal or confidential data in prompts; review the provider's terms and privacy notices.",
+        "02 · Analisi dei requisiti": "02 · Requirements", "Requisiti funzionali e vincoli architetturali": "Functional requirements and constraints",
+        "Denominazione": "Name", "Specifica tecnica": "Specification", "Acquisizione dati": "Data loading",
+        "Parsing di": "Parse", "con sette colonne.": "with seven columns.", "Filtraggio": "Filtering",
+        "Solo camere": "Only rooms marked", "conformi a tipologia, categoria e servizi.": "matching the requested type, category and services.",
+        "Presentazione": "Results display", "Struttura, piano, numero camera e servizi in console.": "Hotel, floor, room number and services in the console.",
+        "Selezione numerica e aggiornamento persistente da LIBERA a OCCUPATA.": "Select a result and persistently change its status from LIBERA to OCCUPATA.",
+        "Validazione": "Validation", "Ritento per sì/no e indici; rilevamento di record CSV malformati.": "Retry invalid yes/no answers or selections; detect malformed CSV records.",
+        "Concorrenza": "Concurrency", "Lock inter-processo e verifica aggiornata dello stato prima della scrittura.": "An inter-process lock and a fresh status check before writing.",
+        "Integrità e correttezza": "Integrity and correctness", "Esclusione delle camere occupate e riscrittura sicura senza perdita dei record coinvolti.": "Exclude occupied rooms and update the file without losing other records.",
+        "Affidabilità e usabilità": "Reliability and usability", "Errore esplicito per I/O e formato; prompt comprensibili e correttivi agli errori di digitazione.": "Report file and format errors; provide clear prompts and retry invalid input.",
+        "Manutenibilità e portabilità": "Maintainability and portability", "Separazione interazione/persistenza e implementazione Java con caratteri UTF-8.": "Separate user interaction from storage; use Java and UTF-8 text.",
+        "03 · Architettura software": "03 · Software architecture", "Responsabilità separate e dati incapsulati": "Separated responsibilities and encapsulated data",
+        "Controller/CLI. Coordina input, filtri, selezione e esito.": "CLI controller. Coordinates input, filters, selection and results.",
+        "Data Access Layer. Legge, valida, protegge e aggiorna il CSV.": "Data access layer. Reads, validates, locks and updates the CSV.",
+        "Data Transfer/Value Object. Campi privati final e servizi non modificabili.": "Data transfer/value object. Private final fields and an immutable services list.",
+        "Principi OOP applicati": "OOP principles used", "Incapsulamento": "Encapsulation",
+        "Separazione delle responsabilità": "Separation of concerns", "Immutabilità dei dati": "Immutable data",
+        "Limiti strutturali attuali": "Current structural limits", "Componenti da integrare:": "Components not yet integrated:",
+        "Protezione della prenotazione": "Booking protection", "Il codice, spiegato per file": "Source code, explained by file",
+        "Scegli un file per vedere la sua funzione principale nel progetto. L’anteprima può aprire i sorgenti presenti nella stessa cartella quando la pagina viene servita da un sito locale o web.": "Choose a file to see its role. The source preview loads files from the same folder when this page is hosted on a local or web server.",
+        "Scarica i sorgenti Java": "Download Java source", "Archivio ZIP con sorgenti, CSV di esempio e avvio Windows. Richiede un JDK (non basta il solo JRE).": "ZIP archive with source files, a sample CSV and a Windows launcher. A JDK is required; a JRE alone is not enough.",
+        "Avvia il programma sul tuo computer": "Run the program on your computer",
+        "Scarica ed estrai tutto lo ZIP in una cartella. Tieni": "Download and extract the ZIP into a folder. Keep",
+        "accanto ai file Java.": "beside the Java source files.",
+        "Installa un JDK 11 o successivo e verifica che java e javac siano disponibili nel terminale. Il progetto è stato provato con JDK 23.0.2.": "Install JDK 11 or later and check that java and javac are available in the terminal. The project was tested with JDK 23.0.2.",
+        "Apri PowerShell nella cartella estratta e compila con": "Open PowerShell in the extracted folder and compile with",
+        "Avvia con": "Run with",
+        ". Su Windows puoi anche eseguire": ". On Windows, you can also run",
+        "Attenzione:": "Important:",
+        "una prenotazione modifica il CSV nella cartella di esecuzione. Per fare prove, duplica prima la cartella o il file.": "a booking changes the CSV in the working folder. Make a copy of the folder or file before testing.",
+        "Sorgente locale": "Local source", "Anteprima descrittiva": "Description preview",
+        "Prova interattiva": "Interactive demo", "Simula il terminale del programma": "Try the program in a terminal-style demo",
+        "Usa il CSV di esempio, incolla il tuo archivio oppure importane uno. La simulazione gira nel browser e non modifica il file originale.": "Use the sample CSV, paste your data or import a file. The simulation runs in your browser and does not change the original file.",
+        "Archivio CSV da provare": "CSV data to test", "Importa un file CSV": "Import a CSV file",
+        "Ripristina esempio": "Restore sample", "CSV di esempio pronto": "Sample CSV ready",
+        "Gestione Albergo · simulazione browser": "Hotel Management · browser simulation",
+        "Premi “Avvia simulazione” per iniziare la ricerca guidata.": "Press “Start simulation” to begin the guided search.",
+        "Avvia simulazione": "Start simulation",
+        "La finestra riproduce i prompt del programma; nel browser la simulazione è eseguita in JavaScript e non modifica il CSV originale.": "The window reproduces the program prompts; the browser simulation runs in JavaScript and does not modify the original CSV.",
+        "04 · Verifica sperimentale": "04 · Testing", "Risultati dello stress test": "Stress-test results",
+        "Le prove sono state effettuate su copie isolate del CSV con JDK 23.0.2.": "Tests used isolated copies of the CSV with JDK 23.0.2.",
+        "scenari funzionali": "functional scenarios", "prenotazioni completate": "completed bookings",
+        "ricerche senza risultati": "searches with no matches", "Esiti dei test funzionali": "Functional test results",
+        "Prenotazioni riuscite": "Successful bookings", "Nessuna corrispondenza": "No matching rooms",
+        "Prenotazioni concorrenti sulla stessa camera": "Concurrent requests for one room",
+        "Prenotazione riuscita": "Booking accepted", "Richieste rifiutate": "Requests declined",
+        "Esito:": "Result:", "Perimetro: il test verifica un nodo locale e una contesa immediata. Non copre carichi prolungati, file system condivisi in rete, guasti hardware o modifiche esterne al CSV.": "Scope: tests cover one local machine and immediate contention, not sustained load, network filesystems, hardware failures or external CSV edits.",
+        "05 · Qualità e norme": "05 · Quality and standards", "Un quadro tecnico, non una certificazione": "A technical review, not a certification",
+        "Funzionalità": "Functionality", "Affidabilità": "Reliability", "Usabilità": "Usability",
+        "Riferimenti normativi": "Standards references", "Nota di conformità": "Conformity note",
+        "ISO/IEC 25010:2023": "ISO/IEC 25010:2023",
+        ": modello per valutare la qualità del prodotto software; è un riferimento per l’analisi, non una certificazione automatica.": ": a model for evaluating software product quality; it is an assessment reference, not an automatic certification.",
+        "ISO/IEC 25051": "ISO/IEC 25051",
+        ": requisiti e prove per prodotti software pronti all’uso. Verificare nel catalogo ISO l’edizione applicabile e se il perimetro del prodotto rientra nello standard.": ": requirements and testing for ready-to-use software products. Check the ISO catalogue for the applicable edition and whether the product falls within its scope.",
+        "ISO/IEC 27001:2022": "ISO/IEC 27001:2022",
+        ": requisiti per un sistema di gestione della sicurezza delle informazioni di un’organizzazione; non è un obbligo generale né una certificazione del singolo sito.": ": requirements for an organisation's information security management system; it is not a general obligation or a certification of an individual website.",
+        "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici: non dichiarare conformità attuale sulla loro sola base. Consultare il catalogo ufficiale per edizioni, revisioni e stato.": "ISO/IEC 9126 and ISO/IEC 12119 are historical references; do not claim current conformity on that basis alone. Check the official catalogue for editions, revisions and status.",
+        "06 · Educazione civica": "06 · Ethics and civic responsibility",
+        "Condotta etica, professionale e deontologica": "Ethical and professional conduct",
+        "Prima della messa online": "Before publishing", "Checklist per una pubblicazione responsabile": "Responsible publication checklist",
+        "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Applicable rules depend on who publishes, where they operate and which services they provide. This checklist is technical and informational; it does not replace legal review or certification.",
+        "Diritti e responsabilità": "Rights and accountability",
+        "Definisci titolare, contatto, scopo del sito e licenza del codice prima di distribuire i sorgenti. Verifica e documenta i diritti d’uso di fotografie, font e altri materiali; se la licenza delle immagini locali non è chiara, sostituiscile con contenuti originali o con licenza verificata.": "Define the site owner, contact, purpose and code licence before distributing the source. Verify and document rights for photos, fonts and other materials; if the licence for local images is unclear, replace them with original or clearly licensed assets.",
+        "Privacy e servizi esterni": "Privacy and external services",
+        "Il flusso di prenotazione d’esempio non richiede dati degli ospiti. Se abiliti il generatore AI, descrivi chiaramente quali dati e credenziali sono inviati a Google o Groq e consulta le loro condizioni. Se raccogli dati personali, valuta": "The sample booking workflow does not require guest data. If you enable the AI generator, clearly describe which data and credentials are sent to Google or Groq, and review their terms. If you collect personal data, assess",
+        " basi giuridiche, informativa, conservazione e fornitori; chiedi una verifica professionale.": " legal bases, privacy notices, retention and processors; seek professional review.",
+        "Sicurezza delle chiavi": "Key security",
+        "La pagina statica non può custodire una chiave condivisa di servizio: non inserirla nel JavaScript, nell’HTML, nello ZIP o nel repository. L’uso attuale richiede che la persona inserisca la propria chiave nel browser. Per offrire un servizio condiviso serve un backend protetto, con controlli di accesso, limiti d’uso e gestione delle credenziali.": "A static page cannot protect a shared service key: do not put one in JavaScript, HTML, the ZIP or the repository. The current design requires each user to enter their own key in the browser. A shared service needs a protected backend with access controls, usage limits and credential management.",
+        "Accessibilità e test": "Accessibility and testing",
+        "Usa": "Use",
+        " come riferimento e verifica tastiera, focus, contrasto, zoom, lettori di schermo e movimento ridotto. Prova download, link, simulatore e layout sulla versione effettivamente ospitata; l’applicabilità di obblighi come l’European Accessibility Act dipende dal servizio e dal soggetto.": " as a reference and test keyboard access, focus, contrast, zoom, screen readers and reduced motion. Test downloads, links, simulator and layout on the hosted version; whether obligations such as the European Accessibility Act apply depends on the service and provider.",
+        "Controlli tecnici prima del rilascio": "Technical checks before release",
+        "Pubblica tramite hosting HTTPS; controlla che HTML, immagini e ZIP si carichino con i percorsi relativi previsti.": "Use HTTPS hosting and check that the HTML, images and ZIP load at their expected relative paths.",
+        "Verifica i link e i download dal dominio pubblico, non soltanto aprendo il file in locale.": "Check links and downloads from the public domain, not only by opening the file locally.",
+        "Distribuisci solo CSV sintetici e necessari. Escludi chiavi, dati personali, file temporanei e artefatti di compilazione non richiesti.": "Publish only synthetic, necessary CSV data. Exclude keys, personal data, temporary files and unneeded build artifacts.",
+        "Ripeti test funzionali, accessibilità e responsive dopo ogni aggiornamento; conserva una copia del rilascio e un modo per ripristinarla.": "Repeat functional, accessibility and responsive tests after updates; keep a release copy and a way to restore it.",
+        "Prima di una reale attività commerciale, definisci licenza, informativa privacy, termini e contatti con professionisti competenti per il tuo caso e la tua giurisdizione.": "Before commercial use, define the licence, privacy notice, terms and contacts with professionals qualified for your situation and jurisdiction.",
+        "Trasparenza": "Transparency", "Privacy e minimizzazione": "Privacy and data minimisation",
+        "Sicurezza dell’archivio": "Data-file security", "Credenziali e servizi esterni": "Credentials and external services",
+        "Responsabilità professionale:": "Professional responsibility:",
+        "Generatore compatibile": "Compatible generator", "Crea un nuovo database CSV": "Create a new CSV database",
+        "Fornitore API": "API provider", "Google AI Studio — Gemini": "Google AI Studio — Gemini",
+        "Numero strutture": "Number of hotels", "Camere per struttura": "Rooms per hotel", "Piani": "Floors",
+        "Percentuale libera": "Available-room percentage", "Preferenza hotel o configurazione": "Hotel preference or configuration",
+        "Genera CSV": "Generate CSV", "In attesa di dati": "Waiting for input", "Scarica CSV": "Download CSV",
+        "Controllo compatibilità:": "Compatibility check:",
+        "Lettura e aggiornamento CSV": "CSV reading and updating",
+        "CSV aggiornato": "Updated CSV",
+        "L’anteprima può aprire i sorgenti presenti nella stessa cartella quando la pagina viene servita da un sito locale o web.": "The preview can load source files from the same folder when this page is served by a local or web server.",
+        "La logica eseguibile è concentrata nel": "The executable logic is mainly contained in",
+        "e in metodi statici. Non sono impiegati ereditarietà o polimorfismo nel flusso principale.": "and static methods. The main workflow does not use inheritance or polymorphism.",
+        "sono attualmente separati dalla prenotazione principale e rappresentano predisposizioni per sviluppi futuri.": "are currently separate from the booking workflow and are starting points for future development.",
+        "I dati della camera sono protetti da getter e campi final; lettura, interazione e scrittura hanno responsabilità distinte.": "Room data is protected by getters and final fields; reading, interaction and writing have separate responsibilities.",
+        "Il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.": "The system checks the header, seven fields, integers, allowed statuses, room types, categories and services. Invalid AI output is replaced with a locally generated valid CSV. No result can be guaranteed to work in every environment.",
+        "La chiave viene letta solo nella sessione del browser e non viene salvata nel documento.": "The key is used in the current browser session and is not saved in this page.",
+        "Il file è UTF-8 e usa sette colonne.": "The file uses UTF-8 and seven columns.",
+        "Categoria della stanza nei tuoi interessi(Standard, Superior, Deluxe, Junior Suite, Suite):": "Room category of interest (Standard, Superior, Deluxe, Junior Suite, Suite):",
+        "Interessato a dei servizi extra (si/no)?": "Interested in extra services (yes/no)?",
+        "Interessato alla colazione (si/no)?": "Interested in breakfast (yes/no)?",
+        "Interessato al parcheggio (si/no)?": "Interested in parking (yes/no)?",
+        "La stanza selezionata non è più disponibile. Effettua una nuova ricerca.": "The selected room is no longer available. Search again.",
+        "La stanza è stata prenotata con successo.": "The room has been booked successfully.",
+        "Elenco delle camere": "Room list",
+        "Categoria della stanza nei tuoi interessi(Standard, Superior, Deluxe, Junior Suite, Suite):": "Room category of interest (Standard, Superior, Deluxe, Junior Suite, Suite):",
+        "Assistente.java contiene una demo di chat con un servizio remoto. La chiave deve essere configurata fuori dal sorgente.": "Assistente.java contains a chat demo using a remote service. Configure its key outside the source code.",
+        "Genera un archivio con il formato richiesto dal programma. Senza una chiave API il CSV viene creato localmente; con una chiave puoi usare Google AI Studio o Groq. La chiave resta nella sessione del browser e non viene salvata nel documento.": "Generate a data file in the format expected by the program. Without an API key, the CSV is created locally; with a key, you can use Google AI Studio or Groq. The key stays in the browser session and is not stored in this page.",
+        "Il flusso attuale usa dati delle camere, non nominativi degli ospiti. Una futura anagrafica richiede minimizzazione, finalità, accessi e conservazione definiti nel rispetto del GDPR.": "The current workflow handles room data, not guest names. Any future guest records require data minimisation, a clear purpose, access controls and defined retention under applicable privacy law.",
+        "La classe non integrata": "The unintegrated class",
+        "contiene una credenziale da rimuovere dal sorgente, revocare presso il provider e sostituire con una configurazione esterna al repository.": "contains a credential that must be removed from source, revoked with the provider and supplied through configuration outside the repository.",
+        "La logica di ricerca e prenotazione si basa sul file CSV.": "Search and booking logic uses the CSV file.",
+        "Google AI Studio — Gemini": "Google AI Studio — Gemini",
+        "Groq Cloud": "Groq Cloud",
+        "API key": "API key",
+        "Combinazioni variabili di criteri e input utente.": "Scenarios with varying search criteria and user input.",
+        "Esito positivo in 67 dei 100 scenari.": "Successful in 67 out of 100 scenarios.",
+        "Esito corretto senza camere corrispondenti.": "Expected result when no rooms match.",
+        "Ricerca, filtri, selezione, validazione e aggiornamento dello stato.": "Search, filters, selection, validation and status updates.",
+        "Gestione esplicita degli errori e protezione dalla doppia prenotazione.": "Explicit error handling and protection against duplicate bookings.",
+        "Prompt chiari, messaggi di esito e possibilità di correggere gli input.": "Clear prompts, result messages and the ability to correct input.",
+        "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici. Per una valutazione attuale conviene considerare la famiglia": "ISO/IEC 9126 and ISO/IEC 12119 are historical references. For current quality evaluation, consider the",
+        ", il modello qualità prodotto": ", and the product quality model",
+        "e, per prodotti pronti all’uso,": "and, for ready-to-use software products,",
+        ", verificando l’edizione vigente sul catalogo ufficiale ISO.": "; check the current editions in the official ISO catalogue.",
+        "indica uno stato senza date: non verifica disponibilità per intervalli né crea un impegno contrattuale.": "indicates a status without dates: it does not check date ranges or create a contractual booking.",
+        "Il lock coordina solo istanze Java. Non sostituisce le garanzie ACID di un DBMS e non protegge da modifiche manuali o accessi esterni.": "The lock coordinates Java instances only. It does not provide DBMS ACID guarantees or protect against manual edits and external access.",
+        "legge la chiave dalla variabile d’ambiente": "reads its key from the environment variable",
+        ". Se una chiave è stata condivisa in precedenza, revocala e generane una nuova.": ". If a key was shared previously, revoke it and create a new one.",
+        "il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.": "the tool checks the header, seven fields, integers, statuses, room types, categories and services. Invalid AI output is replaced with a locally generated CSV. Results cannot be guaranteed in every environment."
+      },
+      es: {
+        "Gestione Albergo — Progetto OOP completo": "Gestión Hotelera — Proyecto OOP completo",
+        "Prodotto": "Proyecto", "Requisiti": "Requisitos", "Architettura": "Arquitectura",
+        "Codice": "Código", "Simulatore": "Simulador", "Test": "Pruebas", "Qualità": "Calidad",
+        "Etica": "Ética", "Pubblicazione": "Publicación", "CSV": "CSV", "Lingua": "Idioma", "Seleziona lingua": "Seleccionar idioma",
+        "Informatica · Progressivo Esercizi 07": "Informática · Ejercicio 07",
+        "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Documentación del proyecto Java: requisitos, arquitectura OOP, pruebas de carga, calidad del software y responsabilidad profesional.",
+        "Esplora il progetto": "Ver el proyecto", "Esamina il codice": "Ver el código",
+        "01 · Il prodotto": "01 · El proyecto", "Una ricerca alberghiera più rapida e controllata": "Una búsqueda de habitaciones más rápida y controlada",
+        "Perimetro d’uso": "Alcance de uso", "Limiti attuali del progetto": "Límites actuales del proyecto",
+        "È un prototipo didattico da provare con dati di esempio. Pubblicare il sito non trasforma il programma in un servizio di prenotazione pronto per hotel o clienti reali.": "Es un prototipo educativo para probar con datos de ejemplo. Publicar el sitio no convierte el programa en un sistema de reservas listo para hoteles o clientes reales.",
+        "Prenotazione dimostrativa": "Reserva de demostración",
+        "Il programma cambia nel CSV lo stato di una camera da LIBERA a OCCUPATA. Non gestisce date di soggiorno, disponibilità per intervallo, tariffe, pagamenti, cancellazioni o conferme contrattuali.": "El programa cambia en el CSV el estado de una habitación de LIBRE a OCUPADA. No gestiona fechas de estancia, disponibilidad por intervalo, tarifas, pagos, cancelaciones ni confirmaciones contractuales.",
+        "Archivio e accessi": "Archivo y accesos",
+        "Il CSV è un archivio locale, senza account, ruoli, audit trail, backup automatici o ripristino. Non inserire nominativi, contatti o altri dati personali reali: non sono necessari al flusso attuale.": "El CSV es un archivo local sin cuentas, roles, auditoría, copias de seguridad automáticas ni recuperación. No introduzcas nombres, contactos u otros datos personales reales: no son necesarios para el flujo actual.",
+        "Concorrenza e infrastruttura": "Concurrencia e infraestructura",
+        "Il lock coordina istanze Java compatibili sullo stesso archivio locale; non offre garanzie per cartelle di rete o sistemi distribuiti. I test riportati non certificano carichi prolungati, alta disponibilità o recupero da guasti.": "El bloqueo coordina instancias Java compatibles que usan el mismo archivo local; no garantiza el funcionamiento en carpetas de red o sistemas distribuidos. Las pruebas indicadas no certifican cargas prolongadas, alta disponibilidad ni recuperación ante fallos.",
+        "Generatore con servizi AI": "Generador con servicios de IA",
+        "Se scegli un provider AI, la richiesta e la chiave inserita vengono inviate dal browser al provider selezionato. Usa solo una tua chiave, non condividerla e non includere dati personali o riservati nel prompt; consulta le condizioni e le informative del provider.": "Si eliges un proveedor de IA, la solicitud y la clave introducida se envían desde el navegador al proveedor seleccionado. Usa solo tu propia clave, no la compartas ni incluyas datos personales o confidenciales en el mensaje; consulta las condiciones y la política de privacidad del proveedor.",
+        "Un prototipo Java da riga di comando progettato per consultare le disponibilità di più strutture e registrare una prenotazione aggiornando un archivio CSV.": "Prototipo Java de línea de comandos para consultar habitaciones de varios hoteles y registrar reservas en un archivo CSV.",
+        "Esigenza reale": "Necesidad", "Ridurre tempi di ricerca, incoerenze e rischio di doppie prenotazioni rispetto a elenchi manuali o non strutturati.": "Reducir el tiempo de búsqueda, las incoherencias y el riesgo de reservas duplicadas frente a listas manuales.",
+        "Funzionamento": "Funcionamiento", "L’operatore inserisce tipologia, categoria e preferenze sui servizi; il sistema mostra solo unità": "El operador indica el tipo, la categoría y los servicios; el sistema muestra solo habitaciones",
+        "corrispondenti.": "que coinciden.", "Valore": "Ventajas",
+        "Può diventare una base per uniformare le ricerche, limitare gli errori e personalizzare l’offerta delle strutture ricettive.": "Puede servir para unificar las búsquedas, limitar errores y adaptar la oferta de cada establecimiento.",
+        "Perimetro corretto:": "Alcance actual:", "il progetto è una base didattica funzionante ed estendibile, non un gestionale alberghiero (PMS) pronto per la distribuzione commerciale.": "Es un prototipo educativo funcional y ampliable, no un sistema de gestión hotelera listo para uso comercial.",
+        "Come si usa": "Uso", "Flusso operativo": "Proceso",
+        "Il sistema legge camere, stato e servizi dal file UTF-8.": "El sistema lee las habitaciones, su estado y servicios desde un archivo UTF-8.",
+        "Preferenze": "Preferencias", "L’operatore sceglie tipologia, categoria e servizi desiderati.": "El operador elige el tipo, la categoría y los servicios deseados.",
+        "Risultati": "Resultados", "Vengono mostrati hotel, piano, numero e dotazioni.": "Se muestran el hotel, la planta, el número y los servicios.",
+        "Scelta": "Selección", "L’utente seleziona un numero dall’elenco e conferma i servizi.": "El usuario selecciona una habitación y confirma los servicios.",
+        "Prenotazione": "Reserva", "La camera viene aggiornata da LIBERA a OCCUPATA.": "El estado cambia de LIBERA a OCCUPATA.",
+        "02 · Analisi dei requisiti": "02 · Requisitos", "Requisiti funzionali e vincoli architetturali": "Requisitos funcionales y restricciones",
+        "Denominazione": "Nombre", "Specifica tecnica": "Especificación", "Acquisizione dati": "Carga de datos",
+        "Parsing di": "Lectura de", "con sette colonne.": "con siete columnas.", "Filtraggio": "Filtros",
+        "Solo camere": "Solo habitaciones", "conformi a tipologia, categoria e servizi.": "que coinciden con el tipo, la categoría y los servicios.",
+        "Presentazione": "Resultados", "Struttura, piano, numero camera e servizi in console.": "Hotel, planta, habitación y servicios en la consola.",
+        "Selezione numerica e aggiornamento persistente da LIBERA a OCCUPATA.": "Selección numérica y cambio persistente del estado de LIBERA a OCCUPATA.",
+        "Validazione": "Validación", "Ritento per sì/no e indici; rilevamento di record CSV malformati.": "Repetir respuestas o selecciones no válidas y detectar registros CSV incorrectos.",
+        "Concorrenza": "Concurrencia", "Lock inter-processo e verifica aggiornata dello stato prima della scrittura.": "Bloqueo entre procesos y comprobación actualizada antes de guardar.",
+        "Integrità e correttezza": "Integridad y corrección", "Esclusione delle camere occupate e riscrittura sicura senza perdita dei record coinvolti.": "Excluir habitaciones ocupadas y actualizar el archivo sin perder otros registros.",
+        "Affidabilità e usabilità": "Fiabilidad y facilidad de uso", "Errore esplicito per I/O e formato; prompt comprensibili e correttivi agli errori di digitazione.": "Informar de errores de archivo y formato; permitir corregir datos introducidos.",
+        "Manutenibilità e portabilità": "Mantenimiento y portabilidad", "Separazione interazione/persistenza e implementazione Java con caratteri UTF-8.": "Separación entre interacción y almacenamiento; Java y texto UTF-8.",
+        "03 · Architettura software": "03 · Arquitectura", "Responsabilità separate e dati incapsulati": "Responsabilidades separadas y datos encapsulados",
+        "Controller/CLI. Coordina input, filtri, selezione e esito.": "Controlador CLI. Coordina entradas, filtros, selección y resultados.",
+        "Data Access Layer. Legge, valida, protegge e aggiorna il CSV.": "Capa de acceso a datos. Lee, valida, bloquea y actualiza el CSV.",
+        "Data Transfer/Value Object. Campi privati final e servizi non modificabili.": "Objeto de datos. Campos privados e inmutables y lista de servicios protegida.",
+        "Principi OOP applicati": "Principios OOP aplicados", "Incapsulamento": "Encapsulación",
+        "Separazione delle responsabilità": "Separación de responsabilidades", "Immutabilità dei dati": "Datos inmutables",
+        "Limiti strutturali attuali": "Límites actuales", "Componenti da integrare:": "Componentes pendientes de integrar:",
+        "Protezione della prenotazione": "Protección de reservas", "Il codice, spiegato per file": "Código explicado por archivo",
+        "Scegli un file per vedere la sua funzione principale nel progetto. L’anteprima può aprire i sorgenti presenti nella stessa cartella quando la pagina viene servita da un sito locale o web.": "Elige un archivo para ver su función. La vista previa carga los archivos de la misma carpeta cuando la página se sirve desde un servidor local o web.",
+        "Scarica i sorgenti Java": "Descargar código Java", "Archivio ZIP con sorgenti, CSV di esempio e avvio Windows. Richiede un JDK (non basta il solo JRE).": "Archivo ZIP con código, CSV de ejemplo e inicio para Windows. Requiere un JDK; no basta con un JRE.",
+        "Avvia il programma sul tuo computer": "Ejecuta el programa en tu ordenador",
+        "Scarica ed estrai tutto lo ZIP in una cartella. Tieni": "Descarga y extrae el ZIP en una carpeta. Mantén",
+        "accanto ai file Java.": "junto a los archivos Java.",
+        "Installa un JDK 11 o successivo e verifica che java e javac siano disponibili nel terminale. Il progetto è stato provato con JDK 23.0.2.": "Instala JDK 11 o posterior y comprueba que java y javac estén disponibles en la terminal. El proyecto se probó con JDK 23.0.2.",
+        "Apri PowerShell nella cartella estratta e compila con": "Abre PowerShell en la carpeta extraída y compila con",
+        "Avvia con": "Ejecuta con",
+        ". Su Windows puoi anche eseguire": ". En Windows también puedes ejecutar",
+        "Attenzione:": "Atención:",
+        "una prenotazione modifica il CSV nella cartella di esecuzione. Per fare prove, duplica prima la cartella o il file.": "una reserva modifica el CSV de la carpeta de ejecución. Antes de probar, duplica la carpeta o el archivo.",
+        "Sorgente locale": "Código local", "Anteprima descrittiva": "Vista descriptiva",
+        "Prova interattiva": "Prueba interactiva", "Simula il terminale del programma": "Prueba el programa en una terminal simulada",
+        "Usa il CSV di esempio, incolla il tuo archivio oppure importane uno. La simulazione gira nel browser e non modifica il file originale.": "Usa el CSV de ejemplo, pega tus datos o importa un archivo. La simulación se ejecuta en el navegador y no modifica el original.",
+        "Archivio CSV da provare": "Datos CSV para probar", "Importa un file CSV": "Importar un archivo CSV",
+        "Ripristina esempio": "Restaurar ejemplo", "CSV di esempio pronto": "CSV de ejemplo listo",
+        "Gestione Albergo · simulazione browser": "Gestión Hotelera · simulación del navegador",
+        "Premi “Avvia simulazione” per iniziare la ricerca guidata.": "Pulsa «Iniciar simulación» para comenzar la búsqueda guiada.",
+        "Avvia simulazione": "Iniciar simulación",
+        "La finestra riproduce i prompt del programma; nel browser la simulazione è eseguita in JavaScript e non modifica il CSV originale.": "La ventana reproduce los mensajes del programa; la simulación del navegador se ejecuta en JavaScript y no modifica el CSV original.",
+        "04 · Verifica sperimentale": "04 · Pruebas", "Risultati dello stress test": "Resultados de las pruebas de carga",
+        "Le prove sono state effettuate su copie isolate del CSV con JDK 23.0.2.": "Las pruebas se realizaron en copias aisladas del CSV con JDK 23.0.2.",
+        "scenari funzionali": "escenarios funcionales", "prenotazioni completate": "reservas completadas",
+        "ricerche senza risultati": "búsquedas sin resultados", "Esiti dei test funzionali": "Resultados funcionales",
+        "Prenotazioni riuscite": "Reservas completadas", "Nessuna corrispondenza": "Sin habitaciones coincidentes",
+        "Prenotazioni concorrenti sulla stessa camera": "Solicitudes simultáneas para una habitación",
+        "Prenotazione riuscita": "Reserva aceptada", "Richieste rifiutate": "Solicitudes rechazadas",
+        "Esito:": "Resultado:", "Perimetro: il test verifica un nodo locale e una contesa immediata. Non copre carichi prolungati, file system condivisi in rete, guasti hardware o modifiche esterne al CSV.": "Alcance: se prueba un equipo local y una disputa inmediata; no se cubren cargas prolongadas, discos de red, fallos de hardware ni cambios externos al CSV.",
+        "05 · Qualità e norme": "05 · Calidad y normas", "Un quadro tecnico, non una certificazione": "Evaluación técnica, no certificación",
+        "Funzionalità": "Funcionalidad", "Affidabilità": "Fiabilidad", "Usabilità": "Usabilidad",
+        "Riferimenti normativi": "Normas de referencia", "Nota di conformità": "Nota de conformidad",
+        ": modello per valutare la qualità del prodotto software; è un riferimento per l’analisi, non una certificazione automatica.": ": modelo para evaluar la calidad del producto de software; sirve de referencia para el análisis, no es una certificación automática.",
+        ": requisiti e prove per prodotti software pronti all’uso. Verificare nel catalogo ISO l’edizione applicabile e se il perimetro del prodotto rientra nello standard.": ": requisitos y pruebas para productos de software listos para usar. Comprueba en el catálogo ISO la edición aplicable y si el producto entra en el ámbito de la norma.",
+        ": requisiti per un sistema di gestione della sicurezza delle informazioni di un’organizzazione; non è un obbligo generale né una certificazione del singolo sito.": ": requisitos para un sistema de gestión de seguridad de la información de una organización; no es una obligación general ni una certificación de un sitio web individual.",
+        "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici: non dichiarare conformità attuale sulla loro sola base. Consultare il catalogo ufficiale per edizioni, revisioni e stato.": "ISO/IEC 9126 e ISO/IEC 12119 son referencias históricas; no declares conformidad actual basándote únicamente en ellas. Consulta el catálogo oficial para comprobar ediciones, revisiones y estado.",
+        "06 · Educazione civica": "06 · Ética y responsabilidad",
+        "Condotta etica, professionale e deontologica": "Conducta ética y profesional",
+        "Prima della messa online": "Antes de publicar", "Checklist per una pubblicazione responsabile": "Lista para una publicación responsable",
+        "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Las reglas aplicables dependen de quién publica, dónde opera y qué servicios ofrece. Esta lista es técnica e informativa; no sustituye una revisión legal ni una certificación.",
+        "Diritti e responsabilità": "Derechos y responsabilidades",
+        "Definisci titolare, contatto, scopo del sito e licenza del codice prima di distribuire i sorgenti. Verifica e documenta i diritti d’uso di fotografie, font e altri materiali; se la licenza delle immagini locali non è chiara, sostituiscile con contenuti originali o con licenza verificata.": "Define al responsable, el contacto, el propósito del sitio y la licencia del código antes de distribuir el código fuente. Verifica y documenta los derechos de uso de fotos, fuentes y otros materiales; si la licencia de las imágenes locales no está clara, sustitúyelas por contenido original o con licencia verificada.",
+        "Privacy e servizi esterni": "Privacidad y servicios externos",
+        "Il flusso di prenotazione d’esempio non richiede dati degli ospiti. Se abiliti il generatore AI, descrivi chiaramente quali dati e credenziali sono inviati a Google o Groq e consulta le loro condizioni. Se raccogli dati personali, valuta": "El flujo de reservas de ejemplo no requiere datos de huéspedes. Si habilitas el generador de IA, explica claramente qué datos y credenciales se envían a Google o Groq y consulta sus condiciones. Si recoges datos personales, evalúa",
+        " basi giuridiche, informativa, conservazione e fornitori; chiedi una verifica professionale.": " las bases jurídicas, la información de privacidad, la conservación y los proveedores; solicita una revisión profesional.",
+        "Sicurezza delle chiavi": "Seguridad de las claves",
+        "La pagina statica non può custodire una chiave condivisa di servizio: non inserirla nel JavaScript, nell’HTML, nello ZIP o nel repository. L’uso attuale richiede che la persona inserisca la propria chiave nel browser. Per offrire un servizio condiviso serve un backend protetto, con controlli di accesso, limiti d’uso e gestione delle credenziali.": "Una página estática no puede proteger una clave de servicio compartida: no la incluyas en JavaScript, HTML, el ZIP ni el repositorio. El uso actual requiere que cada persona introduzca su propia clave en el navegador. Un servicio compartido necesita un backend protegido con controles de acceso, límites de uso y gestión de credenciales.",
+        "Accessibilità e test": "Accesibilidad y pruebas",
+        "Usa": "Usa",
+        " come riferimento e verifica tastiera, focus, contrasto, zoom, lettori di schermo e movimento ridotto. Prova download, link, simulatore e layout sulla versione effettivamente ospitata; l’applicabilità di obblighi come l’European Accessibility Act dipende dal servizio e dal soggetto.": " como referencia y comprueba el teclado, el foco, el contraste, el zoom, los lectores de pantalla y la reducción del movimiento. Prueba las descargas, los enlaces, el simulador y el diseño en la versión publicada; la aplicación de obligaciones como la European Accessibility Act depende del servicio y de la entidad.",
+        "Controlli tecnici prima del rilascio": "Comprobaciones técnicas antes de publicar",
+        "Pubblica tramite hosting HTTPS; controlla che HTML, immagini e ZIP si carichino con i percorsi relativi previsti.": "Publica con alojamiento HTTPS y comprueba que el HTML, las imágenes y el ZIP se carguen mediante las rutas relativas previstas.",
+        "Verifica i link e i download dal dominio pubblico, non soltanto aprendo il file in locale.": "Comprueba los enlaces y las descargas desde el dominio público, no solo al abrir el archivo localmente.",
+        "Distribuisci solo CSV sintetici e necessari. Escludi chiavi, dati personali, file temporanei e artefatti di compilazione non richiesti.": "Distribuye solo CSV sintéticos y necesarios. Excluye claves, datos personales, archivos temporales y artefactos de compilación innecesarios.",
+        "Ripeti test funzionali, accessibilità e responsive dopo ogni aggiornamento; conserva una copia del rilascio e un modo per ripristinarla.": "Repite las pruebas funcionales, de accesibilidad y de adaptación a pantallas tras cada actualización; conserva una copia de la versión y un modo de restaurarla.",
+        "Prima di una reale attività commerciale, definisci licenza, informativa privacy, termini e contatti con professionisti competenti per il tuo caso e la tua giurisdizione.": "Antes de iniciar una actividad comercial, define la licencia, la política de privacidad, las condiciones y los contactos con profesionales cualificados para tu caso y jurisdicción.",
+        "Trasparenza": "Transparencia", "Privacy e minimizzazione": "Privacidad y minimización",
+        "Sicurezza dell’archivio": "Seguridad del archivo", "Credenziali e servizi esterni": "Credenciales y servicios externos",
+        "Responsabilità professionale:": "Responsabilidad profesional:",
+        "Generatore compatibile": "Generador compatible", "Crea un nuovo database CSV": "Crear una nueva base CSV",
+        "Fornitore API": "Proveedor de API", "Google AI Studio — Gemini": "Google AI Studio — Gemini",
+        "Numero strutture": "Número de hoteles", "Camere per struttura": "Habitaciones por hotel", "Piani": "Plantas",
+        "Percentuale libera": "Porcentaje disponible", "Preferenza hotel o configurazione": "Preferencias o configuración del hotel",
+        "Genera CSV": "Generar CSV", "In attesa di dati": "Esperando datos", "Scarica CSV": "Descargar CSV",
+        "Controllo compatibilità:": "Comprobación de compatibilidad:",
+        "Lettura e aggiornamento CSV": "Lectura y actualización del CSV",
+        "L’anteprima può aprire i sorgenti presenti nella stessa cartella quando la pagina viene servita da un sito locale o web.": "La vista previa puede cargar los archivos de la misma carpeta cuando la página se sirve desde un servidor local o web.",
+        "La logica eseguibile è concentrata nel": "La lógica ejecutable se concentra en",
+        "e in metodi statici. Non sono impiegati ereditarietà o polimorfismo nel flusso principale.": "y métodos estáticos. El flujo principal no utiliza herencia ni polimorfismo.",
+        "sono attualmente separati dalla prenotazione principale e rappresentano predisposizioni per sviluppi futuri.": "están separadas del flujo de reservas y sirven como base para futuras mejoras.",
+        "I dati della camera sono protetti da getter e campi final; lettura, interazione e scrittura hanno responsabilità distinte.": "Los datos de la habitación están protegidos por getters y campos final; lectura, interacción y escritura tienen responsabilidades distintas.",
+        "Il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.": "El sistema comprueba la cabecera, los siete campos, números enteros, estados, tipos, categorías y servicios. Si la respuesta de IA no es válida, se genera un CSV local compatible. No se puede garantizar el funcionamiento en todos los entornos.",
+        "La chiave viene letta solo nella sessione del browser e non viene salvata nel documento.": "La clave se usa en la sesión actual del navegador y no se guarda en esta página.",
+        "Categoria della stanza nei tuoi interessi(Standard, Superior, Deluxe, Junior Suite, Suite):": "Categoría de interés (Standard, Superior, Deluxe, Junior Suite, Suite):",
+        "Interessato a dei servizi extra (si/no)?": "¿Te interesan los servicios extra (sí/no)?",
+        "Interessato alla colazione (si/no)?": "¿Te interesa el desayuno (sí/no)?",
+        "Interessato al parcheggio (si/no)?": "¿Te interesa el aparcamiento (sí/no)?",
+        "La stanza selezionata non è più disponibile. Effettua una nuova ricerca.": "La habitación seleccionada ya no está disponible. Busca de nuevo.",
+        "La stanza è stata prenotata con successo.": "La habitación se ha reservado correctamente.",
+        "Elenco delle camere": "Lista de habitaciones",
+        "Assistente.java contiene una demo di chat con un servizio remoto. La chiave deve essere configurata fuori dal sorgente.": "Assistente.java contiene una demostración de chat con un servicio remoto. La clave debe configurarse fuera del código.",
+        "Genera un archivio con il formato richiesto dal programma. Senza una chiave API il CSV viene creato localmente; con una chiave puoi usare Google AI Studio o Groq. La chiave resta nella sessione del browser e non viene salvata nel documento.": "Genera un archivo con el formato requerido por el programa. Sin clave API, el CSV se crea localmente; con una clave, puedes usar Google AI Studio o Groq. La clave permanece en la sesión del navegador y no se guarda en esta página.",
+        "Il flusso attuale usa dati delle camere, non nominativi degli ospiti. Una futura anagrafica richiede minimizzazione, finalità, accessi e conservazione definiti nel rispetto del GDPR.": "El flujo actual usa datos de habitaciones, no nombres de huéspedes. Cualquier registro futuro requiere minimización, finalidad clara, control de acceso y conservación definida conforme a la normativa de privacidad.",
+        "La classe non integrata": "La clase no integrada",
+        "contiene una credenziale da rimuovere dal sorgente, revocare presso il provider e sostituire con una configurazione esterna al repository.": "contiene una credencial que debe eliminarse del código, revocarse con el proveedor y configurarse fuera del repositorio.",
+        "Groq Cloud": "Groq Cloud",
+        "API key": "Clave API",
+        "Combinazioni variabili di criteri e input utente.": "Escenarios con distintos criterios de búsqueda y datos de usuario.",
+        "Esito positivo in 67 dei 100 scenari.": "Resultado satisfactorio en 67 de los 100 escenarios.",
+        "Esito corretto senza camere corrispondenti.": "Resultado esperado cuando no hay habitaciones coincidentes.",
+        "Ricerca, filtri, selezione, validazione e aggiornamento dello stato.": "Búsqueda, filtros, selección, validación y actualización del estado.",
+        "Gestione esplicita degli errori e protezione dalla doppia prenotazione.": "Gestión explícita de errores y protección frente a reservas duplicadas.",
+        "Prompt chiari, messaggi di esito e possibilità di correggere gli input.": "Indicaciones claras, mensajes de resultado y posibilidad de corregir los datos.",
+        "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici. Per una valutazione attuale conviene considerare la famiglia": "ISO/IEC 9126 e ISO/IEC 12119 son referencias históricas. Para una evaluación actual, consulta la familia",
+        ", il modello qualità prodotto": "y el modelo de calidad del producto",
+        "e, per prodotti pronti all’uso,": "y, para productos listos para usar,",
+        ", verificando l’edizione vigente sul catalogo ufficiale ISO.": "; comprueba las ediciones vigentes en el catálogo oficial de ISO.",
+        "indica uno stato senza date: non verifica disponibilità per intervalli né crea un impegno contrattuale.": "indica un estado sin fechas: no comprueba intervalos de disponibilidad ni constituye una reserva contractual.",
+        "Il lock coordina solo istanze Java. Non sostituisce le garanzie ACID di un DBMS e non protegge da modifiche manuali o accessi esterni.": "El bloqueo coordina solo las instancias Java. No ofrece garantías ACID ni protege frente a cambios manuales o accesos externos.",
+        "legge la chiave dalla variabile d’ambiente": "lee la clave desde la variable de entorno",
+        ". Se una chiave è stata condivisa in precedenza, revocala e generane una nuova.": ". Si se compartió una clave anteriormente, revócala y genera otra.",
+        "il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.": "la herramienta comprueba la cabecera, los siete campos, números enteros, estados, tipos, categorías y servicios. Si la respuesta de IA no es válida, se genera un CSV local compatible. No se puede garantizar el resultado en todos los entornos."
+      }
+    };
+
+    const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const originalTextNodes = [];
+    while (textWalker.nextNode()) {
+      const node = textWalker.currentNode;
+      if (node.parentElement.closest("script, style, code, pre, textarea")) continue;
+      originalTextNodes.push({ node, value: node.nodeValue });
+    }
+
+    function translatePage(language) {
+      const dictionary = localeText[language] || {};
+      document.documentElement.lang = language;
+      document.title = dictionary["Gestione Albergo — Progetto OOP completo"] || "Gestione Albergo — Progetto OOP completo";
+      for (const { node, value } of originalTextNodes) {
+        const key = value.trim();
+        if (!key) continue;
+        const leading = value.match(/^\s*/)[0];
+        const trailing = value.match(/\s*$/)[0];
+        node.nodeValue = leading + (dictionary[key] || key) + trailing;
+      }
+      const labels = {
+        it: { language: "Lingua", menu: "Apri menu", file: "Contenuto del file sorgente", requirements: "Requisiti funzionali" },
+        en: { language: "Language", menu: "Open menu", file: "Source file contents", requirements: "Functional requirements" },
+        es: { language: "Idioma", menu: "Abrir menú", file: "Contenido del archivo fuente", requirements: "Requisitos funcionales" }
+      }[language];
+      document.querySelector(".language-picker label").textContent = labels.language;
+      document.getElementById("siteLanguage").setAttribute("aria-label", labels.language);
+      document.querySelector(".menu").setAttribute("aria-label", labels.menu);
+      document.getElementById("sourceOutput").setAttribute("aria-label", labels.file);
+      document.querySelector(".table-scroll").setAttribute("aria-label", labels.requirements);
+      document.getElementById("siteLanguage").value = language;
+      updateDynamicLanguage(language);
+    }
+
+    let activeLanguage = "it";
+    function tr(it, en, es) {
+      return activeLanguage === "en" ? en : activeLanguage === "es" ? es : it;
+    }
+    document.getElementById("siteLanguage").addEventListener("change", (event) => {
+      activeLanguage = event.target.value;
+      translatePage(activeLanguage);
+      renderSourceExplanation();
+    });
+
+    const sourceExplanationText = {
+      "GestioneAlbergo.java": [
+        "coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.",
+        "coordinates the CLI flow, reads search criteria, filters rooms, displays results and starts a booking.",
+        "coordina el flujo CLI, recibe los criterios, filtra las habitaciones, muestra resultados e inicia una reserva."
+      ],
+      "lettoreDatabase.java": [
+        "legge e valida il CSV, protegge la scrittura con un lock inter-processo e aggiorna lo stato della camera.",
+        "reads and validates the CSV, protects writes with an inter-process lock and updates room status.",
+        "lee y valida el CSV, protege la escritura con un bloqueo entre procesos y actualiza el estado."
+      ],
+      "Hotel.java": [
+        "rappresenta una struttura con nome, luogo, descrizione e camere. Non è ancora collegata al flusso CSV.",
+        "represents a hotel with a name, location, description and rooms. It is not yet connected to the CSV workflow.",
+        "representa un hotel con nombre, ubicación, descripción y habitaciones. Aún no está conectado al flujo CSV."
+      ],
+      "Camera.java": [
+        "modella numero, tipologia, descrizione e categoria della camera. È separata dal valore DatiCamera usato dal CSV.",
+        "models a room number, type, description and category. It is separate from the DatiCamera value used by the CSV.",
+        "modela el número, tipo, descripción y categoría de una habitación. Está separado del objeto DatiCamera del CSV."
+      ],
+      "Assistente.java": [
+        "contiene una demo di chat con un servizio remoto. La chiave deve essere configurata fuori dal sorgente.",
+        "contains a chat demo using a remote service. The API key must be configured outside the source code.",
+        "contiene una demostración de chat con un servicio remoto. La clave debe configurarse fuera del código."
+      ]
+    };
+
+    function renderSourceExplanation() {
+      const fileName = document.getElementById("sourceName").textContent;
+      const index = activeLanguage === "en" ? 1 : activeLanguage === "es" ? 2 : 0;
+      const intro = {
+        it: "Funzione principale:",
+        en: "Main purpose:",
+        es: "Función principal:"
+      }[activeLanguage];
+      document.getElementById("sourceExplanation").innerHTML =
+        "<strong>" + fileName + " " + intro + "</strong> " +
+        sourceExplanationText[fileName][index];
+    }
+
+    const SAMPLE_CSV = [
+      "hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra",
+      "Hotel Roma,1,101,DUS,Superior,LIBERA,colazione;parcheggio",
+      "Hotel Roma,1,102,TPL,Suite,LIBERA,colazione",
+      "Hotel Roma,1,103,SGL,Junior Suite,OCCUPATA,parcheggio",
+      "Hotel Milano,2,201,DBL,Deluxe,LIBERA,parcheggio",
+      "Hotel Milano,2,202,FAM,Standard,LIBERA,",
+      "Hotel Napoli,3,301,TWN,Superior,OCCUPATA,colazione",
+      "Hotel Napoli,3,302,QUAD,Suite,LIBERA,colazione;parcheggio"
+    ].join("\n");
+    const simCsvInput = document.getElementById("simCsvInput");
+    simCsvInput.value = SAMPLE_CSV;
+
+    const terminalCopy = {
+      it: {
+        start: "Avvia simulazione", begin: "Gestione Albergo",
+        command: "PS C:\\GestioneAlbergo> java GestioneAlbergo",
+        instructions: "Inserisci i dettagli per la ricerca stanza:",
+        category: "Categoria della stanza nei tuoi interessi(Standard, Superior, Deluxe, Junior Suite, Suite): ",
+        extras: "Interessato a dei servizi extra (si/no)?",
+        breakfast: "Interessato alla colazione (si/no)?",
+        parking: "Interessato al parcheggio (si/no)?",
+        matches: "Le stanze corrispondenti ai tuoi interessi sono:",
+        choose: "Quale di queste stanze vuoi prenotare? (inserisci un numero da 1 a {count}): ",
+        confirm: "La stanza contiene i servizi extra ({services}). Vuoi usufruirne (si/no)? ",
+        send: "Invia",
+        invalidYesNo: "Rispondi con si oppure no.",
+        invalidChoice: "Seleziona un numero presente nell'elenco.",
+        noMatch: "Nessuna camera libera corrisponde ai criteri di ricerca.",
+        result: "{i}. Nell'hotel {hotel} al piano {floor} la camera numero {number} {type} {category} {status}",
+        services: "   I servizi extra compresi con questa stanza/hotel sono: {services}",
+        success: "La stanza è stata prenotata con successo.",
+        successWithExtras: "La stanza è stata prenotata con successo. Hai scelto di usufruire dei servizi extra.",
+        loadError: "CSV non valido: {error}",
+        download: "Scarica il CSV di prova aggiornato",
+        askStart: "Premi “Avvia simulazione” per iniziare la ricerca guidata.",
+        empty: "nessuno"
+      },
+      en: {
+        start: "Start simulation", begin: "Hotel Management",
+        command: "PS C:\\GestioneAlbergo> java GestioneAlbergo",
+        instructions: "Enter the details to search for a room:",
+        category: "Room category of interest (Standard, Superior, Deluxe, Junior Suite, Suite): ",
+        extras: "Interested in extra services (yes/no)?",
+        breakfast: "Interested in breakfast (yes/no)?",
+        parking: "Interested in parking (yes/no)?",
+        matches: "Rooms matching your preferences are:",
+        choose: "Which of these rooms would you like to book? (enter a number from 1 to {count}): ",
+        confirm: "The room includes these extra services ({services}). Would you like to use them (yes/no)? ",
+        send: "Submit",
+        invalidYesNo: "Please answer yes or no.",
+        invalidChoice: "Choose a number from the list.",
+        noMatch: "No available room matches these search criteria.",
+        result: "{i}. At {hotel}, on floor {floor}, room number {number} {type} {category} {status}",
+        services: "   Extra services included with this room/hotel: {services}",
+        success: "The room has been booked successfully.",
+        successWithExtras: "The room has been booked successfully. You chose to use the extra services.",
+        loadError: "Invalid CSV: {error}",
+        download: "Download the updated test CSV",
+        askStart: "Press “Start simulation” to begin the guided search.",
+        empty: "none"
+      },
+      es: {
+        start: "Iniciar simulación", begin: "Gestión Hotelera",
+        command: "PS C:\\GestioneAlbergo> java GestioneAlbergo",
+        instructions: "Introduce los datos para buscar una habitación:",
+        category: "Categoría de habitación de interés (Standard, Superior, Deluxe, Junior Suite, Suite): ",
+        extras: "¿Te interesan servicios extra (sí/no)?",
+        breakfast: "¿Te interesa el desayuno (sí/no)?",
+        parking: "¿Te interesa el aparcamiento (sí/no)?",
+        matches: "Las habitaciones que coinciden con tus preferencias son:",
+        choose: "¿Cuál de estas habitaciones quieres reservar? (introduce un número del 1 al {count}): ",
+        confirm: "La habitación incluye estos servicios extra ({services}). ¿Quieres utilizarlos (sí/no)? ",
+        send: "Enviar",
+        invalidYesNo: "Responde sí o no.",
+        invalidChoice: "Elige un número de la lista.",
+        noMatch: "Ninguna habitación disponible coincide con los criterios.",
+        result: "{i}. En {hotel}, planta {floor}, habitación número {number} {type} {category} {status}",
+        services: "   Servicios extra incluidos con esta habitación/hotel: {services}",
+        success: "La habitación se ha reservado correctamente.",
+        successWithExtras: "La habitación se ha reservado correctamente. Has elegido utilizar los servicios extra.",
+        loadError: "CSV no válido: {error}",
+        download: "Descargar el CSV de prueba actualizado",
+        askStart: "Pulsa «Iniciar simulación» para comenzar la búsqueda guiada.",
+        empty: "ninguno"
+      }
+    };
+
+    function terminalText(key, values = {}) {
+      let text = (terminalCopy[activeLanguage] || terminalCopy.it)[key];
+      for (const [name, value] of Object.entries(values)) {
+        text = text.replaceAll("{" + name + "}", value);
+      }
+      return text;
+    }
+
+    function parseCsvDocument(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+      const input = text.replace(/^\uFEFF/, "");
+      for (let i = 0; i < input.length; i++) {
+        const char = input[i];
+        if (quoted) {
+          if (char === '"' && input[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            quoted = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"' && field.length === 0) {
+          quoted = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n" || char === "\r") {
+          if (char === "\r" && input[i + 1] === "\n") i++;
+          row.push(field);
+          if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+      if (quoted) throw new Error("Campo tra virgolette non terminato.");
+      row.push(field);
+      if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+      if (!rows.length || rows[0].map((cell) => cell.trim()).join(",") !== HEADER) {
+        throw new Error("Intestazione CSV non valida.");
+      }
+      return rows.slice(1).map((fields, index) => {
+        if (fields.length !== 7) throw new Error("Riga " + (index + 2) + ": servono 7 campi.");
+        const values = fields.map((value) => value.trim());
+        const [hotel, floor, number, type, category, status, services] = values;
+        if (!hotel || !isJavaInteger(floor) || !isJavaInteger(number) ||
+            !type || !category || !["LIBERA", "OCCUPATA"].includes(status.toUpperCase())) {
+          throw new Error("Dati mancanti o non validi nella riga " + (index + 2) + ".");
+        }
+        const extras = services ? services.split(";").map((service) => service.trim()) : [];
+        if (extras.some((service) => !service)) throw new Error("Servizio extra vuoto nella riga " + (index + 2) + ".");
+        return {
+          hotel, floor: Number(floor), number: Number(number), type, category,
+          status: status.toUpperCase(), services: extras, csvIndex: index
+        };
+      });
+    }
+
+    function isJavaInteger(value) {
+      if (!/^[+-]?\d+$/.test(value)) return false;
+      const number = Number(value);
+      return number >= -2147483648 && number <= 2147483647;
+    }
+
+    const terminalOutput = document.getElementById("terminalOutput");
+    const terminalPrompt = document.getElementById("terminalPrompt");
+    const simCsvStatus = document.getElementById("simCsvStatus");
+    let terminalState;
+
+    function printTerminal(text, kind = "") {
+      const line = document.createElement("p");
+      if (kind) line.className = kind;
+      line.textContent = text;
+      terminalOutput.appendChild(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function setCsvStatus(text, isError = false) {
+      simCsvStatus.textContent = text;
+      simCsvStatus.className = isError ? "status error" : "status";
+    }
+
+    function updateDynamicLanguage(language) {
+      const copy = {
+        it: {
+          csvHelp: "Intestazione richiesta: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra",
+          csvLabel: "Archivio CSV da provare", fileLabel: "Importa un file CSV",
+          generatorKey: "Inserisci la tua chiave gratuita",
+          prompt: "Esempio: nomi Hotel Roma, Milano e Napoli; più camere Suite con colazione e parcheggio.",
+          generated: "In attesa di dati", start: "Avvia simulazione"
+        },
+        en: {
+          csvHelp: "Required header: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra",
+          csvLabel: "CSV data to test", fileLabel: "Import a CSV file",
+          generatorKey: "Enter your free API key",
+          prompt: "Example: Hotel Roma, Milano and Napoli; more Suite rooms with breakfast and parking.",
+          generated: "Waiting for input", start: "Start simulation", useGenerated: "Use in simulator"
+        },
+        es: {
+          csvHelp: "Encabezado requerido: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra",
+          csvLabel: "Datos CSV para probar", fileLabel: "Importar un archivo CSV",
+          generatorKey: "Introduce tu clave API gratuita",
+          prompt: "Ejemplo: Hotel Roma, Milano y Napoli; más habitaciones Suite con desayuno y aparcamiento.",
+          generated: "Esperando datos", start: "Iniciar simulación", useGenerated: "Usar en el simulador"
+        }
+      }[language];
+      document.getElementById("csvFormatHelp").textContent = copy.csvHelp;
+      document.querySelector('label[for="simCsvInput"]').textContent = copy.csvLabel;
+      document.querySelector('label[for="simCsvFile"]').textContent = copy.fileLabel;
+      document.getElementById("apiKey").placeholder = copy.generatorKey;
+      document.getElementById("generatorPrompt").placeholder = copy.prompt;
+      document.getElementById("csvStatus").textContent = copy.generated;
+      document.getElementById("useGeneratedCsv").textContent = {
+        it: "Usa nel simulatore",
+        en: "Use in simulator",
+        es: "Usar en el simulador"
+      }[language];
+      const startButton = document.getElementById("startSimulation");
+      if (startButton) startButton.textContent = copy.start;
+      document.querySelectorAll("[data-terminal-action]").forEach((button) => {
+        button.textContent = button.dataset.terminalAction === "download"
+          ? terminalText("download")
+          : terminalText("start");
+      });
+      document.getElementById("terminalShellName").textContent = "PowerShell";
+      if (!terminalState?.started) {
+        terminalOutput.firstElementChild.textContent = terminalText("askStart");
+      }
+    }
+
+    function renderTerminalPrompt() {
+      const phase = terminalState.phase;
+      renderInlinePrompt(terminalState.prompts[phase].label, submitTerminalAnswer);
+    }
+
+    function renderInlinePrompt(label, submitAnswer, inputMode = "") {
+      terminalPrompt.replaceChildren();
+      const promptLabel = document.createElement("span");
+      promptLabel.className = "terminal-prompt-label";
+      promptLabel.textContent = label;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", label);
+      if (inputMode) input.inputMode = inputMode;
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") submitAnswer(input.value);
+      });
+      terminalPrompt.append(promptLabel, input);
+      input.focus();
+    }
+
+    function startTerminalSimulation() {
+      terminalOutput.replaceChildren();
+      terminalPrompt.replaceChildren();
+      terminalState = {
+        rooms: [], phase: 0, answers: [], results: [], prompts: [
+          { key: "type", label: terminalText("instructions") + " " },
+          { key: "category", label: terminalText("category") },
+          { key: "extras", label: terminalText("extras") + " " },
+          { key: "breakfast", label: terminalText("breakfast") + " " },
+          { key: "parking", label: terminalText("parking") + " " }
+        ],
+        started: true
+      };
+      printTerminal(terminalText("command"), "terminal-command");
+      printTerminal(terminalText("begin"));
+      renderTerminalPrompt();
+    }
+
+    function submitTerminalAnswer(rawAnswer) {
+      const answer = rawAnswer.trim();
+      const phase = terminalState.phase;
+      const question = terminalState.prompts[phase];
+      printTerminal(question.label + answer);
+      if (phase >= 2 && !isYesNo(answer)) {
+        printTerminal(terminalText("invalidYesNo"), "terminal-error");
+        renderTerminalPrompt();
+        return;
+      }
+      terminalState.answers.push(answer);
+      terminalState.phase++;
+      if (terminalState.phase < terminalState.prompts.length) {
+        renderTerminalPrompt();
+        return;
+      }
+      try {
+        terminalState.rooms = parseCsvDocument(simCsvInput.value);
+        showTerminalResults();
+      } catch (error) {
+        printTerminal(terminalText("loadError", { error: error.message }), "terminal-error");
+        finishTerminal();
+      }
+    }
+
+    function showTerminalResults() {
+      const [type, category, wantExtras, wantBreakfast, wantParking] = terminalState.answers;
+      terminalState.results = terminalState.rooms.filter((room) => {
+        if (room.status !== "LIBERA" ||
+            room.type.toLowerCase() !== type.toLowerCase() ||
+            room.category.toLowerCase() !== category.toLowerCase()) return false;
+        const services = room.services.map((service) => service.toLowerCase());
+        if (["si", "sì", "yes"].includes(wantExtras.toLowerCase()) && !services.length) return false;
+        if (["si", "sì", "yes"].includes(wantBreakfast.toLowerCase()) && !services.includes("colazione")) return false;
+        if (["si", "sì", "yes"].includes(wantParking.toLowerCase()) && !services.includes("parcheggio")) return false;
+        return true;
+      });
+      if (!terminalState.results.length) {
+        printTerminal(terminalText("noMatch"), "terminal-error");
+        finishTerminal();
+        return;
+      }
+      printTerminal("");
+      printTerminal(terminalText("matches"));
+      terminalState.results.forEach((room, index) => {
+        printTerminal("");
+        printTerminal(terminalText("result", {
+          i: index + 1, hotel: room.hotel, floor: room.floor, number: room.number,
+          type: room.type, category: room.category, status: room.status,
+        }));
+        printTerminal(terminalText("services", {
+          services: room.services.join(", ") || terminalText("empty")
+        }));
+      });
+      terminalState.phase = "select";
+      const label = terminalText("choose", { count: terminalState.results.length });
+      renderInlinePrompt(label, selectTerminalRoom, "numeric");
+    }
+
+    function selectTerminalRoom(value) {
+      const text = String(value).trim();
+      const choice = /^[+-]?\d+$/.test(text) ? Number(text) : NaN;
+      const choosePrompt = terminalText("choose", { count: terminalState.results.length });
+      printTerminal(choosePrompt + text);
+      if (!Number.isInteger(choice) || choice < 1 || choice > 2147483647
+          || choice > terminalState.results.length) {
+        printTerminal(terminalText("invalidChoice"), "terminal-error");
+        const input = terminalPrompt.querySelector("input");
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
+        return;
+      }
+      const room = terminalState.results[choice - 1];
+      terminalState.selectedRoom = room;
+      if (room.services.length) {
+        terminalState.phase = "confirm";
+        const label = terminalText("confirm", { services: room.services.join(", ") });
+        renderInlinePrompt(label, confirmTerminalRoom);
+      } else {
+        confirmTerminalRoom("no");
+      }
+    }
+
+    function confirmTerminalRoom(answer) {
+      const normalized = answer.trim().toLowerCase();
+      const label = terminalText("confirm", {
+        services: terminalState.selectedRoom.services.join(", ")
+      });
+      if (terminalState.selectedRoom.services.length) {
+        printTerminal(label + answer);
+      }
+      if (!isYesNo(normalized)) {
+        printTerminal(terminalText("invalidYesNo"), "terminal-error");
+        const input = terminalPrompt.querySelector("input");
+        if (input) input.value = "";
+        return;
+      }
+      terminalState.selectedRoom.status = "OCCUPATA";
+      terminalState.usesExtras = terminalState.selectedRoom.services.length > 0
+        && isAffirmative(normalized);
+      printTerminal(terminalText(
+        terminalState.usesExtras ? "successWithExtras" : "success"
+      ), "terminal-success");
+      finishTerminal();
+    }
+
+    function finishTerminal() {
+      printTerminal("PS C:\\GestioneAlbergo>", "terminal-shell-prompt");
+      terminalPrompt.replaceChildren();
+      if (terminalState.selectedRoom) {
+        const download = document.createElement("button");
+        download.type = "button";
+        download.className = "terminal-action";
+        download.dataset.terminalAction = "download";
+        download.textContent = terminalText("download");
+        download.addEventListener("click", downloadSimulatedCsv);
+        terminalPrompt.appendChild(download);
+      }
+      const restart = document.createElement("button");
+      restart.type = "button";
+      restart.className = "terminal-action";
+      restart.dataset.terminalAction = "restart";
+      restart.textContent = terminalText("start");
+      restart.addEventListener("click", startTerminalSimulation);
+      terminalPrompt.appendChild(restart);
+    }
+
+    function isAffirmative(answer) {
+      const normalized = answer.toLowerCase();
+      return activeLanguage === "en"
+        ? normalized === "yes"
+        : activeLanguage === "es"
+          ? normalized === "si" || normalized === "sí"
+          : normalized === "si" || normalized === "sì";
+    }
+
+    function isYesNo(answer) {
+      const normalized = answer.toLowerCase();
+      return isAffirmative(normalized) || normalized === "no";
+    }
+
+    function downloadSimulatedCsv() {
+      const rows = [HEADER];
+      for (const room of terminalState.rooms) {
+        rows.push([
+          escapeCsv(room.hotel), room.floor, room.number, room.type,
+          escapeCsv(room.category), room.status,
+          escapeCsv(room.services.join(";"))
+        ].join(","));
+      }
+      const blob = new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "database_alberghi_simulazione.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("startSimulation").addEventListener("click", startTerminalSimulation);
+    document.getElementById("useSampleCsv").addEventListener("click", () => {
+      simCsvInput.value = SAMPLE_CSV;
+      setCsvStatus(tr("CSV di esempio pronto", "Sample CSV ready", "CSV de ejemplo listo"));
+    });
+    simCsvInput.addEventListener("input", () => setCsvStatus(tr("CSV modificato", "CSV edited", "CSV modificado")));
+    document.getElementById("simCsvFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      simCsvInput.value = await file.text();
+      setCsvStatus(tr("File caricato: ", "File loaded: ", "Archivo cargado: ") + file.name);
+    });
+
     const sourceExplanations = {
       "GestioneAlbergo.java": "<strong>GestioneAlbergo.java:</strong> coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.",
       "lettoreDatabase.java": "<strong>lettoreDatabase.java:</strong> legge e valida il CSV, protegge la scrittura con un lock inter-processo e aggiorna lo stato della camera.",
@@ -692,7 +2049,7 @@
       const output = document.getElementById("sourceOutput");
       const status = document.getElementById("sourceStatus");
       document.getElementById("sourceName").textContent = fileName;
-      document.getElementById("sourceExplanation").innerHTML = sourceExplanations[fileName];
+      renderSourceExplanation();
       status.textContent = "Caricamento...";
       try {
         const response = await fetch("./" + encodeURIComponent(fileName));
@@ -800,7 +2157,7 @@
         const fields = parseCsvLine(lines[i]);
         if (fields.length !== 7) throw new Error("Riga " + (i + 1) + ": sono richiesti 7 campi.");
         const [hotel, floor, number, tipologia, categoria, stato, services] = fields.map((v) => v.trim());
-        if (!hotel || !Number.isInteger(Number(floor)) || !Number.isInteger(Number(number))) {
+        if (!hotel || !isJavaInteger(floor) || !isJavaInteger(number)) {
           throw new Error("Riga " + (i + 1) + ": dati numerici o hotel non validi.");
         }
         if (!TIPOLOGIE.includes(tipologia) || !CATEGORIE.includes(categoria) || !STATI.includes(stato)) {
@@ -885,6 +2242,7 @@
       const status = document.getElementById("csvStatus");
       const output = document.getElementById("csvOutput");
       const download = document.getElementById("downloadCsv");
+      const useGenerated = document.getElementById("useGeneratedCsv");
       const generate = document.getElementById("generateButton");
 
       const prompt =
@@ -902,36 +2260,61 @@
 
       output.value = "";
       download.disabled = true;
+      useGenerated.disabled = true;
       generate.disabled = true;
       status.className = "status";
       status.textContent = "Generazione in corso...";
       try {
         let csv;
         if (apiKey) {
-          csv = provider === "google"
-            ? await generateWithGoogle(apiKey, prompt)
-            : await generateWithGroq(apiKey, prompt);
+          try {
+            const response = provider === "google"
+              ? await generateWithGoogle(apiKey, prompt)
+              : await generateWithGroq(apiKey, prompt);
+            csv = validateCsv(response);
+            status.className = "status ok";
+            status.textContent = tr(
+              "CSV generato dall'IA e compatibile",
+              "AI-generated compatible CSV",
+              "CSV compatible generado por IA"
+            );
+          } catch (error) {
+            csv = validateCsv(localCsv(hotelCount, roomCount, floorCount, freePercent));
+            const detail = error instanceof Error ? error.message : String(error);
+            status.className = "status error";
+            status.textContent = tr(
+              "Generazione API non riuscita (",
+              "API generation failed (",
+              "Falló la generación mediante API ("
+            ) + detail + tr(
+              "). Creato un CSV locale compatibile.",
+              "). A compatible local CSV was generated.",
+              "). Se generó un CSV local compatible."
+            );
+          }
         } else {
-          csv = localCsv(hotelCount, roomCount, floorCount, freePercent);
-        }
-        try {
-          csv = validateCsv(csv);
+          csv = validateCsv(localCsv(hotelCount, roomCount, floorCount, freePercent));
           status.className = "status ok";
-          status.textContent = "CSV valido e compatibile";
-        } catch (validationError) {
-          csv = localCsv(hotelCount, roomCount, floorCount, freePercent);
-          csv = validateCsv(csv);
-          status.className = "status";
-          status.textContent = "Risposta AI non valida: creato CSV coerente locale";
+          status.textContent = tr(
+            "CSV locale generato e compatibile",
+            "Valid local CSV generated",
+            "CSV local generado y compatible"
+          );
         }
         output.value = csv;
         download.disabled = false;
+        useGenerated.disabled = false;
       } catch (error) {
-        const csv = validateCsv(localCsv(hotelCount, roomCount, floorCount, freePercent));
-        output.value = csv;
-        download.disabled = false;
-        status.className = "status";
-        status.textContent = "API non disponibile: creato CSV locale coerente";
+        const detail = error instanceof Error ? error.message : String(error);
+        status.className = "status error";
+        status.textContent = tr(
+          "Generazione CSV non riuscita: ",
+          "CSV generation failed: ",
+          "No se pudo generar el CSV: "
+        ) + detail;
+        output.value = "";
+        download.disabled = true;
+        useGenerated.disabled = true;
       } finally {
         generate.disabled = false;
       }
@@ -949,6 +2332,19 @@
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("useGeneratedCsv").addEventListener("click", () => {
+      simCsvInput.value = document.getElementById("csvOutput").value;
+      setCsvStatus(tr(
+        "CSV generato copiato nel simulatore.",
+        "Generated CSV copied to the simulator.",
+        "CSV generado copiado en el simulador."
+      ));
+      document.getElementById("simulatore").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
     });
 
     const observer = new IntersectionObserver((entries) => {
@@ -980,6 +2376,8 @@
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
     sections.forEach((section) => navObserver.observe(section));
+    translatePage("it");
+    renderSourceExplanation();
   </script>
 </body>
 </html>

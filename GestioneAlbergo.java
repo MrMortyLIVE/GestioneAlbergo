@@ -9,9 +9,7 @@ public class GestioneAlbergo {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Gestione Albergo");
-        System.out.println("Inserisci i dettagli per la ricerca stanza:");
-
-        System.out.print("Tipologia di stanza nei tuoi interessi(SGL, DUS, TPL, TWN, DBL, QUAD, FAM): ");
+        System.out.print("Inserisci i dettagli per la ricerca stanza: ");
         String tipologia = scanner.nextLine().trim();
 
         System.out.print("Categoria della stanza nei tuoi interessi(Standard, Superior, Deluxe, Junior Suite, Suite): ");

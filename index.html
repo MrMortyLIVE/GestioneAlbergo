@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
+  <script type="text/javascript" src="https://embeds.iubenda.com/widgets/7c4940a8-343c-4bf3-af0b-0c112d2ae6f4.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gestione Albergo — Progetto OOP completo</title>
@@ -515,6 +516,148 @@
       font-style: italic;
     }
     .quote::before { content: "“"; position: absolute; left: 12px; top: -20px; color: #93c5fd; font-size: 90px; font-style: normal; }
+    .privacy-note { border-left: 4px solid var(--amber); }
+    .privacy-note code { overflow-wrap: anywhere; }
+    .cookie-status { margin-top: 16px; }
+    .cookie-status strong { color: #7c4a03; }
+    .site-chat {
+      position: fixed;
+      z-index: 60;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px));
+      display: grid;
+      justify-items: end;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .chat-launcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 18px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(16,35,63,.24);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .chat-launcher:hover { transform: translateY(-2px); }
+    .chat-launcher:focus-visible, .chat-panel button:focus-visible,
+    .chat-panel input:focus-visible {
+      outline: 3px solid #8edbcf;
+      outline-offset: 3px;
+    }
+    .chat-launcher-icon { font-size: 20px; line-height: 1; }
+    .chat-panel {
+      display: grid;
+      grid-template-rows: auto minmax(150px, 1fr) auto auto;
+      width: min(370px, calc(100vw - 32px));
+      max-height: min(540px, calc(100dvh - 110px));
+      padding: 0;
+      overflow: hidden;
+      scroll-margin-top: 0;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 20px;
+      background: rgba(255,255,255,.97);
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(16,35,63,.25);
+    }
+    .chat-panel[hidden] { display: none; }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--navy);
+      color: white;
+    }
+    .chat-header h2 { margin: 0; font-size: 16px; }
+    .chat-header p { margin: 2px 0 0; color: #d7e6ea; font-size: 12px; }
+    .chat-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 150px;
+      overflow-y: auto;
+      padding: 14px;
+      overscroll-behavior: contain;
+    }
+    .chat-message {
+      max-width: 90%;
+      padding: 10px 12px;
+      border-radius: 14px 14px 14px 4px;
+      background: #edf4f5;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .chat-message.user {
+      align-self: flex-end;
+      border-radius: 14px 14px 4px 14px;
+      background: #dcefeb;
+    }
+    .chat-quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 14px 12px;
+    }
+    .chat-quick-questions button {
+      border: 1px solid #c8d8dc;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #e1e9eb;
+    }
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #b9c9ce;
+      border-radius: 12px;
+      font: inherit;
+    }
+    .chat-form button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0 14px;
+      background: var(--navy);
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .chat-privacy {
+      margin: 0;
+      padding: 0 14px 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
 
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
@@ -779,6 +922,9 @@
       .terminal-tabs span { font-size: 9px; }
       .terminal-shell-name { flex: 0 0 auto; gap: 6px; }
       .csv-input-panel .status { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+      .site-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px)); }
+      .chat-launcher { min-height: 50px; padding: 0 15px; }
+      .chat-panel { width: min(370px, calc(100vw - 24px)); max-height: min(540px, calc(100dvh - 86px)); }
       table { font-size: 13px; }
       th, td { padding: 9px 7px; }
     }
@@ -816,6 +962,7 @@
       <a href="#qualita">Qualità</a>
       <a href="#etica">Etica</a>
       <a href="#pubblicazione">Pubblicazione</a>
+      <a href="#privacy">Privacy</a>
       <a href="#csv-generator">CSV</a>
     </nav>
     <div class="language-picker">
@@ -1137,6 +1284,44 @@
       </div>
     </section>
 
+    <section id="privacy" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Informazioni per chi visita il sito</div>
+        <h2>Privacy e cookie</h2>
+        <p class="lead">Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.</p>
+      </div>
+      <div class="grid">
+        <article class="card full privacy-note">
+          <strong>Da completare prima di andare online</strong>
+          <p>Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.</p>
+        </article>
+        <article class="card">
+          <h3>Chat FAQ</h3>
+          <p>La chat risponde a domande predefinite direttamente nel browser. In questa versione non usa un modello AI, non richiede API key, non invia il testo digitato a un server e non salva la cronologia. Non inserire dati personali, credenziali o informazioni riservate. La chat non invia segnalazioni di malfunzionamento: indica solo come raccogliere informazioni non personali utili all’assistenza.</p>
+        </article>
+        <article class="card">
+          <h3>Generatore CSV e API esterne</h3>
+          <p>La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].</p>
+        </article>
+        <article class="card">
+          <h3>Dati tecnici del sito</h3>
+          <p>Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.</p>
+        </article>
+        <article class="card">
+          <h3>Cookie e preferenze</h3>
+          <p>Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.</p>
+          <p><a href="https://www.iubenda.com/en/help/1205-cookie-solution" target="_blank" rel="noopener noreferrer">Guida ufficiale all’integrazione iubenda</a>.</p>
+          <p>Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.</p>
+          <div class="callout cookie-status" role="status"><strong>Snippet iubenda presente · verifica sul dominio necessaria</strong><br>Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.</div>
+          <button class="terminal-action iubenda-cs-preferences-link" id="cookiePreferences" type="button">Gestisci preferenze cookie</button>
+        </article>
+        <article class="card">
+          <h3>Diritti e richieste</h3>
+          <p>Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="csv-generator" class="reveal">
       <div class="section-head">
         <div class="kicker">Generatore compatibile</div>
@@ -1196,6 +1381,33 @@
   <div class="closing-photo" role="img" aria-label="Piscina e hotel illuminato al crepuscolo">
     <img src="hotel-footer.jpg" alt="">
   </div>
+  <footer>
+    <strong>Gestione Albergo</strong>
+    <p><a href="#privacy">Privacy e cookie</a> · Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.</p>
+  </footer>
+
+  <aside class="site-chat" aria-label="Chat di assistenza">
+    <section class="chat-panel" id="siteChatPanel" aria-labelledby="chatTitle" hidden>
+      <header class="chat-header">
+        <div>
+          <h2 id="chatTitle">Assistente del sito</h2>
+          <p>FAQ locali · nessuna API</p>
+        </div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Chiudi chat">×</button>
+      </header>
+      <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+      <div class="chat-quick-questions" id="chatQuickQuestions" aria-label="Domande frequenti"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" maxlength="400" autocomplete="off" aria-label="Scrivi una domanda" placeholder="Scrivi una domanda…">
+        <button type="submit">Invia</button>
+      </form>
+      <p class="chat-privacy">Non inviare dati personali, password o API key. La chat non inoltra segnalazioni.</p>
+    </section>
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-controls="siteChatPanel" aria-expanded="false">
+      <span class="chat-launcher-icon" aria-hidden="true">▤</span>
+      <span id="chatLauncherLabel">Chatta con noi</span>
+    </button>
+  </aside>
 
   <script>
     const localeText = {
@@ -1203,7 +1415,7 @@
         "Gestione Albergo — Progetto OOP completo": "Hotel Management — Complete OOP Project",
         "Prodotto": "Overview", "Requisiti": "Requirements", "Architettura": "Architecture",
         "Codice": "Source", "Simulatore": "Try it", "Test": "Testing", "Qualità": "Quality",
-        "Etica": "Ethics", "Pubblicazione": "Publishing", "CSV": "CSV",
+        "Etica": "Ethics", "Pubblicazione": "Publishing", "Privacy": "Privacy", "CSV": "CSV",
         "Lingua": "Language", "Seleziona lingua": "Select language",
         "Informatica · Progressivo Esercizi 07": "Computing · Exercise 07",
         "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Project documentation for the Java application: requirements, OOP architecture, stress testing, software quality and professional responsibility.",
@@ -1290,6 +1502,26 @@
         "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici: non dichiarare conformità attuale sulla loro sola base. Consultare il catalogo ufficiale per edizioni, revisioni e stato.": "ISO/IEC 9126 and ISO/IEC 12119 are historical references; do not claim current conformity on that basis alone. Check the official catalogue for editions, revisions and status.",
         "06 · Educazione civica": "06 · Ethics and civic responsibility",
         "Condotta etica, professionale e deontologica": "Ethical and professional conduct",
+        "Informazioni per chi visita il sito": "Information for visitors",
+        "Privacy e cookie": "Privacy and cookies",
+        "Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.": "Draft notice to complete and review before publication. Bracketed fields require real details and have not been invented.",
+        "Da completare prima di andare online": "Complete before going live",
+        "Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.": "Data controller: [NAME OR LEGAL ENTITY AND ADDRESS]. Privacy contact: [CONTACT EMAIL]. Website: [DOMAIN]. Hosting and technical logs: [PROVIDER AND LOG DETAILS]. This draft is not legal advice and does not replace current notices from the services used.",
+        "Chat FAQ": "FAQ chat",
+        "La chat risponde a domande predefinite direttamente nel browser. In questa versione non usa un modello AI, non richiede API key, non invia il testo digitato a un server e non salva la cronologia. Non inserire dati personali, credenziali o informazioni riservate. La chat non invia segnalazioni di malfunzionamento: indica solo come raccogliere informazioni non personali utili all’assistenza.": "The chat answers predefined questions directly in the browser. This version does not use an AI model, require an API key, send typed text to a server or save chat history. Do not enter personal data, credentials or confidential information. The chat cannot submit fault reports; it only explains what non-personal information may help support.",
+        "Generatore CSV e API esterne": "CSV generator and external APIs",
+        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].": "Local generation does not require an external service. If you select Google AI Studio or Groq and submit a request, the browser sends the entered API key, parameters and prompt directly to that provider; the response is then processed in the browser. Review the provider's privacy notice and terms before use. Do not include personal data or secrets in prompts. Provider, transfer and retention details: [CHECK THE PROVIDER TERMS AND COMPLETE].",
+        "Dati tecnici del sito": "Website technical data",
+        "Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.": "The website host may process IP address, date/time and request data in technical logs for service delivery and security. Verify and state the actual provider, retention periods and applicable basis here: [HOSTING, LOGS, RETENTION AND CONTACT]. No analytics service has been configured on this page.",
+        "Cookie e preferenze": "Cookies and preferences",
+        "Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.": "The iubenda Cookie Solution snippet has been added to the page head. Its configuration includes a banner and a floating button to reopen preferences. Before treating consent management as active, test the banner, rejection, customization, preference recording and prior blocking on the correct HTTPS domain. Check that the iubenda Cookie Policy lists every service actually used by this site.",
+        "Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.": "The CMP is loaded from the iubenda domain and manages the banner and preferences. Check the iubenda-generated policy for the technical data and preferences it processes, retention periods and recipients; add these details to this site's notice.",
+        "Snippet iubenda presente · verifica sul dominio necessaria": "iubenda snippet present · domain testing required",
+        "Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.": "The snippet sets ownerName to the website URL and the banner language to Italian only. In the iubenda dashboard, replace ownerName with the actual controller name, enable English and Spanish if you keep those site languages, and check that policies and services are up to date. Reopen preferences with the button below or the iubenda icon at the bottom right.",
+        "Gestisci preferenze cookie": "Manage cookie preferences",
+        "· Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.": "· Draft notice: add the controller, contact and hosting details, and test iubenda before publication.",
+        "Diritti e richieste": "Rights and requests",
+        "Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.": "For requests about personal data, contact the controller at [CONTROLLER EMAIL]. Before publication, complete this contact and information on purposes, legal bases, recipients, transfers, retention periods and applicable rights, based on the actual processing.",
         "Prima della messa online": "Before publishing", "Checklist per una pubblicazione responsabile": "Responsible publication checklist",
         "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Applicable rules depend on who publishes, where they operate and which services they provide. This checklist is technical and informational; it does not replace legal review or certification.",
         "Diritti e responsabilità": "Rights and accountability",
@@ -1364,7 +1596,7 @@
         "Gestione Albergo — Progetto OOP completo": "Gestión Hotelera — Proyecto OOP completo",
         "Prodotto": "Proyecto", "Requisiti": "Requisitos", "Architettura": "Arquitectura",
         "Codice": "Código", "Simulatore": "Simulador", "Test": "Pruebas", "Qualità": "Calidad",
-        "Etica": "Ética", "Pubblicazione": "Publicación", "CSV": "CSV", "Lingua": "Idioma", "Seleziona lingua": "Seleccionar idioma",
+        "Etica": "Ética", "Pubblicazione": "Publicación", "Privacy": "Privacidad", "CSV": "CSV", "Lingua": "Idioma", "Seleziona lingua": "Seleccionar idioma",
         "Informatica · Progressivo Esercizi 07": "Informática · Ejercicio 07",
         "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Documentación del proyecto Java: requisitos, arquitectura OOP, pruebas de carga, calidad del software y responsabilidad profesional.",
         "Esplora il progetto": "Ver el proyecto", "Esamina il codice": "Ver el código",
@@ -1447,6 +1679,26 @@
         "ISO/IEC 9126 e ISO/IEC 12119 sono riferimenti storici: non dichiarare conformità attuale sulla loro sola base. Consultare il catalogo ufficiale per edizioni, revisioni e stato.": "ISO/IEC 9126 e ISO/IEC 12119 son referencias históricas; no declares conformidad actual basándote únicamente en ellas. Consulta el catálogo oficial para comprobar ediciones, revisiones y estado.",
         "06 · Educazione civica": "06 · Ética y responsabilidad",
         "Condotta etica, professionale e deontologica": "Conducta ética y profesional",
+        "Informazioni per chi visita il sito": "Información para quienes visitan el sitio",
+        "Privacy e cookie": "Privacidad y cookies",
+        "Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.": "Borrador informativo que debe completarse y revisarse antes de publicar. Los campos entre corchetes requieren datos reales; no se han inventado.",
+        "Da completare prima di andare online": "Completar antes de publicar",
+        "Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.": "Responsable del tratamiento: [NOMBRE O RAZÓN SOCIAL Y DIRECCIÓN]. Contacto de privacidad: [CORREO DE CONTACTO]. Sitio web: [DOMINIO]. Alojamiento y registros técnicos: [PROVEEDOR E INFORMACIÓN DE REGISTROS]. Este borrador no constituye asesoramiento jurídico ni sustituye los avisos actualizados de los servicios utilizados.",
+        "Chat FAQ": "Chat de preguntas frecuentes",
+        "La chat risponde a domande predefinite direttamente nel browser. In questa versione non usa un modello AI, non richiede API key, non invia il testo digitato a un server e non salva la cronologia. Non inserire dati personali, credenziali o informazioni riservate. La chat non invia segnalazioni di malfunzionamento: indica solo come raccogliere informazioni non personali utili all’assistenza.": "El chat responde a preguntas predefinidas directamente en el navegador. Esta versión no usa un modelo de IA, no requiere una clave API, no envía el texto a un servidor ni guarda el historial. No introduzcas datos personales, credenciales ni información confidencial. El chat no envía avisos de fallos; solo indica qué información no personal puede ayudar al soporte.",
+        "Generatore CSV e API esterne": "Generador CSV y API externas",
+        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].": "La generación local no requiere servicios externos. Si eliges Google AI Studio o Groq y envías una solicitud, el navegador transmite directamente al proveedor elegido la clave API introducida, los parámetros y el mensaje; la respuesta se procesa en el navegador. Consulta la política de privacidad y las condiciones del proveedor antes de usarlo. No incluyas datos personales ni secretos. Proveedores, transferencias y conservación: [VERIFICAR LAS CONDICIONES DEL PROVEEDOR Y COMPLETAR].",
+        "Dati tecnici del sito": "Datos técnicos del sitio",
+        "Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.": "El proveedor que aloje el sitio podría tratar la dirección IP, la fecha y hora y los datos de las solicitudes en registros técnicos para prestar y proteger el servicio. Verifica e indica aquí el proveedor real, los plazos de conservación y la base aplicable: [ALOJAMIENTO, REGISTROS, CONSERVACIÓN Y CONTACTO]. Esta página no tiene configurado un servicio de analítica.",
+        "Cookie e preferenze": "Cookies y preferencias",
+        "Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.": "El código de Cookie Solution de iubenda se ha añadido al encabezado. La configuración incluye un banner y un botón flotante para volver a abrir las preferencias. Antes de considerar activa la gestión del consentimiento, prueba en el dominio HTTPS correcto el banner, el rechazo, la personalización, el registro de preferencias y el bloqueo previo de servicios. Comprueba que la política de cookies de iubenda incluya todos los servicios utilizados por este sitio.",
+        "Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.": "El CMP se carga desde el dominio de iubenda y gestiona el banner y las preferencias. Consulta en la política generada por iubenda qué datos técnicos y preferencias procesa, durante cuánto tiempo y con qué destinatarios; incluye estos detalles en el aviso de privacidad del sitio.",
+        "Snippet iubenda presente · verifica sul dominio necessaria": "Código de iubenda presente · falta probar el dominio",
+        "Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.": "El código configura ownerName con la URL del sitio y el idioma del banner solo en italiano. En el panel de iubenda, sustitúyelo por el nombre real del responsable, activa inglés y español si mantienes esos idiomas en el sitio y comprueba que las políticas y los servicios estén actualizados. Abre las preferencias con el botón de abajo o con el icono de iubenda en la esquina inferior derecha.",
+        "Gestisci preferenze cookie": "Gestionar preferencias de cookies",
+        "· Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.": "· Aviso provisional: completa responsable, contacto y alojamiento y prueba iubenda antes de publicar.",
+        "Diritti e richieste": "Derechos y solicitudes",
+        "Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.": "Para solicitudes sobre datos personales, contacta con el responsable en [CORREO DEL RESPONSABLE]. Antes de publicar, completa este contacto y la información sobre fines, bases jurídicas, destinatarios, transferencias, plazos de conservación y derechos aplicables según los tratamientos reales.",
         "Prima della messa online": "Antes de publicar", "Checklist per una pubblicazione responsabile": "Lista para una publicación responsable",
         "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Las reglas aplicables dependen de quién publica, dónde opera y qué servicios ofrece. Esta lista es técnica e informativa; no sustituye una revisión legal ni una certificación.",
         "Diritti e responsabilità": "Derechos y responsabilidades",
@@ -1555,7 +1807,162 @@
       activeLanguage = event.target.value;
       translatePage(activeLanguage);
       renderSourceExplanation();
+      chatMessages.replaceChildren();
+      renderChatInterface();
     });
+
+    const chatPanel = document.getElementById("siteChatPanel");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatCopy = {
+      it: {
+        title: "Assistente del sito", subtitle: "FAQ locali · nessuna API",
+        launcher: "Chatta con noi", open: "Apri chat", close: "Chiudi chat",
+        send: "Invia", input: "Scrivi una domanda…",
+        privacy: "Non inviare dati personali, password o API key. La chat non inoltra segnalazioni.",
+        welcome: "Ciao! Posso aiutarti a capire come funziona il simulatore, i servizi disponibili o cosa controllare se non trovi camere.",
+        questions: [
+          ["Come funziona il programma?", "how"],
+          ["Perché non trovo camere?", "rooms"],
+          ["Quali servizi offrite?", "services"],
+          ["Ho avuto un malfunzionamento", "bug"]
+        ],
+        answers: {
+          how: "Nel simulatore premi “Avvia simulazione”. Inserisci tipologia (per esempio DUS), categoria (per esempio Superior) e rispondi si/no alle domande sui servizi. Se ci sono risultati, scegli il numero e conferma la prenotazione simulata.",
+          rooms: "Controlla che il CSV contenga camere con stato LIBERA e che tipologia e categoria corrispondano esattamente. Se richiedi colazione, parcheggio o servizi extra, anche questi devono corrispondere. Puoi premere “Ripristina esempio” e provare DUS + Superior.",
+          services: "Il programma filtra i servizi presenti nel CSV. Nell’esempio trovi colazione e parcheggio; la disponibilità varia in base alle righe del file. Il progetto non offre servizi alberghieri reali né gestisce pagamenti o soggiorni.",
+          bug: "Questa chat non invia segnalazioni e non è collegata a un operatore. Annota pagina, browser, passaggi per riprodurre il problema e messaggio di errore; non includere dati personali, password o API key. Il contatto del titolare/supporto deve ancora essere configurato.",
+          api: "La chat FAQ non usa API key. Solo il generatore CSV può inviare facoltativamente prompt e chiave al provider AI scelto (Google o Groq). Non incollare qui chiavi o credenziali.",
+          privacy: "I messaggi di questa chat restano nella pagina aperta: non vengono inviati né salvati dalla chat. Il pulsante flottante iubenda apre le preferenze cookie; verifica la sezione Privacy e cookie per lo stato della configurazione."
+        },
+        fallback: "Posso rispondere su come usare il simulatore, camere non trovate, servizi, API key o malfunzionamenti. Prova una delle domande rapide qui sotto."
+      },
+      en: {
+        title: "Site assistant", subtitle: "Local FAQs · no API",
+        launcher: "Chat with us", open: "Open chat", close: "Close chat",
+        send: "Send", input: "Ask a question…",
+        privacy: "Do not send personal data, passwords or API keys. This chat does not submit support reports.",
+        welcome: "Hello! I can explain the simulator, available services, or what to check when no rooms are found.",
+        questions: [
+          ["How does it work?", "how"],
+          ["Why are no rooms found?", "rooms"],
+          ["Which services are available?", "services"],
+          ["I found a problem", "bug"]
+        ],
+        answers: {
+          how: "In the simulator, press “Start simulation”. Enter a room type (for example DUS), a category (for example Superior), then answer yes/no to the service questions. If rooms match, choose a number to complete the simulated booking.",
+          rooms: "Check that the CSV contains rooms marked LIBERA and that type and category match exactly. Requested breakfast, parking or extra services must also match. Press “Restore sample” and try DUS + Superior.",
+          services: "The program filters services listed in the CSV. The sample includes breakfast and parking; availability depends on the file. This project does not provide real hotel services or handle payments or stays.",
+          bug: "This chat cannot send a support report and is not connected to an agent. Note the page, browser, steps to reproduce and error message; do not include personal data, passwords or API keys. The owner/support contact has not been configured yet.",
+          api: "The FAQ chat does not use API keys. Only the CSV generator can optionally send your prompt and key to the selected AI provider (Google or Groq). Do not paste credentials here.",
+          privacy: "Chat messages stay in the open page: this chat does not send or save them. Use the floating iubenda button to open cookie preferences; see the Privacy and cookies section for configuration status."
+        },
+        fallback: "I can help with the simulator, missing rooms, services, API keys or problems. Try one of the quick questions below."
+      },
+      es: {
+        title: "Asistente del sitio", subtitle: "Preguntas frecuentes locales · sin API",
+        launcher: "Chatea con nosotros", open: "Abrir chat", close: "Cerrar chat",
+        send: "Enviar", input: "Escribe una pregunta…",
+        privacy: "No envíes datos personales, contraseñas ni claves API. El chat no envía avisos de soporte.",
+        welcome: "¡Hola! Puedo explicar el simulador, los servicios disponibles o qué comprobar si no aparecen habitaciones.",
+        questions: [
+          ["¿Cómo funciona?", "how"],
+          ["¿Por qué no hay habitaciones?", "rooms"],
+          ["¿Qué servicios hay?", "services"],
+          ["He encontrado un problema", "bug"]
+        ],
+        answers: {
+          how: "En el simulador, pulsa «Iniciar simulación». Introduce el tipo (por ejemplo, DUS), la categoría (por ejemplo, Superior) y responde sí/no a las preguntas sobre servicios. Si hay resultados, elige un número para completar la reserva simulada.",
+          rooms: "Comprueba que el CSV contenga habitaciones con estado LIBERA y que el tipo y la categoría coincidan exactamente. También deben coincidir el desayuno, el aparcamiento o los servicios extra solicitados. Pulsa «Restaurar ejemplo» y prueba DUS + Superior.",
+          services: "El programa filtra los servicios indicados en el CSV. El ejemplo incluye desayuno y aparcamiento; su disponibilidad depende del archivo. Este proyecto no ofrece servicios hoteleros reales ni gestiona pagos o estancias.",
+          bug: "Este chat no envía avisos y no está conectado con un operador. Anota la página, el navegador, los pasos para reproducir el problema y el mensaje de error; no incluyas datos personales, contraseñas ni claves API. El contacto de soporte aún no está configurado.",
+          api: "El chat de preguntas frecuentes no usa claves API. Solo el generador CSV puede enviar opcionalmente el mensaje y la clave al proveedor de IA elegido (Google o Groq). No pegues credenciales aquí.",
+          privacy: "Los mensajes permanecen en la página abierta: el chat no los envía ni guarda. Usa el botón flotante de iubenda para abrir las preferencias de cookies; consulta la sección Privacidad y cookies para ver el estado de la configuración."
+        },
+        fallback: "Puedo ayudar con el simulador, habitaciones no encontradas, servicios, claves API o problemas. Prueba una de las preguntas rápidas."
+      }
+    };
+
+    function renderChatInterface() {
+      const copy = chatCopy[activeLanguage] || chatCopy.it;
+      document.getElementById("chatTitle").textContent = copy.title;
+      document.querySelector(".chat-header p").textContent = copy.subtitle;
+      document.getElementById("chatLauncherLabel").textContent = copy.launcher;
+      chatLauncher.setAttribute("aria-label", chatPanel.hidden ? copy.open : copy.close);
+      document.getElementById("chatClose").setAttribute("aria-label", copy.close);
+      document.getElementById("chatInput").setAttribute("aria-label", copy.input);
+      document.getElementById("chatInput").placeholder = copy.input;
+      document.querySelector(".chat-form button").textContent = copy.send;
+      document.querySelector(".chat-privacy").textContent = copy.privacy;
+      const quickQuestions = document.getElementById("chatQuickQuestions");
+      quickQuestions.replaceChildren();
+      copy.questions.forEach(([label, topic]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", () => submitChatQuestion(topic, label));
+        quickQuestions.appendChild(button);
+      });
+      if (!chatMessages.childElementCount) appendChatMessage(copy.welcome, "assistant");
+    }
+
+    function appendChatMessage(text, role) {
+      const message = document.createElement("div");
+      message.className = "chat-message" + (role === "user" ? " user" : "");
+      message.textContent = text;
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function classifyChatQuestion(question) {
+      const normalized = question.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (/api|apikey|api key|chiav|key|clave/.test(normalized)) return "api";
+      if (/privacy|privac|cookie|gdpr|datos personales|dati personali/.test(normalized)) return "privacy";
+      if (/malfun|proble|bug|error|errore|fallo|falla|issue/.test(normalized)) return "bug";
+      if (/serviz|service|servicio|parchegg|parque|breakfast|colaz|desayun/.test(normalized)) return "services";
+      if (/camera|camere|stanza|stanze|room|habitacion|habitación|trovo|encuentr|find|nessun|no hay|not found/.test(normalized)) return "rooms";
+      if (/come|how|como|funcion|funzion|usar|use|iniz|start|avvia/.test(normalized)) return "how";
+      return "";
+    }
+
+    function submitChatQuestion(topic, questionText = "") {
+      const copy = chatCopy[activeLanguage] || chatCopy.it;
+      const text = questionText || document.getElementById("chatInput").value.trim();
+      if (!text) return;
+      appendChatMessage(text, "user");
+      document.getElementById("chatInput").value = "";
+      const answerTopic = topic || classifyChatQuestion(text);
+      appendChatMessage(copy.answers[answerTopic] || copy.fallback, "assistant");
+      document.getElementById("chatInput").focus();
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitChatQuestion("");
+    });
+    chatLauncher.addEventListener("click", () => {
+      const isOpening = chatPanel.hidden;
+      chatPanel.hidden = !isOpening;
+      chatLauncher.setAttribute("aria-expanded", String(isOpening));
+      renderChatInterface();
+      if (isOpening) chatInput.focus();
+    });
+    document.getElementById("chatClose").addEventListener("click", () => {
+      chatPanel.hidden = true;
+      chatLauncher.setAttribute("aria-expanded", "false");
+      renderChatInterface();
+      chatLauncher.focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !chatPanel.hidden) {
+        chatPanel.hidden = true;
+        chatLauncher.setAttribute("aria-expanded", "false");
+        renderChatInterface();
+        chatLauncher.focus();
+      }
+    });
+    renderChatInterface();
 
     const sourceExplanationText = {
       "GestioneAlbergo.java": [

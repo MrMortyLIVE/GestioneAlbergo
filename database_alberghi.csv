@@ -1,0 +1,501 @@
+hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra
+Hotel Roma,1,101,DUS,Superior,OCCUPATA,colazione
+Hotel Roma,1,102,TPL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Roma,1,103,SGL,Junior Suite,LIBERA,parcheggio
+Hotel Roma,1,104,FAM,Standard,LIBERA,
+Hotel Roma,1,105,SGL,Suite,OCCUPATA,colazione
+Hotel Roma,1,106,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Roma,1,107,DUS,Junior Suite,OCCUPATA,colazione
+Hotel Roma,1,108,DBL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Roma,1,109,QUAD,Suite,LIBERA,colazione;parcheggio
+Hotel Roma,1,110,TPL,Standard,LIBERA,colazione;parcheggio
+Hotel Roma,1,111,DUS,Suite,LIBERA,colazione
+Hotel Roma,1,112,SGL,Deluxe,LIBERA,colazione;parcheggio
+Hotel Roma,1,113,DBL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Roma,1,114,SGL,Superior,LIBERA,
+Hotel Roma,1,115,DUS,Deluxe,OCCUPATA,
+Hotel Roma,1,116,SGL,Suite,OCCUPATA,colazione
+Hotel Roma,1,117,TPL,Suite,LIBERA,parcheggio
+Hotel Roma,1,118,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Roma,1,119,TPL,Junior Suite,OCCUPATA,
+Hotel Roma,1,120,FAM,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,1,121,DUS,Standard,LIBERA,parcheggio
+Hotel Roma,1,122,TPL,Superior,LIBERA,parcheggio
+Hotel Roma,1,123,TWN,Superior,OCCUPATA,colazione;parcheggio
+Hotel Roma,1,124,FAM,Standard,LIBERA,colazione
+Hotel Roma,1,125,TPL,Superior,LIBERA,parcheggio
+Hotel Roma,2,201,DBL,Suite,LIBERA,parcheggio
+Hotel Roma,2,202,QUAD,Junior Suite,LIBERA,
+Hotel Roma,2,203,SGL,Deluxe,LIBERA,parcheggio
+Hotel Roma,2,204,QUAD,Deluxe,OCCUPATA,
+Hotel Roma,2,205,FAM,Deluxe,OCCUPATA,
+Hotel Roma,2,206,FAM,Deluxe,OCCUPATA,colazione
+Hotel Roma,2,207,SGL,Superior,LIBERA,parcheggio
+Hotel Roma,2,208,DUS,Superior,LIBERA,parcheggio
+Hotel Roma,2,209,TWN,Standard,OCCUPATA,
+Hotel Roma,2,210,DBL,Suite,OCCUPATA,colazione
+Hotel Roma,2,211,DBL,Superior,LIBERA,parcheggio
+Hotel Roma,2,212,DBL,Deluxe,OCCUPATA,colazione
+Hotel Roma,2,213,DUS,Deluxe,LIBERA,parcheggio
+Hotel Roma,2,214,FAM,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,2,215,DUS,Standard,OCCUPATA,
+Hotel Roma,2,216,TWN,Deluxe,LIBERA,
+Hotel Roma,2,217,TWN,Deluxe,LIBERA,parcheggio
+Hotel Roma,2,218,FAM,Standard,LIBERA,parcheggio
+Hotel Roma,2,219,DUS,Superior,OCCUPATA,
+Hotel Roma,2,220,DBL,Superior,LIBERA,
+Hotel Roma,2,221,DUS,Deluxe,LIBERA,colazione
+Hotel Roma,2,222,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,2,223,TWN,Suite,OCCUPATA,
+Hotel Roma,2,224,TWN,Suite,OCCUPATA,colazione
+Hotel Roma,2,225,TPL,Junior Suite,LIBERA,parcheggio
+Hotel Roma,3,301,DBL,Junior Suite,OCCUPATA,parcheggio
+Hotel Roma,3,302,DUS,Superior,LIBERA,colazione;parcheggio
+Hotel Roma,3,303,TWN,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,3,304,QUAD,Superior,LIBERA,
+Hotel Roma,3,305,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,3,306,QUAD,Suite,LIBERA,colazione;parcheggio
+Hotel Roma,3,307,TPL,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Roma,3,308,TPL,Junior Suite,LIBERA,parcheggio
+Hotel Roma,3,309,FAM,Deluxe,LIBERA,
+Hotel Roma,3,310,TPL,Junior Suite,LIBERA,
+Hotel Roma,3,311,DUS,Standard,OCCUPATA,parcheggio
+Hotel Roma,3,312,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Roma,3,313,FAM,Deluxe,OCCUPATA,
+Hotel Roma,3,314,FAM,Suite,LIBERA,
+Hotel Roma,3,315,DBL,Standard,LIBERA,
+Hotel Roma,3,316,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,3,317,DBL,Superior,LIBERA,
+Hotel Roma,3,318,DUS,Junior Suite,OCCUPATA,parcheggio
+Hotel Roma,3,319,SGL,Suite,LIBERA,
+Hotel Roma,3,320,FAM,Suite,LIBERA,parcheggio
+Hotel Roma,3,321,FAM,Standard,OCCUPATA,parcheggio
+Hotel Roma,3,322,TPL,Standard,LIBERA,
+Hotel Roma,3,323,DBL,Suite,LIBERA,
+Hotel Roma,3,324,TWN,Junior Suite,OCCUPATA,
+Hotel Roma,3,325,DBL,Junior Suite,OCCUPATA,
+Hotel Roma,4,401,SGL,Standard,LIBERA,colazione
+Hotel Roma,4,402,TWN,Suite,OCCUPATA,colazione;parcheggio
+Hotel Roma,4,403,DUS,Suite,OCCUPATA,colazione
+Hotel Roma,4,404,QUAD,Junior Suite,LIBERA,colazione
+Hotel Roma,4,405,SGL,Standard,OCCUPATA,
+Hotel Roma,4,406,DBL,Deluxe,LIBERA,parcheggio
+Hotel Roma,4,407,DBL,Standard,LIBERA,parcheggio
+Hotel Roma,4,408,TPL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Roma,4,409,DBL,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Roma,4,410,DUS,Standard,OCCUPATA,parcheggio
+Hotel Roma,4,411,DUS,Junior Suite,LIBERA,
+Hotel Roma,4,412,FAM,Junior Suite,OCCUPATA,colazione
+Hotel Roma,4,413,QUAD,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,4,414,DUS,Deluxe,LIBERA,
+Hotel Roma,4,415,TWN,Junior Suite,LIBERA,
+Hotel Roma,4,416,QUAD,Suite,LIBERA,
+Hotel Roma,4,417,SGL,Superior,LIBERA,
+Hotel Roma,4,418,DBL,Standard,OCCUPATA,parcheggio
+Hotel Roma,4,419,TWN,Superior,OCCUPATA,
+Hotel Roma,4,420,FAM,Junior Suite,OCCUPATA,parcheggio
+Hotel Roma,4,421,TWN,Superior,LIBERA,colazione;parcheggio
+Hotel Roma,4,422,SGL,Junior Suite,OCCUPATA,
+Hotel Roma,4,423,SGL,Deluxe,OCCUPATA,parcheggio
+Hotel Roma,4,424,SGL,Suite,OCCUPATA,
+Hotel Roma,4,425,QUAD,Suite,LIBERA,colazione
+Hotel Roma,5,501,TPL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Roma,5,502,TPL,Junior Suite,LIBERA,colazione
+Hotel Roma,5,503,QUAD,Superior,LIBERA,colazione
+Hotel Roma,5,504,QUAD,Suite,LIBERA,colazione
+Hotel Roma,5,505,TWN,Superior,LIBERA,colazione
+Hotel Roma,5,506,QUAD,Suite,OCCUPATA,
+Hotel Roma,5,507,SGL,Deluxe,LIBERA,colazione
+Hotel Roma,5,508,DUS,Standard,OCCUPATA,colazione
+Hotel Roma,5,509,TPL,Suite,OCCUPATA,colazione
+Hotel Roma,5,510,TWN,Deluxe,OCCUPATA,colazione
+Hotel Roma,5,511,QUAD,Standard,OCCUPATA,colazione
+Hotel Roma,5,512,FAM,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Roma,5,513,DUS,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Roma,5,514,TPL,Superior,LIBERA,colazione
+Hotel Roma,5,515,QUAD,Deluxe,OCCUPATA,colazione
+Hotel Roma,5,516,FAM,Suite,LIBERA,
+Hotel Roma,5,517,DBL,Junior Suite,OCCUPATA,
+Hotel Roma,5,518,TWN,Deluxe,LIBERA,parcheggio
+Hotel Roma,5,519,SGL,Superior,OCCUPATA,parcheggio
+Hotel Roma,5,520,TPL,Superior,LIBERA,parcheggio
+Hotel Roma,5,521,QUAD,Standard,LIBERA,colazione
+Hotel Roma,5,522,QUAD,Superior,OCCUPATA,colazione
+Hotel Roma,5,523,TPL,Standard,OCCUPATA,parcheggio
+Hotel Roma,5,524,DBL,Standard,LIBERA,colazione;parcheggio
+Hotel Roma,5,525,TWN,Suite,LIBERA,colazione
+Hotel Milano,1,101,TPL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,1,102,FAM,Superior,LIBERA,colazione
+Hotel Milano,1,103,DBL,Junior Suite,LIBERA,parcheggio
+Hotel Milano,1,104,QUAD,Junior Suite,LIBERA,parcheggio
+Hotel Milano,1,105,TPL,Junior Suite,LIBERA,
+Hotel Milano,1,106,TWN,Deluxe,LIBERA,
+Hotel Milano,1,107,DUS,Standard,LIBERA,colazione
+Hotel Milano,1,108,DBL,Standard,LIBERA,colazione;parcheggio
+Hotel Milano,1,109,DUS,Deluxe,LIBERA,parcheggio
+Hotel Milano,1,110,QUAD,Standard,OCCUPATA,colazione;parcheggio
+Hotel Milano,1,111,DUS,Superior,LIBERA,parcheggio
+Hotel Milano,1,112,TWN,Standard,LIBERA,
+Hotel Milano,1,113,QUAD,Superior,LIBERA,parcheggio
+Hotel Milano,1,114,DUS,Suite,OCCUPATA,colazione
+Hotel Milano,1,115,QUAD,Standard,LIBERA,
+Hotel Milano,1,116,QUAD,Superior,OCCUPATA,parcheggio
+Hotel Milano,1,117,TPL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Milano,1,118,SGL,Suite,OCCUPATA,parcheggio
+Hotel Milano,1,119,TPL,Junior Suite,LIBERA,parcheggio
+Hotel Milano,1,120,QUAD,Superior,OCCUPATA,
+Hotel Milano,1,121,DUS,Junior Suite,LIBERA,colazione
+Hotel Milano,1,122,TPL,Deluxe,LIBERA,parcheggio
+Hotel Milano,1,123,TPL,Standard,LIBERA,
+Hotel Milano,1,124,DUS,Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,1,125,QUAD,Deluxe,OCCUPATA,colazione
+Hotel Milano,2,201,QUAD,Superior,LIBERA,colazione;parcheggio
+Hotel Milano,2,202,TWN,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Milano,2,203,SGL,Suite,OCCUPATA,colazione
+Hotel Milano,2,204,TWN,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Milano,2,205,DUS,Suite,LIBERA,colazione
+Hotel Milano,2,206,FAM,Suite,OCCUPATA,
+Hotel Milano,2,207,DBL,Standard,LIBERA,
+Hotel Milano,2,208,DUS,Superior,OCCUPATA,
+Hotel Milano,2,209,FAM,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,2,210,TWN,Junior Suite,OCCUPATA,
+Hotel Milano,2,211,DBL,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Milano,2,212,DBL,Standard,LIBERA,colazione;parcheggio
+Hotel Milano,2,213,TPL,Suite,LIBERA,colazione;parcheggio
+Hotel Milano,2,214,TPL,Junior Suite,OCCUPATA,
+Hotel Milano,2,215,TWN,Deluxe,OCCUPATA,parcheggio
+Hotel Milano,2,216,DBL,Deluxe,OCCUPATA,
+Hotel Milano,2,217,TPL,Suite,LIBERA,parcheggio
+Hotel Milano,2,218,TWN,Suite,OCCUPATA,
+Hotel Milano,2,219,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Milano,2,220,DBL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Milano,2,221,FAM,Suite,OCCUPATA,
+Hotel Milano,2,222,SGL,Superior,LIBERA,colazione
+Hotel Milano,2,223,TPL,Deluxe,LIBERA,
+Hotel Milano,2,224,QUAD,Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,2,225,DUS,Deluxe,OCCUPATA,colazione
+Hotel Milano,3,301,TPL,Deluxe,OCCUPATA,
+Hotel Milano,3,302,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Milano,3,303,QUAD,Junior Suite,OCCUPATA,colazione
+Hotel Milano,3,304,QUAD,Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,3,305,TWN,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,3,306,DUS,Standard,LIBERA,colazione
+Hotel Milano,3,307,SGL,Junior Suite,LIBERA,parcheggio
+Hotel Milano,3,308,FAM,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,3,309,QUAD,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,3,310,TWN,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,3,311,DUS,Standard,OCCUPATA,colazione
+Hotel Milano,3,312,TWN,Suite,LIBERA,parcheggio
+Hotel Milano,3,313,QUAD,Superior,LIBERA,colazione;parcheggio
+Hotel Milano,3,314,QUAD,Suite,LIBERA,parcheggio
+Hotel Milano,3,315,DBL,Superior,OCCUPATA,
+Hotel Milano,3,316,TPL,Standard,LIBERA,
+Hotel Milano,3,317,TPL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Milano,3,318,DUS,Deluxe,OCCUPATA,parcheggio
+Hotel Milano,3,319,SGL,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Milano,3,320,QUAD,Superior,OCCUPATA,colazione;parcheggio
+Hotel Milano,3,321,DUS,Suite,OCCUPATA,
+Hotel Milano,3,322,SGL,Suite,OCCUPATA,
+Hotel Milano,3,323,DBL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Milano,3,324,DBL,Junior Suite,LIBERA,parcheggio
+Hotel Milano,3,325,FAM,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,4,401,SGL,Superior,OCCUPATA,colazione
+Hotel Milano,4,402,QUAD,Suite,LIBERA,parcheggio
+Hotel Milano,4,403,TWN,Standard,OCCUPATA,parcheggio
+Hotel Milano,4,404,TPL,Junior Suite,LIBERA,parcheggio
+Hotel Milano,4,405,SGL,Standard,LIBERA,colazione;parcheggio
+Hotel Milano,4,406,TWN,Deluxe,LIBERA,colazione;parcheggio
+Hotel Milano,4,407,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Milano,4,408,QUAD,Superior,OCCUPATA,colazione
+Hotel Milano,4,409,SGL,Junior Suite,LIBERA,
+Hotel Milano,4,410,TPL,Superior,LIBERA,colazione;parcheggio
+Hotel Milano,4,411,TWN,Junior Suite,OCCUPATA,colazione
+Hotel Milano,4,412,TPL,Junior Suite,OCCUPATA,colazione
+Hotel Milano,4,413,DBL,Superior,LIBERA,colazione;parcheggio
+Hotel Milano,4,414,QUAD,Deluxe,LIBERA,colazione
+Hotel Milano,4,415,QUAD,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Milano,4,416,DUS,Junior Suite,OCCUPATA,colazione
+Hotel Milano,4,417,TWN,Suite,OCCUPATA,
+Hotel Milano,4,418,DBL,Junior Suite,OCCUPATA,
+Hotel Milano,4,419,QUAD,Suite,LIBERA,
+Hotel Milano,4,420,TWN,Deluxe,LIBERA,parcheggio
+Hotel Milano,4,421,SGL,Deluxe,OCCUPATA,
+Hotel Milano,4,422,FAM,Suite,LIBERA,colazione;parcheggio
+Hotel Milano,4,423,TPL,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Milano,4,424,SGL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Milano,4,425,QUAD,Deluxe,OCCUPATA,parcheggio
+Hotel Milano,5,501,DUS,Deluxe,OCCUPATA,colazione
+Hotel Milano,5,502,SGL,Standard,LIBERA,parcheggio
+Hotel Milano,5,503,SGL,Superior,LIBERA,parcheggio
+Hotel Milano,5,504,SGL,Suite,LIBERA,colazione
+Hotel Milano,5,505,TWN,Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,5,506,SGL,Standard,OCCUPATA,
+Hotel Milano,5,507,SGL,Suite,LIBERA,colazione
+Hotel Milano,5,508,FAM,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Milano,5,509,QUAD,Standard,LIBERA,colazione
+Hotel Milano,5,510,DUS,Superior,OCCUPATA,colazione;parcheggio
+Hotel Milano,5,511,DUS,Standard,OCCUPATA,
+Hotel Milano,5,512,TWN,Standard,LIBERA,colazione;parcheggio
+Hotel Milano,5,513,DUS,Deluxe,OCCUPATA,colazione
+Hotel Milano,5,514,TPL,Superior,OCCUPATA,parcheggio
+Hotel Milano,5,515,DUS,Superior,OCCUPATA,
+Hotel Milano,5,516,DUS,Junior Suite,LIBERA,parcheggio
+Hotel Milano,5,517,DBL,Deluxe,OCCUPATA,parcheggio
+Hotel Milano,5,518,SGL,Deluxe,LIBERA,parcheggio
+Hotel Milano,5,519,DBL,Suite,OCCUPATA,
+Hotel Milano,5,520,TPL,Junior Suite,OCCUPATA,
+Hotel Milano,5,521,DUS,Superior,OCCUPATA,parcheggio
+Hotel Milano,5,522,FAM,Standard,OCCUPATA,
+Hotel Milano,5,523,DBL,Standard,LIBERA,colazione
+Hotel Milano,5,524,DBL,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Milano,5,525,QUAD,Standard,LIBERA,colazione;parcheggio
+Hotel Napoli,1,101,TWN,Junior Suite,OCCUPATA,
+Hotel Napoli,1,102,TWN,Deluxe,LIBERA,colazione;parcheggio
+Hotel Napoli,1,103,TWN,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Napoli,1,104,DUS,Deluxe,OCCUPATA,parcheggio
+Hotel Napoli,1,105,FAM,Deluxe,OCCUPATA,colazione
+Hotel Napoli,1,106,QUAD,Standard,OCCUPATA,
+Hotel Napoli,1,107,DBL,Suite,OCCUPATA,parcheggio
+Hotel Napoli,1,108,DBL,Standard,LIBERA,colazione
+Hotel Napoli,1,109,QUAD,Superior,OCCUPATA,parcheggio
+Hotel Napoli,1,110,DUS,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,1,111,DUS,Standard,OCCUPATA,colazione;parcheggio
+Hotel Napoli,1,112,DBL,Superior,OCCUPATA,
+Hotel Napoli,1,113,QUAD,Deluxe,OCCUPATA,colazione
+Hotel Napoli,1,114,DUS,Standard,LIBERA,
+Hotel Napoli,1,115,TPL,Junior Suite,LIBERA,colazione
+Hotel Napoli,1,116,DUS,Deluxe,OCCUPATA,parcheggio
+Hotel Napoli,1,117,TWN,Junior Suite,OCCUPATA,parcheggio
+Hotel Napoli,1,118,TWN,Superior,OCCUPATA,parcheggio
+Hotel Napoli,1,119,TWN,Standard,LIBERA,colazione
+Hotel Napoli,1,120,DBL,Suite,LIBERA,colazione;parcheggio
+Hotel Napoli,1,121,TPL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,1,122,FAM,Standard,OCCUPATA,colazione;parcheggio
+Hotel Napoli,1,123,TPL,Superior,LIBERA,
+Hotel Napoli,1,124,TPL,Suite,OCCUPATA,parcheggio
+Hotel Napoli,1,125,DUS,Junior Suite,OCCUPATA,
+Hotel Napoli,2,201,DBL,Superior,OCCUPATA,parcheggio
+Hotel Napoli,2,202,SGL,Standard,OCCUPATA,colazione
+Hotel Napoli,2,203,TPL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Napoli,2,204,FAM,Standard,LIBERA,colazione;parcheggio
+Hotel Napoli,2,205,TWN,Junior Suite,OCCUPATA,
+Hotel Napoli,2,206,SGL,Deluxe,LIBERA,
+Hotel Napoli,2,207,TPL,Deluxe,OCCUPATA,colazione
+Hotel Napoli,2,208,QUAD,Suite,OCCUPATA,
+Hotel Napoli,2,209,DBL,Deluxe,OCCUPATA,colazione
+Hotel Napoli,2,210,SGL,Standard,LIBERA,
+Hotel Napoli,2,211,DBL,Suite,OCCUPATA,parcheggio
+Hotel Napoli,2,212,SGL,Standard,OCCUPATA,parcheggio
+Hotel Napoli,2,213,QUAD,Junior Suite,OCCUPATA,
+Hotel Napoli,2,214,SGL,Standard,LIBERA,colazione;parcheggio
+Hotel Napoli,2,215,TWN,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Napoli,2,216,DBL,Superior,OCCUPATA,colazione
+Hotel Napoli,2,217,TPL,Standard,LIBERA,
+Hotel Napoli,2,218,QUAD,Junior Suite,LIBERA,
+Hotel Napoli,2,219,QUAD,Junior Suite,OCCUPATA,
+Hotel Napoli,2,220,TWN,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,2,221,QUAD,Standard,LIBERA,colazione;parcheggio
+Hotel Napoli,2,222,DUS,Deluxe,LIBERA,colazione;parcheggio
+Hotel Napoli,2,223,SGL,Standard,OCCUPATA,
+Hotel Napoli,2,224,FAM,Suite,LIBERA,parcheggio
+Hotel Napoli,2,225,QUAD,Junior Suite,OCCUPATA,colazione
+Hotel Napoli,3,301,FAM,Junior Suite,OCCUPATA,colazione
+Hotel Napoli,3,302,DBL,Junior Suite,OCCUPATA,
+Hotel Napoli,3,303,SGL,Standard,LIBERA,colazione
+Hotel Napoli,3,304,DBL,Suite,LIBERA,
+Hotel Napoli,3,305,SGL,Standard,OCCUPATA,parcheggio
+Hotel Napoli,3,306,DUS,Junior Suite,OCCUPATA,
+Hotel Napoli,3,307,DBL,Standard,LIBERA,colazione;parcheggio
+Hotel Napoli,3,308,DUS,Superior,LIBERA,
+Hotel Napoli,3,309,QUAD,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Napoli,3,310,QUAD,Deluxe,LIBERA,parcheggio
+Hotel Napoli,3,311,TPL,Superior,OCCUPATA,colazione
+Hotel Napoli,3,312,DUS,Superior,LIBERA,
+Hotel Napoli,3,313,SGL,Standard,LIBERA,
+Hotel Napoli,3,314,DUS,Deluxe,LIBERA,colazione;parcheggio
+Hotel Napoli,3,315,QUAD,Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,3,316,QUAD,Junior Suite,OCCUPATA,parcheggio
+Hotel Napoli,3,317,SGL,Junior Suite,OCCUPATA,colazione
+Hotel Napoli,3,318,DUS,Standard,OCCUPATA,colazione
+Hotel Napoli,3,319,FAM,Deluxe,LIBERA,colazione
+Hotel Napoli,3,320,FAM,Junior Suite,OCCUPATA,
+Hotel Napoli,3,321,TWN,Deluxe,LIBERA,
+Hotel Napoli,3,322,FAM,Superior,OCCUPATA,colazione;parcheggio
+Hotel Napoli,3,323,TPL,Superior,OCCUPATA,
+Hotel Napoli,3,324,DBL,Standard,OCCUPATA,
+Hotel Napoli,3,325,DBL,Suite,LIBERA,parcheggio
+Hotel Napoli,4,401,DUS,Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,402,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,403,SGL,Standard,OCCUPATA,
+Hotel Napoli,4,404,DBL,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Napoli,4,405,FAM,Superior,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,406,TWN,Junior Suite,OCCUPATA,
+Hotel Napoli,4,407,DBL,Superior,LIBERA,
+Hotel Napoli,4,408,DUS,Deluxe,LIBERA,parcheggio
+Hotel Napoli,4,409,DBL,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,410,FAM,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,411,SGL,Deluxe,OCCUPATA,parcheggio
+Hotel Napoli,4,412,TPL,Standard,OCCUPATA,
+Hotel Napoli,4,413,SGL,Suite,LIBERA,
+Hotel Napoli,4,414,TPL,Standard,OCCUPATA,colazione
+Hotel Napoli,4,415,DUS,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,416,FAM,Deluxe,OCCUPATA,parcheggio
+Hotel Napoli,4,417,TPL,Junior Suite,OCCUPATA,colazione
+Hotel Napoli,4,418,FAM,Standard,LIBERA,colazione
+Hotel Napoli,4,419,DUS,Standard,LIBERA,parcheggio
+Hotel Napoli,4,420,SGL,Deluxe,LIBERA,colazione;parcheggio
+Hotel Napoli,4,421,DUS,Suite,OCCUPATA,
+Hotel Napoli,4,422,QUAD,Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,4,423,DBL,Deluxe,LIBERA,colazione
+Hotel Napoli,4,424,TPL,Standard,OCCUPATA,
+Hotel Napoli,4,425,QUAD,Deluxe,OCCUPATA,parcheggio
+Hotel Napoli,5,501,SGL,Superior,OCCUPATA,
+Hotel Napoli,5,502,SGL,Superior,LIBERA,
+Hotel Napoli,5,503,QUAD,Suite,LIBERA,colazione
+Hotel Napoli,5,504,FAM,Superior,LIBERA,
+Hotel Napoli,5,505,TPL,Deluxe,LIBERA,colazione;parcheggio
+Hotel Napoli,5,506,TPL,Junior Suite,OCCUPATA,colazione
+Hotel Napoli,5,507,DBL,Junior Suite,OCCUPATA,
+Hotel Napoli,5,508,DBL,Standard,LIBERA,
+Hotel Napoli,5,509,DUS,Deluxe,OCCUPATA,colazione
+Hotel Napoli,5,510,TPL,Deluxe,LIBERA,colazione
+Hotel Napoli,5,511,DUS,Deluxe,OCCUPATA,colazione
+Hotel Napoli,5,512,QUAD,Standard,LIBERA,colazione
+Hotel Napoli,5,513,DUS,Junior Suite,OCCUPATA,
+Hotel Napoli,5,514,SGL,Suite,LIBERA,
+Hotel Napoli,5,515,TPL,Superior,OCCUPATA,colazione;parcheggio
+Hotel Napoli,5,516,DUS,Deluxe,OCCUPATA,
+Hotel Napoli,5,517,FAM,Junior Suite,LIBERA,
+Hotel Napoli,5,518,SGL,Superior,LIBERA,
+Hotel Napoli,5,519,DUS,Superior,OCCUPATA,parcheggio
+Hotel Napoli,5,520,FAM,Deluxe,OCCUPATA,colazione
+Hotel Napoli,5,521,DBL,Standard,LIBERA,
+Hotel Napoli,5,522,DUS,Suite,OCCUPATA,colazione;parcheggio
+Hotel Napoli,5,523,DBL,Junior Suite,OCCUPATA,parcheggio
+Hotel Napoli,5,524,FAM,Standard,LIBERA,
+Hotel Napoli,5,525,QUAD,Superior,LIBERA,
+Hotel Firenze,1,101,TWN,Junior Suite,LIBERA,parcheggio
+Hotel Firenze,1,102,TPL,Deluxe,OCCUPATA,
+Hotel Firenze,1,103,DUS,Suite,OCCUPATA,parcheggio
+Hotel Firenze,1,104,DBL,Standard,OCCUPATA,parcheggio
+Hotel Firenze,1,105,DUS,Superior,OCCUPATA,
+Hotel Firenze,1,106,DBL,Deluxe,OCCUPATA,
+Hotel Firenze,1,107,FAM,Suite,OCCUPATA,parcheggio
+Hotel Firenze,1,108,FAM,Deluxe,LIBERA,
+Hotel Firenze,1,109,FAM,Standard,OCCUPATA,parcheggio
+Hotel Firenze,1,110,DUS,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,1,111,QUAD,Suite,LIBERA,
+Hotel Firenze,1,112,DBL,Superior,LIBERA,colazione;parcheggio
+Hotel Firenze,1,113,DBL,Superior,LIBERA,
+Hotel Firenze,1,114,DBL,Suite,LIBERA,
+Hotel Firenze,1,115,SGL,Superior,OCCUPATA,
+Hotel Firenze,1,116,TPL,Suite,OCCUPATA,
+Hotel Firenze,1,117,DUS,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,1,118,DBL,Junior Suite,LIBERA,
+Hotel Firenze,1,119,TWN,Superior,LIBERA,
+Hotel Firenze,1,120,QUAD,Suite,LIBERA,colazione
+Hotel Firenze,1,121,FAM,Junior Suite,LIBERA,parcheggio
+Hotel Firenze,1,122,FAM,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Firenze,1,123,QUAD,Suite,OCCUPATA,parcheggio
+Hotel Firenze,1,124,FAM,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,1,125,TPL,Deluxe,OCCUPATA,colazione
+Hotel Firenze,2,201,DUS,Junior Suite,OCCUPATA,
+Hotel Firenze,2,202,TPL,Junior Suite,LIBERA,colazione
+Hotel Firenze,2,203,DUS,Superior,OCCUPATA,colazione
+Hotel Firenze,2,204,SGL,Standard,LIBERA,colazione
+Hotel Firenze,2,205,FAM,Standard,OCCUPATA,parcheggio
+Hotel Firenze,2,206,TPL,Superior,LIBERA,colazione
+Hotel Firenze,2,207,DBL,Superior,OCCUPATA,
+Hotel Firenze,2,208,QUAD,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Firenze,2,209,TWN,Superior,OCCUPATA,colazione;parcheggio
+Hotel Firenze,2,210,TPL,Deluxe,LIBERA,
+Hotel Firenze,2,211,TPL,Deluxe,OCCUPATA,colazione
+Hotel Firenze,2,212,QUAD,Deluxe,OCCUPATA,parcheggio
+Hotel Firenze,2,213,DBL,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,2,214,TWN,Standard,LIBERA,colazione
+Hotel Firenze,2,215,SGL,Standard,OCCUPATA,colazione;parcheggio
+Hotel Firenze,2,216,DBL,Junior Suite,LIBERA,
+Hotel Firenze,2,217,SGL,Superior,OCCUPATA,
+Hotel Firenze,2,218,DUS,Standard,OCCUPATA,colazione
+Hotel Firenze,2,219,QUAD,Superior,LIBERA,
+Hotel Firenze,2,220,DUS,Suite,LIBERA,parcheggio
+Hotel Firenze,2,221,FAM,Standard,OCCUPATA,colazione
+Hotel Firenze,2,222,TWN,Superior,OCCUPATA,colazione;parcheggio
+Hotel Firenze,2,223,TWN,Junior Suite,LIBERA,colazione
+Hotel Firenze,2,224,TWN,Standard,OCCUPATA,
+Hotel Firenze,2,225,SGL,Superior,OCCUPATA,colazione
+Hotel Firenze,3,301,DUS,Superior,OCCUPATA,colazione
+Hotel Firenze,3,302,DBL,Suite,OCCUPATA,colazione
+Hotel Firenze,3,303,QUAD,Standard,OCCUPATA,parcheggio
+Hotel Firenze,3,304,QUAD,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Firenze,3,305,TWN,Standard,LIBERA,parcheggio
+Hotel Firenze,3,306,TWN,Junior Suite,LIBERA,colazione
+Hotel Firenze,3,307,DBL,Junior Suite,LIBERA,parcheggio
+Hotel Firenze,3,308,DBL,Deluxe,OCCUPATA,parcheggio
+Hotel Firenze,3,309,DBL,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,3,310,DBL,Suite,LIBERA,
+Hotel Firenze,3,311,FAM,Junior Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,3,312,DUS,Junior Suite,OCCUPATA,parcheggio
+Hotel Firenze,3,313,TWN,Deluxe,OCCUPATA,parcheggio
+Hotel Firenze,3,314,SGL,Deluxe,LIBERA,colazione
+Hotel Firenze,3,315,TPL,Standard,LIBERA,
+Hotel Firenze,3,316,SGL,Superior,OCCUPATA,colazione
+Hotel Firenze,3,317,DUS,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,3,318,DBL,Standard,OCCUPATA,parcheggio
+Hotel Firenze,3,319,SGL,Superior,OCCUPATA,
+Hotel Firenze,3,320,SGL,Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,3,321,QUAD,Suite,LIBERA,parcheggio
+Hotel Firenze,3,322,TWN,Junior Suite,OCCUPATA,
+Hotel Firenze,3,323,SGL,Suite,OCCUPATA,colazione
+Hotel Firenze,3,324,DBL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,3,325,SGL,Superior,OCCUPATA,parcheggio
+Hotel Firenze,4,401,TWN,Standard,LIBERA,colazione;parcheggio
+Hotel Firenze,4,402,DBL,Suite,LIBERA,
+Hotel Firenze,4,403,DBL,Suite,OCCUPATA,parcheggio
+Hotel Firenze,4,404,DUS,Superior,LIBERA,parcheggio
+Hotel Firenze,4,405,QUAD,Standard,OCCUPATA,colazione;parcheggio
+Hotel Firenze,4,406,TWN,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,4,407,TPL,Deluxe,LIBERA,parcheggio
+Hotel Firenze,4,408,QUAD,Standard,OCCUPATA,colazione;parcheggio
+Hotel Firenze,4,409,TWN,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,4,410,TPL,Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,4,411,FAM,Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,4,412,SGL,Junior Suite,OCCUPATA,colazione
+Hotel Firenze,4,413,FAM,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,4,414,DUS,Suite,LIBERA,parcheggio
+Hotel Firenze,4,415,DUS,Junior Suite,OCCUPATA,parcheggio
+Hotel Firenze,4,416,SGL,Standard,LIBERA,colazione
+Hotel Firenze,4,417,SGL,Superior,LIBERA,parcheggio
+Hotel Firenze,4,418,TPL,Superior,OCCUPATA,colazione
+Hotel Firenze,4,419,DBL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,4,420,TPL,Suite,OCCUPATA,
+Hotel Firenze,4,421,FAM,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,4,422,FAM,Standard,LIBERA,
+Hotel Firenze,4,423,QUAD,Deluxe,LIBERA,
+Hotel Firenze,4,424,FAM,Suite,LIBERA,
+Hotel Firenze,4,425,TWN,Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,5,501,DUS,Superior,LIBERA,colazione;parcheggio
+Hotel Firenze,5,502,DUS,Superior,OCCUPATA,colazione;parcheggio
+Hotel Firenze,5,503,QUAD,Junior Suite,LIBERA,colazione;parcheggio
+Hotel Firenze,5,504,TPL,Suite,LIBERA,parcheggio
+Hotel Firenze,5,505,QUAD,Junior Suite,LIBERA,
+Hotel Firenze,5,506,TWN,Deluxe,OCCUPATA,
+Hotel Firenze,5,507,SGL,Suite,OCCUPATA,colazione;parcheggio
+Hotel Firenze,5,508,DUS,Standard,OCCUPATA,colazione
+Hotel Firenze,5,509,DBL,Deluxe,LIBERA,
+Hotel Firenze,5,510,FAM,Suite,OCCUPATA,
+Hotel Firenze,5,511,FAM,Superior,OCCUPATA,
+Hotel Firenze,5,512,FAM,Deluxe,OCCUPATA,colazione;parcheggio
+Hotel Firenze,5,513,SGL,Deluxe,OCCUPATA,parcheggio
+Hotel Firenze,5,514,DUS,Junior Suite,LIBERA,colazione
+Hotel Firenze,5,515,SGL,Suite,OCCUPATA,
+Hotel Firenze,5,516,FAM,Deluxe,LIBERA,colazione;parcheggio
+Hotel Firenze,5,517,TPL,Standard,LIBERA,parcheggio
+Hotel Firenze,5,518,QUAD,Suite,OCCUPATA,colazione
+Hotel Firenze,5,519,SGL,Deluxe,LIBERA,parcheggio
+Hotel Firenze,5,520,QUAD,Suite,LIBERA,colazione
+Hotel Firenze,5,521,DBL,Junior Suite,LIBERA,
+Hotel Firenze,5,522,SGL,Superior,OCCUPATA,colazione
+Hotel Firenze,5,523,TPL,Standard,OCCUPATA,
+Hotel Firenze,5,524,DUS,Junior Suite,LIBERA,parcheggio
+Hotel Firenze,5,525,SGL,Superior,OCCUPATA,colazione;parcheggio

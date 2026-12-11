@@ -1,0 +1,43 @@
+Gestione Hotel
+
+Inserisci i dettagli per la ricerca stanza: 
+
+Tipologia di stanza nei tuoi interessi: 
+Categoria della stanza nei tuoi interessi: 
+Interessato a dei servizi extra(si o no)?
+Interessato alla colazione(si o no)?
+Interessato al parcheggio(si o no)?
+
+Le stanze corrissipondenti agli interessi sono:
+
+Stanza descritta in riga tipo
+1.Nell' Hotel hotel al piano piano la camera numero_camera tipologia categoria stato
+I servizi extra compresi con questa stanza/Hotel sono servizi_extra
+
+2.
+
+3.
+
+Quale di queste stanze vuoi prenotare?
+
+(Se compaiono lo stesso anche stanze con il servizio extra quando faccio la prenotazione):
+
+La stanza ricercata prenotata contiene comunque dei servizi extra vuoi usufruirne(si o no)?
+
+La stanza è stata prenotata con successo.
+
+
+Ore dedicate al progetto
+
+Ore	Attività svolta
+2h	Attività di progetto svolta con i compagni (prima del divorzio del gruppo).
+1h	Ricerca e individuazione di file CSV da utilizzare per il progetto, svolta da casa.
+2h	Creazione delle classi del progetto, inizialmente senza gestione dei dati, e generazione dei file CSV tramite AI.
+30m	Completamento delle classi del progetto ed eliminazione di quelle non necessarie.
+2h	Realizzazione della struttura principale del Main per l'inserimento e la gestione di hotel, stanze e relativi dati.
+1h	Miglioramento del Main e ottimizzazione della gestione delle classi.
+1h	Ulteriore miglioramento del Main, con una gestione più organizzata delle classi.
+4h	Creazione della classe LettoreDatabase per gestire la lettura dei file CSV e l'integrazione con le altre classi. Modifica e ricostruzione di una parte del Main, sostituendo la versione precedente con il supporto dell'AI, per verificare il corretto funzionamento di LettoreDatabase.
+2h	Sistemazione e miglioramento di LettoreDatabase, con ulteriori modifiche al Main, in particolare per l'organizzazione degli output e l'integrazione di nuove funzionalità.
+2h  
+Totale complessivo: 15 ore e 30 minuti.

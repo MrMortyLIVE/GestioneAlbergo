@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gestione Albergo — Progetto OOP completo</title>
   <meta name="description" content="Documentazione tecnica, OOP, test, etica professionale e presentazione del progetto Gestione Albergo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #172033;
@@ -40,7 +43,7 @@
       align-items: center;
       gap: 20px;
       padding: 0 4vw;
-      background: rgba(17, 43, 53, .58);
+      background: rgba(17, 43, 53, .94);
       backdrop-filter: blur(16px) saturate(125%);
       -webkit-backdrop-filter: blur(16px) saturate(125%);
       color: white;
@@ -128,7 +131,7 @@
       transition: transform .2s, box-shadow .2s, background .2s;
     }
     .button:hover { transform: translateY(-2px); background: rgba(185,224,220,.96); box-shadow: 0 12px 28px rgba(12,35,42,.24); }
-    .button.secondary { background: rgba(24,43,48,.3); color: white; border: 1px solid rgba(255,255,255,.52); backdrop-filter: blur(8px); }
+    .button.secondary { background: rgba(24,43,48,.84); color: white; border: 1px solid rgba(255,255,255,.52); backdrop-filter: blur(8px); }
     .button:focus-visible, nav a:focus-visible {
       outline: 3px solid #e6faf7;
       outline-offset: 3px;
@@ -518,6 +521,8 @@
     .quote::before { content: "“"; position: absolute; left: 12px; top: -20px; color: #93c5fd; font-size: 90px; font-style: normal; }
     .privacy-note { border-left: 4px solid var(--amber); }
     .privacy-note code { overflow-wrap: anywhere; }
+    .policy-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+    .policy-links a { font-weight: 750; text-underline-offset: 3px; }
     .cookie-status { margin-top: 16px; }
     .cookie-status strong { color: #7c4a03; }
     .site-chat {
@@ -697,7 +702,6 @@
       padding: 0 20px;
       border: 1px solid rgba(255,255,255,.34);
       border-radius: 22px;
-      background: rgba(20,49,58,.62);
       box-shadow: 0 14px 38px rgba(14,47,58,.2), inset 0 1px rgba(255,255,255,.2);
       backdrop-filter: blur(26px) saturate(175%);
       -webkit-backdrop-filter: blur(26px) saturate(175%);
@@ -720,7 +724,7 @@
       padding: clamp(24px, 4vw, 42px);
       border: 1px solid rgba(255,255,255,.25);
       border-radius: 32px;
-      background: rgba(15,45,51,.24);
+      background: rgba(15,45,51,.4);
       box-shadow: 0 28px 80px rgba(10,32,40,.16), inset 0 1px rgba(255,255,255,.2);
       backdrop-filter: blur(20px) saturate(145%);
       -webkit-backdrop-filter: blur(20px) saturate(145%);
@@ -732,7 +736,7 @@
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
     }
-    .button.secondary { background: rgba(20,45,51,.3); }
+    .button.secondary { background: rgba(20,45,51,.84); }
     .card, .csv-input-panel, .generator form, .csv-preview, .chart-box,
     .roadmap div, .source-download, .file-tab, .callout, .quote {
       border: 1px solid var(--glass-edge);
@@ -946,24 +950,385 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* Profilo scuro ispirato alla struttura editoriale del sito di riferimento. */
+    :root {
+      --ink: #fafafa;
+      --muted: #b0b0b0;
+      --navy: #1e1f20;
+      --blue: #1494ff;
+      --cyan: #4db7ff;
+      --paper: #1f2021;
+      --cloud: #111112;
+      --cloud-rgb: 17,17,18;
+      --line: #383939;
+    }
+    body {
+      background: #111112;
+      color: #e8e8e8;
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+      font-weight: 400;
+    }
+    a { color: inherit; }
+    .topbar {
+      top: auto;
+      bottom: 0;
+      height: 64px;
+      justify-content: center;
+      padding: 0 12px;
+      background: rgba(31,32,33,.96);
+      border-top: 1px solid #383939;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .brand { display: none; }
+    .topbar nav {
+      margin: 0;
+      max-width: 920px;
+      width: 100%;
+      justify-content: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar nav::-webkit-scrollbar { display: none; }
+    .topbar nav a {
+      flex: 0 0 auto;
+      padding: 20px 8px;
+      border-radius: 0;
+      color: #d0d0d0;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .topbar nav a:hover,
+    .topbar nav a.active {
+      background: transparent;
+      color: #1494ff;
+    }
+    .language-picker {
+      position: fixed;
+      z-index: 31;
+      top: 14px;
+      right: 16px;
+      height: 38px;
+      padding: 4px 8px;
+      border: 1px solid #383939;
+      border-radius: 10px;
+      background: rgba(31,32,33,.96);
+    }
+    .language-picker label { display: none; }
+    .language-picker select {
+      border: 0;
+      background: transparent;
+      color: #f7f7f7;
+    }
+    .hero {
+      min-height: 520px;
+      margin: 12px;
+      margin-top: 64px;
+      border: 1px solid #383939;
+      border-radius: 20px;
+      background:
+        linear-gradient(90deg, rgba(17,17,18,.92), rgba(17,17,18,.78)),
+        url("hotel-resort.jpg") center 52% / cover no-repeat;
+      box-shadow: 0 16px 40px rgba(0,0,0,.32);
+    }
+    .hero-inner {
+      max-width: 820px;
+      padding: 42px;
+      border: 1px solid #383939;
+      border-radius: 16px;
+      background: rgba(31,32,33,.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    h1, h2, h3, h4, .section-head h2 { color: #ffffff; }
+    .hero h1 { letter-spacing: -2px; }
+    .hero p { color: #d5d5d5; }
+    .eyebrow {
+      border: 1px solid #383939;
+      background: #2a2b2c;
+      color: #1494ff;
+    }
+    .button {
+      border: 1px solid #383939;
+      border-radius: 10px;
+      background: #1494ff;
+      color: #08131d;
+      box-shadow: 0 16px 30px rgba(0,0,0,.25);
+    }
+    .button:hover { background: #5bbaff; box-shadow: 0 16px 30px rgba(0,0,0,.35); }
+    .button.secondary {
+      background: #2a2b2c;
+      color: #ffffff;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto 96px;
+      padding: 24px 28px 70px;
+    }
+    section { scroll-margin-top: 28px; }
+    .kicker { color: #1494ff; }
+    .lead { color: #b0b0b0; }
+    .card,
+    .csv-input-panel,
+    .generator form,
+    .csv-preview,
+    .chart-box,
+    .roadmap div,
+    .source-download,
+    .file-tab,
+    .callout,
+    .quote {
+      border: 1px solid #383939;
+      border-radius: 14px;
+      background: #1f2021;
+      box-shadow: 0 16px 30px rgba(0,0,0,.25);
+    }
+    .card p,
+    .flow-item span,
+    .roadmap div,
+    .status,
+    .chat-privacy { color: #b0b0b0; }
+    .flow-item {
+      border: 1px solid #383939;
+      background: #1f2021;
+    }
+    .flow-item::before,
+    th { background: #1494ff; color: #08131d; }
+    table { background: #1f2021; }
+    th { color: #08131d; }
+    td { border-bottom-color: #383939; }
+    tr:last-child td { border-bottom: 0; }
+    .layer:nth-child(1) { background: #245b88; }
+    .layer:nth-child(2) { background: #22584f; }
+    .layer:nth-child(3) { background: #383939; }
+    .track { background: #383939; }
+    .code,
+    .terminal,
+    .source-view {
+      border: 1px solid #383939;
+      background: #151616;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .terminal-bar,
+    .csv-toolbar { border-bottom-color: #383939; background: #242525; }
+    input, select, textarea,
+    #csvOutput {
+      border: 1px solid #383939;
+      background: #242525;
+      color: #f5f5f5;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #1494ff;
+      outline: 3px solid rgba(20,148,255,.18);
+    }
+    .callout { background: #282823; border-left-color: #1494ff; }
+    .callout.danger { background: #2b2021; border-left-color: #d96363; }
+    .callout.success { background: #202923; border-left-color: #55bd86; }
+    .quote { background: #232425; }
+    footer {
+      margin: 45px 12px 76px;
+      border: 1px solid #383939;
+      border-radius: 20px;
+      background: #1f2021;
+      color: #b0b0b0;
+    }
+    .chat-launcher {
+      border: 1px solid #383939;
+      background: #1494ff;
+      color: #08131d;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+    .chat-launcher-label { color: #08131d; }
+    .chat-panel {
+      border: 1px solid #383939;
+      background: rgba(31,32,33,.98);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .chat-header { background: #1494ff; color: #08131d; }
+    .chat-header p { color: #153044; }
+    .chat-message.assistant { background: #292a2b; color: #e8e8e8; }
+    .chat-message.user { background: #1494ff; color: #08131d; }
+    .chat-form { border-top-color: #383939; }
+    .chat-form input { background: #242525; color: #fff; }
+
+    @media (min-width: 981px) {
+      main { padding-top: 18px; }
+      .topbar nav a { padding-inline: 12px; }
+    }
+    @media (max-width: 650px) {
+      .topbar {
+        inset: auto 0 0;
+        width: 100%;
+        height: 58px;
+        padding: 0 4px;
+        border-radius: 12px 12px 0 0;
+        background: rgba(31,32,33,.98);
+      }
+      .topbar nav { justify-content: flex-start; }
+      .topbar nav a { font-size: 9px; padding: 18px 7px; }
+      .topbar nav a:nth-of-type(n+7) { display: none; }
+      .language-picker {
+        top: 10px;
+        right: 10px;
+      }
+      .hero {
+        min-height: 0;
+        margin: 58px 10px 12px;
+        padding: 64px 18px 32px;
+      }
+      .hero-inner {
+        padding: 24px;
+        border-radius: 16px;
+      }
+      .hero h1 { font-size: 44px; }
+      main { padding: 16px 12px 80px; }
+      footer { margin-inline: 10px; }
+      .chat-launcher { bottom: 72px; }
+    }
+
+    /* Layout profilo: sidebar su desktop, navigazione compatta su mobile. */
+    @media (min-width: 981px) {
+      body { overflow-x: hidden; }
+      .topbar {
+        inset: 12px auto 12px 12px;
+        width: 230px;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 24px 14px;
+        border: 1px solid #383939;
+        border-radius: 20px;
+        background: #1f2021;
+        box-shadow: 0 16px 40px rgba(0,0,0,.28);
+      }
+      .brand {
+        display: block;
+        margin: 0 8px 22px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #383939;
+        font-size: 14px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+      .topbar nav {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin: 0;
+        overflow: visible;
+      }
+      .topbar nav a {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+        text-transform: none;
+      }
+      .topbar nav a:hover,
+      .topbar nav a.active {
+        background: #292a2b;
+        color: #1494ff;
+      }
+      .language-picker {
+        position: absolute;
+        top: auto;
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        height: 40px;
+        justify-content: space-between;
+        padding: 4px 10px;
+      }
+      .language-picker label { display: block; }
+      .hero {
+        min-height: 430px;
+        margin: 12px 12px 12px 254px;
+        padding: 70px 56px 46px;
+      }
+      .hero-inner {
+        max-width: 760px;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 12px 96px 254px;
+        padding: 18px 0 70px;
+      }
+      section {
+        padding: 54px 18px 12px;
+        scroll-margin-top: 18px;
+      }
+      .section-head {
+        margin-bottom: 20px;
+      }
+      .section-head h2 {
+        max-width: 720px;
+        font-size: clamp(28px, 3vw, 42px);
+      }
+      .lead {
+        max-width: 760px;
+        font-size: 15px;
+      }
+      .grid {
+        gap: 10px;
+      }
+      .card {
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0,0,0,.18);
+      }
+      .card h3 { font-size: 16px; }
+      .card p { font-size: 14px; line-height: 1.55; }
+      .flow {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .flow-item {
+        min-height: 130px;
+        padding: 16px 14px;
+      }
+      .flow-item span { font-size: 12px; }
+      #requisiti,
+      #architettura,
+      #test,
+      #qualita,
+      #pubblicazione,
+      #etica {
+        padding-top: 42px;
+      }
+      #requisiti .grid,
+      #architettura .grid,
+      #test .grid,
+      #qualita .grid,
+      #pubblicazione .grid,
+      #etica .grid {
+        gap: 10px;
+      }
+      footer {
+        margin: 45px 12px 76px 254px;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GESTIONE <span>ALBERGO</span></div>
+    <div class="brand">GESTIONE<br><span>ALBERGO</span></div>
     <button class="menu" type="button" aria-label="Apri menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
     <nav>
       <a href="#prodotto">Prodotto</a>
-      <a href="#requisiti">Requisiti</a>
-      <a href="#architettura">Architettura</a>
+      <a href="#simulatore">Terminale</a>
+      <a href="#csv-generator">Generatore CSV</a>
       <a href="#codice">Codice</a>
-      <a href="#simulatore">Simulatore</a>
-      <a href="#test">Test</a>
-      <a href="#qualita">Qualità</a>
-      <a href="#etica">Etica</a>
+      <a href="#qualita">Documentazione</a>
       <a href="#pubblicazione">Pubblicazione</a>
       <a href="#privacy">Privacy</a>
-      <a href="#csv-generator">CSV</a>
     </nav>
     <div class="language-picker">
       <label for="siteLanguage">Lingua</label>
@@ -1288,12 +1653,12 @@
       <div class="section-head">
         <div class="kicker">Informazioni per chi visita il sito</div>
         <h2>Privacy e cookie</h2>
-        <p class="lead">Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.</p>
+        <p class="lead">Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.</p>
       </div>
       <div class="grid">
         <article class="card full privacy-note">
-          <strong>Da completare prima di andare online</strong>
-          <p>Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.</p>
+          <strong>Verifica i documenti prima della pubblicazione</strong>
+          <p>Le informative iubenda sono collegate qui sotto. Verifica nel pannello che titolare, contatti, dominio, servizi, destinatari e tempi di conservazione siano corretti e aggiornati. I dettagli tecnici e gli eventuali trattamenti esterni descritti in questa pagina richiedono comunque una verifica; questi contenuti non costituiscono una valutazione legale.</p>
         </article>
         <article class="card">
           <h3>Chat FAQ</h3>
@@ -1301,23 +1666,24 @@
         </article>
         <article class="card">
           <h3>Generatore CSV e API esterne</h3>
-          <p>La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].</p>
+          <p>La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Per dettagli su trattamento, trasferimenti e conservazione, consulta le informative e le condizioni del provider scelto.</p>
         </article>
         <article class="card">
           <h3>Dati tecnici del sito</h3>
-          <p>Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.</p>
+          <p>Il fornitore di hosting può trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogare e proteggere il servizio. Per informazioni aggiornate sul provider, sui log e sui tempi di conservazione, consulta la Privacy Policy e l’informativa del fornitore di hosting. In questa pagina non è stato configurato un servizio di analytics.</p>
         </article>
         <article class="card">
           <h3>Cookie e preferenze</h3>
           <p>Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.</p>
           <p><a href="https://www.iubenda.com/en/help/1205-cookie-solution" target="_blank" rel="noopener noreferrer">Guida ufficiale all’integrazione iubenda</a>.</p>
           <p>Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.</p>
+          <p class="policy-links"><a href="https://www.iubenda.com/privacy-policy/79989768" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/79989768/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a></p>
           <div class="callout cookie-status" role="status"><strong>Snippet iubenda presente · verifica sul dominio necessaria</strong><br>Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.</div>
           <button class="terminal-action iubenda-cs-preferences-link" id="cookiePreferences" type="button">Gestisci preferenze cookie</button>
         </article>
         <article class="card">
           <h3>Diritti e richieste</h3>
-          <p>Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.</p>
+          <p>Per richieste relative ai dati personali, fai riferimento ai contatti indicati nella Privacy Policy iubenda collegata sopra. Prima della pubblicazione verifica che siano aggiornati e che l’informativa descriva finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili ai trattamenti effettivi.</p>
         </article>
       </div>
     </section>
@@ -1383,7 +1749,7 @@
   </div>
   <footer>
     <strong>Gestione Albergo</strong>
-    <p><a href="#privacy">Privacy e cookie</a> · Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.</p>
+    <p><a href="#privacy">Privacy e cookie</a> · <a href="https://www.iubenda.com/privacy-policy/79989768" target="_blank" rel="noopener noreferrer">Privacy Policy</a> · <a href="https://www.iubenda.com/privacy-policy/79989768/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a></p>
   </footer>
 
   <aside class="site-chat" aria-label="Chat di assistenza">
@@ -1504,24 +1870,25 @@
         "Condotta etica, professionale e deontologica": "Ethical and professional conduct",
         "Informazioni per chi visita il sito": "Information for visitors",
         "Privacy e cookie": "Privacy and cookies",
-        "Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.": "Draft notice to complete and review before publication. Bracketed fields require real details and have not been invented.",
-        "Da completare prima di andare online": "Complete before going live",
-        "Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.": "Data controller: [NAME OR LEGAL ENTITY AND ADDRESS]. Privacy contact: [CONTACT EMAIL]. Website: [DOMAIN]. Hosting and technical logs: [PROVIDER AND LOG DETAILS]. This draft is not legal advice and does not replace current notices from the services used.",
+        "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "See the notices published by iubenda and verify that they accurately describe the controller and the services actually used by the site.",
+        "Verifica i documenti prima della pubblicazione": "Verify the documents before publication",
+        "Le informative iubenda sono collegate qui sotto. Verifica nel pannello che titolare, contatti, dominio, servizi, destinatari e tempi di conservazione siano corretti e aggiornati. I dettagli tecnici e gli eventuali trattamenti esterni descritti in questa pagina richiedono comunque una verifica; questi contenuti non costituiscono una valutazione legale.": "The iubenda notices are linked below. Check in your dashboard that the controller, contact details, domain, services, recipients and retention periods are accurate and up to date. The technical details and any external processing described on this page still need verification; this content is not legal advice.",
+        "Privacy Policy": "Privacy Policy",
+        "Cookie Policy": "Cookie Policy",
+        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Per dettagli su trattamento, trasferimenti e conservazione, consulta le informative e le condizioni del provider scelto.": "Local generation does not require an external service. If you select Google AI Studio or Groq and submit a request, the browser sends the entered API key, parameters and prompt directly to that provider; the response is then processed in the browser. Review the provider's privacy notice and terms before use. Do not include personal data or secrets in prompts. For processing, transfer and retention details, consult the selected provider's notices and terms.",
+        "Il fornitore di hosting può trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogare e proteggere il servizio. Per informazioni aggiornate sul provider, sui log e sui tempi di conservazione, consulta la Privacy Policy e l’informativa del fornitore di hosting. In questa pagina non è stato configurato un servizio di analytics.": "The hosting provider may process IP addresses, timestamps and request data in technical logs to deliver and secure the service. For current details about the provider, logs and retention periods, consult the Privacy Policy and the hosting provider's notice. No analytics service is configured on this page.",
+        "Per richieste relative ai dati personali, fai riferimento ai contatti indicati nella Privacy Policy iubenda collegata sopra. Prima della pubblicazione verifica che siano aggiornati e che l’informativa descriva finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili ai trattamenti effettivi.": "For requests about personal data, use the contact details in the iubenda Privacy Policy linked above. Before publication, verify that they are up to date and that the notice describes the purposes, legal bases, recipients, transfers, retention periods and rights applicable to the actual processing.",
         "Chat FAQ": "FAQ chat",
         "La chat risponde a domande predefinite direttamente nel browser. In questa versione non usa un modello AI, non richiede API key, non invia il testo digitato a un server e non salva la cronologia. Non inserire dati personali, credenziali o informazioni riservate. La chat non invia segnalazioni di malfunzionamento: indica solo come raccogliere informazioni non personali utili all’assistenza.": "The chat answers predefined questions directly in the browser. This version does not use an AI model, require an API key, send typed text to a server or save chat history. Do not enter personal data, credentials or confidential information. The chat cannot submit fault reports; it only explains what non-personal information may help support.",
         "Generatore CSV e API esterne": "CSV generator and external APIs",
-        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].": "Local generation does not require an external service. If you select Google AI Studio or Groq and submit a request, the browser sends the entered API key, parameters and prompt directly to that provider; the response is then processed in the browser. Review the provider's privacy notice and terms before use. Do not include personal data or secrets in prompts. Provider, transfer and retention details: [CHECK THE PROVIDER TERMS AND COMPLETE].",
         "Dati tecnici del sito": "Website technical data",
-        "Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.": "The website host may process IP address, date/time and request data in technical logs for service delivery and security. Verify and state the actual provider, retention periods and applicable basis here: [HOSTING, LOGS, RETENTION AND CONTACT]. No analytics service has been configured on this page.",
         "Cookie e preferenze": "Cookies and preferences",
         "Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.": "The iubenda Cookie Solution snippet has been added to the page head. Its configuration includes a banner and a floating button to reopen preferences. Before treating consent management as active, test the banner, rejection, customization, preference recording and prior blocking on the correct HTTPS domain. Check that the iubenda Cookie Policy lists every service actually used by this site.",
         "Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.": "The CMP is loaded from the iubenda domain and manages the banner and preferences. Check the iubenda-generated policy for the technical data and preferences it processes, retention periods and recipients; add these details to this site's notice.",
         "Snippet iubenda presente · verifica sul dominio necessaria": "iubenda snippet present · domain testing required",
         "Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.": "The snippet sets ownerName to the website URL and the banner language to Italian only. In the iubenda dashboard, replace ownerName with the actual controller name, enable English and Spanish if you keep those site languages, and check that policies and services are up to date. Reopen preferences with the button below or the iubenda icon at the bottom right.",
         "Gestisci preferenze cookie": "Manage cookie preferences",
-        "· Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.": "· Draft notice: add the controller, contact and hosting details, and test iubenda before publication.",
         "Diritti e richieste": "Rights and requests",
-        "Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.": "For requests about personal data, contact the controller at [CONTROLLER EMAIL]. Before publication, complete this contact and information on purposes, legal bases, recipients, transfers, retention periods and applicable rights, based on the actual processing.",
         "Prima della messa online": "Before publishing", "Checklist per una pubblicazione responsabile": "Responsible publication checklist",
         "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Applicable rules depend on who publishes, where they operate and which services they provide. This checklist is technical and informational; it does not replace legal review or certification.",
         "Diritti e responsabilità": "Rights and accountability",
@@ -1681,24 +2048,25 @@
         "Condotta etica, professionale e deontologica": "Conducta ética y profesional",
         "Informazioni per chi visita il sito": "Información para quienes visitan el sitio",
         "Privacy e cookie": "Privacidad y cookies",
-        "Bozza informativa da completare e verificare prima della pubblicazione. I campi tra parentesi quadre richiedono dati reali: non sono stati inventati.": "Borrador informativo que debe completarse y revisarse antes de publicar. Los campos entre corchetes requieren datos reales; no se han inventado.",
-        "Da completare prima di andare online": "Completar antes de publicar",
-        "Titolare del trattamento: [NOME O RAGIONE SOCIALE E INDIRIZZO]. Contatto privacy: [EMAIL DI CONTATTO]. Sito: [DOMINIO]. Hosting e log tecnici: [FORNITORE E INFORMAZIONI SUI LOG]. La presente bozza non è una valutazione legale e non sostituisce le informative aggiornate dei servizi utilizzati.": "Responsable del tratamiento: [NOMBRE O RAZÓN SOCIAL Y DIRECCIÓN]. Contacto de privacidad: [CORREO DE CONTACTO]. Sitio web: [DOMINIO]. Alojamiento y registros técnicos: [PROVEEDOR E INFORMACIÓN DE REGISTROS]. Este borrador no constituye asesoramiento jurídico ni sustituye los avisos actualizados de los servicios utilizados.",
+        "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "Consulta los avisos publicados por iubenda y verifica que describan correctamente al responsable y los servicios que realmente utiliza el sitio.",
+        "Verifica i documenti prima della pubblicazione": "Verifica los documentos antes de publicar",
+        "Le informative iubenda sono collegate qui sotto. Verifica nel pannello che titolare, contatti, dominio, servizi, destinatari e tempi di conservazione siano corretti e aggiornati. I dettagli tecnici e gli eventuali trattamenti esterni descritti in questa pagina richiedono comunque una verifica; questi contenuti non costituiscono una valutazione legale.": "Los avisos de iubenda están enlazados abajo. Comprueba en el panel que el responsable, los datos de contacto, el dominio, los servicios, los destinatarios y los plazos de conservación sean correctos y estén actualizados. Los detalles técnicos y cualquier tratamiento externo descrito en esta página aún requieren revisión; este contenido no constituye asesoramiento jurídico.",
+        "Privacy Policy": "Política de privacidad",
+        "Cookie Policy": "Política de cookies",
+        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Per dettagli su trattamento, trasferimenti e conservazione, consulta le informative e le condizioni del provider scelto.": "La generación local no requiere un servicio externo. Si eliges Google AI Studio o Groq y envías una solicitud, el navegador transmite directamente al proveedor seleccionado la clave API, los parámetros y el mensaje; la respuesta se procesa en el navegador. Consulta el aviso de privacidad y las condiciones del proveedor antes de usarlo. No incluyas datos personales ni secretos en el mensaje. Para más información sobre el tratamiento, las transferencias y la conservación, consulta los avisos y las condiciones del proveedor elegido.",
+        "Il fornitore di hosting può trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogare e proteggere il servizio. Per informazioni aggiornate sul provider, sui log e sui tempi di conservazione, consulta la Privacy Policy e l’informativa del fornitore di hosting. In questa pagina non è stato configurato un servizio di analytics.": "El proveedor de alojamiento puede tratar direcciones IP, fechas, horas y datos de solicitudes en registros técnicos para prestar y proteger el servicio. Para obtener información actualizada sobre el proveedor, los registros y los plazos de conservación, consulta la política de privacidad y el aviso del proveedor de alojamiento. Esta página no tiene configurado un servicio de analítica.",
+        "Per richieste relative ai dati personali, fai riferimento ai contatti indicati nella Privacy Policy iubenda collegata sopra. Prima della pubblicazione verifica che siano aggiornati e che l’informativa descriva finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili ai trattamenti effettivi.": "Para solicitudes sobre datos personales, utiliza los datos de contacto indicados en la política de privacidad de iubenda enlazada arriba. Antes de publicar, verifica que estén actualizados y que el aviso describa los fines, bases jurídicas, destinatarios, transferencias, plazos de conservación y derechos aplicables al tratamiento real.",
         "Chat FAQ": "Chat de preguntas frecuentes",
         "La chat risponde a domande predefinite direttamente nel browser. In questa versione non usa un modello AI, non richiede API key, non invia il testo digitato a un server e non salva la cronologia. Non inserire dati personali, credenziali o informazioni riservate. La chat non invia segnalazioni di malfunzionamento: indica solo come raccogliere informazioni non personali utili all’assistenza.": "El chat responde a preguntas predefinidas directamente en el navegador. Esta versión no usa un modelo de IA, no requiere una clave API, no envía el texto a un servidor ni guarda el historial. No introduzcas datos personales, credenciales ni información confidencial. El chat no envía avisos de fallos; solo indica qué información no personal puede ayudar al soporte.",
         "Generatore CSV e API esterne": "Generador CSV y API externas",
-        "La generazione locale non richiede un servizio esterno. Se scegli Google AI Studio o Groq e invii una richiesta, il browser trasmette direttamente al provider selezionato la chiave API inserita, i parametri e il prompt; la risposta generata è poi elaborata nel browser. Consulta l’informativa e le condizioni del provider prima dell’uso. Non includere dati personali o segreti nel prompt. Dettagli su fornitori, trasferimenti e conservazione: [VERIFICARE LE CONDIZIONI DEL PROVIDER E COMPLETARE].": "La generación local no requiere servicios externos. Si eliges Google AI Studio o Groq y envías una solicitud, el navegador transmite directamente al proveedor elegido la clave API introducida, los parámetros y el mensaje; la respuesta se procesa en el navegador. Consulta la política de privacidad y las condiciones del proveedor antes de usarlo. No incluyas datos personales ni secretos. Proveedores, transferencias y conservación: [VERIFICAR LAS CONDICIONES DEL PROVEEDOR Y COMPLETAR].",
         "Dati tecnici del sito": "Datos técnicos del sitio",
-        "Il fornitore che ospiterà il sito potrebbe trattare indirizzo IP, data/ora e dati di richiesta nei log tecnici per erogazione e sicurezza. Il fornitore effettivo, i tempi di conservazione e le relative basi devono essere verificati e riportati qui: [HOSTING, LOG, CONSERVAZIONE E CONTATTO]. In questa pagina non è stato configurato un servizio di analytics.": "El proveedor que aloje el sitio podría tratar la dirección IP, la fecha y hora y los datos de las solicitudes en registros técnicos para prestar y proteger el servicio. Verifica e indica aquí el proveedor real, los plazos de conservación y la base aplicable: [ALOJAMIENTO, REGISTROS, CONSERVACIÓN Y CONTACTO]. Esta página no tiene configurado un servicio de analítica.",
         "Cookie e preferenze": "Cookies y preferencias",
         "Lo snippet Cookie Solution generato da iubenda è stato inserito nell’head. La configurazione prevede il banner e un pulsante flottante per riaprire le preferenze. Prima di considerare attiva la gestione del consenso, verifica sul dominio HTTPS corretto che banner, rifiuto, personalizzazione, registrazione delle preferenze e blocco preventivo dei servizi funzionino davvero. Controlla che la Cookie Policy iubenda elenchi tutti i servizi effettivamente usati da questo sito.": "El código de Cookie Solution de iubenda se ha añadido al encabezado. La configuración incluye un banner y un botón flotante para volver a abrir las preferencias. Antes de considerar activa la gestión del consentimiento, prueba en el dominio HTTPS correcto el banner, el rechazo, la personalización, el registro de preferencias y el bloqueo previo de servicios. Comprueba que la política de cookies de iubenda incluya todos los servicios utilizados por este sitio.",
         "Il CMP viene caricato dal dominio iubenda e gestisce banner e preferenze. Verifica nella policy generata da iubenda quali dati tecnici e preferenze tratta, per quanto tempo e con quali destinatari; completa questi dettagli nell’informativa del sito.": "El CMP se carga desde el dominio de iubenda y gestiona el banner y las preferencias. Consulta en la política generada por iubenda qué datos técnicos y preferencias procesa, durante cuánto tiempo y con qué destinatarios; incluye estos detalles en el aviso de privacidad del sitio.",
         "Snippet iubenda presente · verifica sul dominio necessaria": "Código de iubenda presente · falta probar el dominio",
         "Il codice configura ownerName con l’URL del sito e la lingua del banner solo in italiano. Nel pannello iubenda sostituisci ownerName con il nome reale del titolare, abilita anche inglese e spagnolo se mantieni queste lingue nel sito e verifica che policy e servizi siano aggiornati. Puoi riaprire le preferenze dal pulsante qui sotto o dall’icona iubenda in basso a destra.": "El código configura ownerName con la URL del sitio y el idioma del banner solo en italiano. En el panel de iubenda, sustitúyelo por el nombre real del responsable, activa inglés y español si mantienes esos idiomas en el sitio y comprueba que las políticas y los servicios estén actualizados. Abre las preferencias con el botón de abajo o con el icono de iubenda en la esquina inferior derecha.",
         "Gestisci preferenze cookie": "Gestionar preferencias de cookies",
-        "· Informativa provvisoria: completa titolare, contatto e hosting e verifica iubenda prima della pubblicazione.": "· Aviso provisional: completa responsable, contacto y alojamiento y prueba iubenda antes de publicar.",
         "Diritti e richieste": "Derechos y solicitudes",
-        "Per richieste relative ai dati personali contatta il titolare all’indirizzo [EMAIL DEL TITOLARE]. Prima della pubblicazione completa questo contatto e le informazioni su finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili, sulla base dei trattamenti effettivi.": "Para solicitudes sobre datos personales, contacta con el responsable en [CORREO DEL RESPONSABLE]. Antes de publicar, completa este contacto y la información sobre fines, bases jurídicas, destinatarios, transferencias, plazos de conservación y derechos aplicables según los tratamientos reales.",
         "Prima della messa online": "Antes de publicar", "Checklist per una pubblicazione responsabile": "Lista para una publicación responsable",
         "Le regole applicabili dipendono da chi pubblica, da dove opera e dai servizi offerti. Questa checklist è tecnica e informativa, non sostituisce una verifica legale o una certificazione.": "Las reglas aplicables dependen de quién publica, dónde opera y qué servicios ofrece. Esta lista es técnica e informativa; no sustituye una revisión legal ni una certificación.",
         "Diritti e responsabilità": "Derechos y responsabilidades",

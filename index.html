@@ -1188,6 +1188,27 @@
     .documentation-disclosure > summary > span:last-of-type { color: #b0b0b0; font-size: 13px; }
     .documentation-content { padding: 0 8px 18px; }
     .documentation-content > section { padding-top: 32px; }
+    .hours-grid .card { text-align: center; }
+    .hours-value {
+      margin: 8px 0;
+      color: var(--blue);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .hours-details {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    .hours-details summary {
+      padding: 14px 18px;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hours-details > div { padding: 0 18px 10px; }
 
     @media (min-width: 981px) {
       main { padding-top: 18px; }
@@ -1364,6 +1385,7 @@
     <button class="menu" type="button" aria-label="Apri menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
     <nav>
       <a href="#prodotto">Panoramica</a>
+      <a href="#ore-progetto">Ore</a>
       <a href="#simulatore">Demo</a>
       <a href="#csv-generator">Crea CSV</a>
       <a href="#documentazione">Dettagli tecnici</a>
@@ -1497,6 +1519,38 @@
       <div class="callout" style="margin-top:18px">
         <strong>Nota:</strong> il generatore valida il formato CSV; se usi un provider esterno, browser e provider ricevono la chiave e la richiesta. Non inviare dati personali o riservati.
       </div>
+    </section>
+
+    <section id="ore-progetto" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Impegno di lavoro</div>
+        <h2>Ore dedicate a RoomFlow</h2>
+        <p class="lead">Riepilogo delle 14 sessioni annotate per il progetto, svolte a scuola e a casa.</p>
+      </div>
+      <div class="grid hours-grid">
+        <article class="card">
+          <h3>Scuola</h3>
+          <p class="hours-value">14 ore</p>
+          <p>7 sessioni da 2 ore</p>
+        </article>
+        <article class="card">
+          <h3>Casa</h3>
+          <p class="hours-value">13 ore e 30 minuti</p>
+          <p>7 sessioni</p>
+        </article>
+        <article class="card">
+          <h3>Totale</h3>
+          <p class="hours-value">27 ore e 30 minuti</p>
+          <p>14 sessioni</p>
+        </article>
+      </div>
+      <details class="hours-details">
+        <summary>Dettaglio delle sessioni</summary>
+        <div>
+          <p><strong>Scuola:</strong> 2h + 2h + 2h + 2h + 2h + 2h + 2h = 14h</p>
+          <p><strong>Casa:</strong> 1h + 30m + 1h + 2h + 4h + 2h + 3h = 13h 30m</p>
+        </div>
+      </details>
     </section>
 
     <details id="documentazione" class="documentation-disclosure">
@@ -1838,6 +1892,7 @@
         "RoomFlow — Ricerca camere da archivio CSV": "RoomFlow — CSV room search",
         "Panoramica": "Overview", "Demo": "Demo", "Crea CSV": "Create CSV",
         "Dettagli tecnici": "Technical details",
+        "Ore": "Hours",
         "Prodotto": "Overview", "Requisiti": "Requirements", "Architettura": "Architecture",
         "Codice": "Source", "Simulatore": "Try it", "Test": "Testing", "Qualità": "Quality",
         "Etica": "Ethics", "Pubblicazione": "Publishing", "Privacy": "Privacy", "CSV": "CSV",
@@ -1859,6 +1914,17 @@
         "Per chi vuole approfondire": "For more detail",
         "Documentazione tecnica": "Technical documentation",
         "Flusso, architettura, codice, test e limiti del prototipo": "Workflow, architecture, source code, tests and prototype limits",
+        "Impegno di lavoro": "Project effort",
+        "Ore dedicate a RoomFlow": "Time dedicated to RoomFlow",
+        "Riepilogo delle 14 sessioni annotate per il progetto, svolte a scuola e a casa.": "Summary of the 14 recorded project sessions, carried out at school and at home.",
+        "Scuola": "School", "14 ore": "14 hours",
+        "7 sessioni da 2 ore": "7 sessions of 2 hours",
+        "Casa": "At home", "13 ore e 30 minuti": "13 hours 30 minutes",
+        "7 sessioni": "7 sessions",
+        "Totale": "Total", "27 ore e 30 minuti": "27 hours 30 minutes",
+        "14 sessioni": "14 sessions",
+        "Dettaglio delle sessioni": "Session breakdown",
+        "Scuola:": "School:", "Casa:": "At home:",
         "Informazioni per chi visita il sito": "Visitor information",
         "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "Review the iubenda notices and verify that they correctly describe the controller and the services used by the site.",
         "Trasparenza": "Transparency", "Dettagli su dati, chat e cookie": "Details about data, chat and cookies",
@@ -2040,6 +2106,7 @@
         "RoomFlow — Ricerca camere da archivio CSV": "RoomFlow — Búsqueda de habitaciones desde CSV",
         "Panoramica": "Resumen", "Demo": "Demostración", "Crea CSV": "Crear CSV",
         "Dettagli tecnici": "Detalles técnicos",
+        "Ore": "Horas",
         "Prodotto": "Proyecto", "Requisiti": "Requisitos", "Architettura": "Arquitectura",
         "Codice": "Código", "Simulatore": "Simulador", "Test": "Pruebas", "Qualità": "Calidad",
         "Etica": "Ética", "Pubblicazione": "Publicación", "Privacy": "Privacidad", "CSV": "CSV", "Lingua": "Idioma", "Seleziona lingua": "Seleccionar idioma",
@@ -2060,6 +2127,17 @@
         "Per chi vuole approfondire": "Para profundizar",
         "Documentazione tecnica": "Documentación técnica",
         "Flusso, architettura, codice, test e limiti del prototipo": "Flujo, arquitectura, código, pruebas y límites del prototipo",
+        "Impegno di lavoro": "Dedicación al proyecto",
+        "Ore dedicate a RoomFlow": "Horas dedicadas a RoomFlow",
+        "Riepilogo delle 14 sessioni annotate per il progetto, svolte a scuola e a casa.": "Resumen de las 14 sesiones registradas para el proyecto, realizadas en la escuela y en casa.",
+        "Scuola": "Escuela", "14 ore": "14 horas",
+        "7 sessioni da 2 ore": "7 sesiones de 2 horas",
+        "Casa": "En casa", "13 ore e 30 minuti": "13 horas y 30 minutos",
+        "7 sessioni": "7 sesiones",
+        "Totale": "Total", "27 ore e 30 minuti": "27 horas y 30 minutos",
+        "14 sessioni": "14 sesiones",
+        "Dettaglio delle sessioni": "Detalle de las sesiones",
+        "Scuola:": "Escuela:", "Casa:": "En casa:",
         "Informazioni per chi visita il sito": "Información para visitantes",
         "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "Consulta las políticas de iubenda y verifica que describan correctamente al responsable y los servicios que usa el sitio.",
         "Trasparenza": "Transparencia", "Dettagli su dati, chat e cookie": "Detalles sobre datos, chat y cookies",

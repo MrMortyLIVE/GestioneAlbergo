@@ -4,8 +4,8 @@
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/7c4940a8-343c-4bf3-af0b-0c112d2ae6f4.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestione Albergo — Progetto OOP completo</title>
-  <meta name="description" content="Documentazione tecnica, OOP, test, etica professionale e presentazione del progetto Gestione Albergo.">
+  <title>RoomFlow — Ricerca camere da archivio CSV</title>
+  <meta name="description" content="RoomFlow è un prototipo Java didattico per cercare camere in un archivio CSV. Prova la demo web e scarica i sorgenti.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1154,6 +1154,40 @@
     .chat-message.user { background: #1494ff; color: #08131d; }
     .chat-form { border-top-color: #383939; }
     .chat-form input { background: #242525; color: #fff; }
+    .documentation-disclosure {
+      margin: 28px 18px;
+      border: 1px solid #383939;
+      border-radius: 16px;
+      background: #1b1c1d;
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+      scroll-margin-top: 24px;
+    }
+    .documentation-disclosure > summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      align-items: center;
+      padding: 20px 24px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .documentation-disclosure > summary::-webkit-details-marker { display: none; }
+    .documentation-disclosure > summary::after {
+      content: "+";
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      color: #1494ff;
+      font-size: 28px;
+      font-weight: 400;
+    }
+    .documentation-disclosure[open] > summary::after { content: "−"; }
+    .documentation-disclosure > summary .kicker,
+    .documentation-disclosure > summary strong,
+    .documentation-disclosure > summary > span:last-of-type { grid-column: 1; }
+    .documentation-disclosure > summary strong { color: #fff; font-size: 20px; }
+    .documentation-disclosure > summary > span:last-of-type { color: #b0b0b0; font-size: 13px; }
+    .documentation-content { padding: 0 8px 18px; }
+    .documentation-content > section { padding-top: 32px; }
 
     @media (min-width: 981px) {
       main { padding-top: 18px; }
@@ -1314,20 +1348,25 @@
       footer {
         margin: 45px 12px 76px 254px;
       }
+      .documentation-disclosure { margin-inline: 18px; }
+    }
+    @media (max-width: 650px) {
+      .documentation-disclosure { margin: 20px 8px; }
+      .documentation-disclosure > summary { padding: 16px; }
+      .documentation-disclosure > summary strong { font-size: 17px; }
+      .documentation-content { padding-inline: 4px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GESTIONE<br><span>ALBERGO</span></div>
+    <div class="brand">ROOM<span>FLOW</span></div>
     <button class="menu" type="button" aria-label="Apri menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
     <nav>
-      <a href="#prodotto">Prodotto</a>
-      <a href="#simulatore">Terminale</a>
-      <a href="#csv-generator">Generatore CSV</a>
-      <a href="#codice">Codice</a>
-      <a href="#qualita">Documentazione</a>
-      <a href="#pubblicazione">Pubblicazione</a>
+      <a href="#prodotto">Panoramica</a>
+      <a href="#simulatore">Demo</a>
+      <a href="#csv-generator">Crea CSV</a>
+      <a href="#documentazione">Dettagli tecnici</a>
       <a href="#privacy">Privacy</a>
     </nav>
     <div class="language-picker">
@@ -1342,12 +1381,12 @@
 
   <div class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">Informatica · Progressivo Esercizi 07</div>
-      <h1>Gestione Albergo</h1>
-      <p>Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.</p>
+      <div class="eyebrow">Prototipo Java · progetto didattico</div>
+      <h1>RoomFlow</h1>
+      <p>Ricerca camere da un archivio CSV, con demo interattiva e sorgenti Java scaricabili. Un prototipo dimostrativo, non un gestionale alberghiero pronto all’uso.</p>
       <div class="hero-actions">
-        <a class="button" href="#prodotto">Esplora il progetto</a>
-        <a class="button secondary" href="#codice">Esamina il codice</a>
+        <a class="button" href="#simulatore">Prova la demo</a>
+        <a class="button secondary" href="Gestione_Albergo_Sorgenti.zip" download="RoomFlow-sorgenti.zip">Scarica i sorgenti Java</a>
       </div>
     </div>
   </div>
@@ -1355,20 +1394,118 @@
   <main>
     <section id="prodotto" class="reveal">
       <div class="section-head">
-        <div class="kicker">01 · Il prodotto</div>
-        <h2>Una ricerca alberghiera più rapida e controllata</h2>
-        <p class="lead">Un prototipo Java da riga di comando progettato per consultare le disponibilità di più strutture e registrare una prenotazione aggiornando un archivio CSV.</p>
+        <div class="kicker">Il progetto</div>
+        <h2>Ricerca camere, dal CSV alla scelta</h2>
+        <p class="lead">RoomFlow legge un archivio locale, filtra le camere disponibili secondo le preferenze e aggiorna il CSV dopo la selezione.</p>
       </div>
       <div class="grid">
-        <article class="card"><div class="icon">01</div><h3>Esigenza reale</h3><p>Ridurre tempi di ricerca, incoerenze e rischio di doppie prenotazioni rispetto a elenchi manuali o non strutturati.</p></article>
-        <article class="card"><div class="icon">02</div><h3>Funzionamento</h3><p>L’operatore inserisce tipologia, categoria e preferenze sui servizi; il sistema mostra solo unità <strong>LIBERE</strong> corrispondenti.</p></article>
-        <article class="card"><div class="icon">03</div><h3>Valore</h3><p>Può diventare una base per uniformare le ricerche, limitare gli errori e personalizzare l’offerta delle strutture ricettive.</p></article>
+        <article class="card"><div class="icon">01</div><h3>Filtra</h3><p>Inserisci categoria e servizi desiderati per trovare le camere corrispondenti.</p></article>
+        <article class="card"><div class="icon">02</div><h3>Verifica</h3><p>Consulta i risultati e scegli una camera che risulta libera nell’archivio.</p></article>
+        <article class="card"><div class="icon">03</div><h3>Aggiorna</h3><p>La prenotazione dimostrativa cambia lo stato della camera nel CSV locale.</p></article>
       </div>
       <div class="callout success" style="margin-top:18px">
-        <strong>Perimetro corretto:</strong> il progetto è una base didattica funzionante ed estendibile, non un gestionale alberghiero (PMS) pronto per la distribuzione commerciale.
+        <strong>Limiti in breve:</strong> non gestisce date di soggiorno, tariffe, pagamenti o cancellazioni. La demo qui sotto è una simulazione browser, distinta dal programma Java.
       </div>
     </section>
 
+    <section id="simulatore" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Prova interattiva</div>
+        <h2>Prova la ricerca guidata</h2>
+        <p class="lead">Avvia la simulazione con il CSV di esempio, incolla il tuo archivio oppure importane uno. La demo funziona nel browser e non modifica il file originale.</p>
+      </div>
+      <div class="simulator">
+        <div class="csv-input-panel">
+          <label for="simCsvInput">Archivio CSV da provare</label>
+          <textarea id="simCsvInput" spellcheck="false" aria-describedby="csvFormatHelp"></textarea>
+          <small id="csvFormatHelp">Intestazione richiesta: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra</small>
+          <label for="simCsvFile">Importa un file CSV</label>
+          <input id="simCsvFile" type="file" accept=".csv,text/csv">
+          <button type="button" class="terminal-action" id="useSampleCsv">Ripristina esempio</button>
+          <span id="simCsvStatus" class="status" role="status">CSV di esempio pronto</span>
+        </div>
+        <div class="terminal" aria-label="Simulatore interattivo del terminale">
+          <div class="terminal-bar">
+            <div class="terminal-tabs" aria-label="Pannelli del terminale">
+              <span>PROBLEMS</span>
+              <span>OUTPUT</span>
+              <span class="active" aria-current="page">TERMINAL</span>
+              <span>DEBUG CONSOLE</span>
+            </div>
+            <div class="terminal-shell-name"><span id="terminalShellName">PowerShell</span><span aria-hidden="true">⌄</span><span aria-hidden="true">+</span></div>
+          </div>
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+            <p>Premi “Avvia simulazione” per iniziare la ricerca guidata.</p>
+          </div>
+          <div class="terminal-prompt" id="terminalPrompt">
+            <button type="button" id="startSimulation">Avvia simulazione</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" style="margin-top:12px">La finestra riproduce i prompt del programma; nel browser la simulazione è eseguita in JavaScript e non modifica il CSV originale.</p>
+    </section>
+
+    <section id="csv-generator" class="reveal">
+      <div class="section-head">
+        <div class="kicker">Strumento opzionale</div>
+        <h2>Crea un archivio CSV</h2>
+        <p class="lead">Genera un archivio compatibile con il programma. La modalità locale non richiede API; i provider esterni sono facoltativi.</p>
+      </div>
+      <div class="generator">
+        <form id="csvForm">
+          <label>Fornitore API
+            <select id="provider" name="provider">
+              <option value="google">Google AI Studio — Gemini</option>
+              <option value="groq">Groq Cloud</option>
+            </select>
+          </label>
+          <label>API key
+            <input id="apiKey" type="password" autocomplete="off" placeholder="Inserisci la tua chiave gratuita">
+          </label>
+          <div class="form-row">
+            <label>Numero strutture
+              <input id="hotelCount" type="number" min="1" max="20" value="3" required>
+            </label>
+            <label>Camere per struttura
+              <input id="roomCount" type="number" min="1" max="100" value="25" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Piani
+              <input id="floorCount" type="number" min="1" max="20" value="5" required>
+            </label>
+            <label>Percentuale libera
+              <input id="freePercent" type="number" min="0" max="100" value="55" required>
+            </label>
+          </div>
+          <label>Preferenza hotel o configurazione
+            <textarea id="generatorPrompt" placeholder="Esempio: nomi Hotel Roma, Milano e Napoli; più camere Senior Suite con colazione e parcheggio."></textarea>
+          </label>
+          <button class="button" type="submit" id="generateButton">Genera CSV</button>
+        </form>
+        <div class="csv-preview">
+          <div class="csv-toolbar">
+            <span id="csvStatus" class="status">In attesa di dati</span>
+            <div class="csv-actions">
+              <button class="button secondary" type="button" id="useGeneratedCsv" disabled>Usa nel simulatore</button>
+              <button class="button secondary" type="button" id="downloadCsv" disabled>Scarica CSV</button>
+            </div>
+          </div>
+          <textarea id="csvOutput" readonly aria-label="Anteprima CSV" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <strong>Nota:</strong> il generatore valida il formato CSV; se usi un provider esterno, browser e provider ricevono la chiave e la richiesta. Non inviare dati personali o riservati.
+      </div>
+    </section>
+
+    <details id="documentazione" class="documentation-disclosure">
+      <summary>
+        <span class="kicker">Per chi vuole approfondire</span>
+        <strong>Documentazione tecnica</strong>
+        <span>Flusso, architettura, codice, test e limiti del prototipo</span>
+      </summary>
+      <div class="documentation-content">
     <section class="reveal">
       <div class="section-head">
         <div class="kicker">Come si usa</div>
@@ -1492,7 +1629,7 @@
       <div class="callout" style="margin-top:18px" id="sourceExplanation">
         <strong>GestioneAlbergo.java:</strong> coordina il flusso CLI, acquisisce i criteri, applica i filtri, mostra i risultati e avvia la prenotazione.
       </div>
-      <a class="source-download" href="Gestione_Albergo_Sorgenti.zip" download>Scarica i sorgenti Java <span aria-hidden="true">↓</span></a>
+      <a class="source-download" href="Gestione_Albergo_Sorgenti.zip" download="RoomFlow-sorgenti.zip">Scarica i sorgenti Java <span aria-hidden="true">↓</span></a>
       <p class="status">Archivio ZIP con sorgenti, CSV di esempio e avvio Windows. Richiede un JDK (non basta il solo JRE).</p>
       <article class="card" style="margin-top:18px">
         <h3>Avvia il programma sul tuo computer</h3>
@@ -1504,43 +1641,6 @@
         </ol>
         <p><strong>Attenzione:</strong> una prenotazione modifica il CSV nella cartella di esecuzione. Per fare prove, duplica prima la cartella o il file.</p>
       </article>
-    </section>
-
-    <section id="simulatore" class="reveal">
-      <div class="section-head">
-        <div class="kicker">Prova interattiva</div>
-        <h2>Simula il terminale del programma</h2>
-        <p class="lead">Usa il CSV di esempio, incolla il tuo archivio oppure importane uno. La simulazione gira nel browser e non modifica il file originale.</p>
-      </div>
-      <div class="simulator">
-        <div class="csv-input-panel">
-          <label for="simCsvInput">Archivio CSV da provare</label>
-          <textarea id="simCsvInput" spellcheck="false" aria-describedby="csvFormatHelp"></textarea>
-          <small id="csvFormatHelp">Intestazione richiesta: hotel,piano,numero_camera,tipologia,categoria,stato,servizi_extra</small>
-          <label for="simCsvFile">Importa un file CSV</label>
-          <input id="simCsvFile" type="file" accept=".csv,text/csv">
-          <button type="button" class="terminal-action" id="useSampleCsv">Ripristina esempio</button>
-          <span id="simCsvStatus" class="status" role="status">CSV di esempio pronto</span>
-        </div>
-        <div class="terminal" aria-label="Simulatore interattivo del terminale">
-          <div class="terminal-bar">
-            <div class="terminal-tabs" aria-label="Pannelli del terminale">
-              <span>PROBLEMS</span>
-              <span>OUTPUT</span>
-              <span class="active" aria-current="page">TERMINAL</span>
-              <span>DEBUG CONSOLE</span>
-            </div>
-            <div class="terminal-shell-name"><span id="terminalShellName">PowerShell</span><span aria-hidden="true">⌄</span><span aria-hidden="true">+</span></div>
-          </div>
-          <div class="terminal-output" id="terminalOutput" aria-live="polite">
-            <p>Premi “Avvia simulazione” per iniziare la ricerca guidata.</p>
-          </div>
-          <div class="terminal-prompt" id="terminalPrompt">
-            <button type="button" id="startSimulation">Avvia simulazione</button>
-          </div>
-        </div>
-      </div>
-      <p class="status" style="margin-top:12px">La finestra riproduce i prompt del programma; nel browser la simulazione è eseguita in JavaScript e non modifica il CSV originale.</p>
     </section>
 
     <section id="test" class="reveal">
@@ -1648,6 +1748,8 @@
         <strong>Responsabilità professionale:</strong> i limiti devono essere dichiarati con precisione; la presenza di un lock o di un controllo non può essere presentata come certificazione, conformità normativa o sicurezza completa.
       </div>
     </section>
+      </div>
+    </details>
 
     <section id="privacy" class="reveal">
       <div class="section-head">
@@ -1655,6 +1757,13 @@
         <h2>Privacy e cookie</h2>
         <p class="lead">Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.</p>
       </div>
+      <details class="documentation-disclosure privacy-disclosure">
+        <summary>
+          <span class="kicker">Trasparenza</span>
+          <strong>Dettagli su dati, chat e cookie</strong>
+          <span>Apri per consultare le informazioni operative e le verifiche necessarie</span>
+        </summary>
+        <div class="documentation-content">
       <div class="grid">
         <article class="card full privacy-note">
           <strong>Verifica i documenti prima della pubblicazione</strong>
@@ -1686,60 +1795,8 @@
           <p>Per richieste relative ai dati personali, fai riferimento ai contatti indicati nella Privacy Policy iubenda collegata sopra. Prima della pubblicazione verifica che siano aggiornati e che l’informativa descriva finalità, basi giuridiche, destinatari, trasferimenti, tempi di conservazione e diritti applicabili ai trattamenti effettivi.</p>
         </article>
       </div>
-    </section>
-
-    <section id="csv-generator" class="reveal">
-      <div class="section-head">
-        <div class="kicker">Generatore compatibile</div>
-        <h2>Crea un nuovo database CSV</h2>
-        <p class="lead">Genera un archivio con il formato richiesto dal programma. Senza una chiave API il CSV viene creato localmente; con una chiave puoi usare Google AI Studio o Groq. La chiave resta nella sessione del browser e non viene salvata nel documento.</p>
-      </div>
-      <div class="generator">
-        <form id="csvForm">
-          <label>Fornitore API
-            <select id="provider" name="provider">
-              <option value="google">Google AI Studio — Gemini</option>
-              <option value="groq">Groq Cloud</option>
-            </select>
-          </label>
-          <label>API key
-            <input id="apiKey" type="password" autocomplete="off" placeholder="Inserisci la tua chiave gratuita">
-          </label>
-          <div class="form-row">
-            <label>Numero strutture
-              <input id="hotelCount" type="number" min="1" max="20" value="3" required>
-            </label>
-            <label>Camere per struttura
-              <input id="roomCount" type="number" min="1" max="100" value="25" required>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>Piani
-              <input id="floorCount" type="number" min="1" max="20" value="5" required>
-            </label>
-            <label>Percentuale libera
-              <input id="freePercent" type="number" min="0" max="100" value="55" required>
-            </label>
-          </div>
-          <label>Preferenza hotel o configurazione
-            <textarea id="generatorPrompt" placeholder="Esempio: nomi Hotel Roma, Milano e Napoli; più camere Senior Suite con colazione e parcheggio."></textarea>
-          </label>
-          <button class="button" type="submit" id="generateButton">Genera CSV</button>
-        </form>
-        <div class="csv-preview">
-          <div class="csv-toolbar">
-            <span id="csvStatus" class="status">In attesa di dati</span>
-            <div class="csv-actions">
-              <button class="button secondary" type="button" id="useGeneratedCsv" disabled>Usa nel simulatore</button>
-              <button class="button secondary" type="button" id="downloadCsv" disabled>Scarica CSV</button>
-            </div>
-          </div>
-          <textarea id="csvOutput" readonly aria-label="Anteprima CSV" spellcheck="false"></textarea>
         </div>
-      </div>
-      <div class="callout" style="margin-top:18px">
-        <strong>Controllo compatibilità:</strong> il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.
-      </div>
+      </details>
     </section>
 
   </main>
@@ -1748,7 +1805,7 @@
     <img src="hotel-footer.jpg" alt="">
   </div>
   <footer>
-    <strong>Gestione Albergo</strong>
+    <strong>RoomFlow</strong>
     <p><a href="#privacy">Privacy e cookie</a> · <a href="https://www.iubenda.com/privacy-policy/79989768" target="_blank" rel="noopener noreferrer">Privacy Policy</a> · <a href="https://www.iubenda.com/privacy-policy/79989768/cookie-policy" target="_blank" rel="noopener noreferrer">Cookie Policy</a></p>
   </footer>
 
@@ -1778,14 +1835,34 @@
   <script>
     const localeText = {
       en: {
-        "Gestione Albergo — Progetto OOP completo": "Hotel Management — Complete OOP Project",
+        "RoomFlow — Ricerca camere da archivio CSV": "RoomFlow — CSV room search",
+        "Panoramica": "Overview", "Demo": "Demo", "Crea CSV": "Create CSV",
+        "Dettagli tecnici": "Technical details",
         "Prodotto": "Overview", "Requisiti": "Requirements", "Architettura": "Architecture",
         "Codice": "Source", "Simulatore": "Try it", "Test": "Testing", "Qualità": "Quality",
         "Etica": "Ethics", "Pubblicazione": "Publishing", "Privacy": "Privacy", "CSV": "CSV",
         "Lingua": "Language", "Seleziona lingua": "Select language",
-        "Informatica · Progressivo Esercizi 07": "Computing · Exercise 07",
-        "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Project documentation for the Java application: requirements, OOP architecture, stress testing, software quality and professional responsibility.",
-        "Esplora il progetto": "Explore the project", "Esamina il codice": "Browse the source",
+        "Prototipo Java · progetto didattico": "Java prototype · educational project",
+        "Ricerca camere da un archivio CSV, con demo interattiva e sorgenti Java scaricabili. Un prototipo dimostrativo, non un gestionale alberghiero pronto all’uso.": "Search rooms from a CSV file, try the interactive demo and download the Java source. An educational prototype, not a production hotel management system.",
+        "Prova la demo": "Try the demo", "Scarica i sorgenti Java": "Download Java source",
+        "Il progetto": "The project", "Ricerca camere, dal CSV alla scelta": "Room search, from CSV to selection",
+        "RoomFlow legge un archivio locale, filtra le camere disponibili secondo le preferenze e aggiorna il CSV dopo la selezione.": "RoomFlow reads a local data file, filters available rooms by preferences and updates the CSV after selection.",
+        "Filtra": "Filter", "Inserisci categoria e servizi desiderati per trovare le camere corrispondenti.": "Choose a room category and services to find matching rooms.",
+        "Verifica": "Review", "Consulta i risultati e scegli una camera che risulta libera nell’archivio.": "Review the results and select a room shown as available in the file.",
+        "Aggiorna": "Update", "La prenotazione dimostrativa cambia lo stato della camera nel CSV locale.": "The demonstration booking changes the room status in the local CSV.",
+        "Limiti in breve:": "Scope:", "non gestisce date di soggiorno, tariffe, pagamenti o cancellazioni. La demo qui sotto è una simulazione browser, distinta dal programma Java.": "It does not handle stay dates, rates, payments or cancellations. The demo below runs in the browser and is separate from the Java application.",
+        "Prova interattiva": "Interactive demo", "Prova la ricerca guidata": "Try the guided search",
+        "Avvia la simulazione con il CSV di esempio, incolla il tuo archivio oppure importane uno. La demo funziona nel browser e non modifica il file originale.": "Start with the sample CSV, paste your data or import a file. The browser demo does not modify the original file.",
+        "Strumento opzionale": "Optional tool", "Crea un archivio CSV": "Create a CSV data file",
+        "Genera un archivio compatibile con il programma. La modalità locale non richiede API; i provider esterni sono facoltativi.": "Generate a data file compatible with the program. Local generation needs no API; external providers are optional.",
+        "Nota:": "Note:", "il generatore valida il formato CSV; se usi un provider esterno, browser e provider ricevono la chiave e la richiesta. Non inviare dati personali o riservati.": "The generator validates the CSV format. If you use an external provider, your browser sends it the key and request. Do not send personal or confidential data.",
+        "Per chi vuole approfondire": "For more detail",
+        "Documentazione tecnica": "Technical documentation",
+        "Flusso, architettura, codice, test e limiti del prototipo": "Workflow, architecture, source code, tests and prototype limits",
+        "Informazioni per chi visita il sito": "Visitor information",
+        "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "Review the iubenda notices and verify that they correctly describe the controller and the services used by the site.",
+        "Trasparenza": "Transparency", "Dettagli su dati, chat e cookie": "Details about data, chat and cookies",
+        "Apri per consultare le informazioni operative e le verifiche necessarie": "Open for practical information and checks",
         "01 · Il prodotto": "01 · Overview", "Una ricerca alberghiera più rapida e controllata": "A faster, more controlled room search",
         "Un prototipo Java da riga di comando progettato per consultare le disponibilità di più strutture e registrare una prenotazione aggiornando un archivio CSV.": "A Java command-line prototype for checking rooms across several hotels and recording a booking in a CSV file.",
         "Esigenza reale": "The need", "Ridurre tempi di ricerca, incoerenze e rischio di doppie prenotazioni rispetto a elenchi manuali o non strutturati.": "Reduce search time, inconsistent records and duplicate-booking risk compared with manual lists.",
@@ -1960,13 +2037,33 @@
         "il sistema verifica intestazione, sette campi, numeri interi, stati ammessi, tipologie, categorie e servizi. Se la risposta AI non è valida, viene richiesta nuovamente oppure viene ricostruito un CSV coerente localmente. Non promette risultati garantiti al 100%.": "the tool checks the header, seven fields, integers, statuses, room types, categories and services. Invalid AI output is replaced with a locally generated CSV. Results cannot be guaranteed in every environment."
       },
       es: {
-        "Gestione Albergo — Progetto OOP completo": "Gestión Hotelera — Proyecto OOP completo",
+        "RoomFlow — Ricerca camere da archivio CSV": "RoomFlow — Búsqueda de habitaciones desde CSV",
+        "Panoramica": "Resumen", "Demo": "Demostración", "Crea CSV": "Crear CSV",
+        "Dettagli tecnici": "Detalles técnicos",
         "Prodotto": "Proyecto", "Requisiti": "Requisitos", "Architettura": "Arquitectura",
         "Codice": "Código", "Simulatore": "Simulador", "Test": "Pruebas", "Qualità": "Calidad",
         "Etica": "Ética", "Pubblicazione": "Publicación", "Privacy": "Privacidad", "CSV": "CSV", "Lingua": "Idioma", "Seleziona lingua": "Seleccionar idioma",
-        "Informatica · Progressivo Esercizi 07": "Informática · Ejercicio 07",
-        "Documentazione integrale del progetto Java: requisiti, architettura OOP, stress test, qualità software, responsabilità professionale e roadmap evolutiva.": "Documentación del proyecto Java: requisitos, arquitectura OOP, pruebas de carga, calidad del software y responsabilidad profesional.",
-        "Esplora il progetto": "Ver el proyecto", "Esamina il codice": "Ver el código",
+        "Prototipo Java · progetto didattico": "Prototipo Java · proyecto educativo",
+        "Ricerca camere da un archivio CSV, con demo interattiva e sorgenti Java scaricabili. Un prototipo dimostrativo, non un gestionale alberghiero pronto all’uso.": "Busca habitaciones desde un archivo CSV, prueba la demostración interactiva y descarga el código Java. Es un prototipo educativo, no un sistema hotelero listo para producción.",
+        "Prova la demo": "Probar la demostración", "Scarica i sorgenti Java": "Descargar código Java",
+        "Il progetto": "El proyecto", "Ricerca camere, dal CSV alla scelta": "Buscar habitaciones, del CSV a la selección",
+        "RoomFlow legge un archivio locale, filtra le camere disponibili secondo le preferenze e aggiorna il CSV dopo la selezione.": "RoomFlow lee un archivo local, filtra habitaciones disponibles según las preferencias y actualiza el CSV después de la selección.",
+        "Filtra": "Filtrar", "Inserisci categoria e servizi desiderati per trovare le camere corrispondenti.": "Indica la categoría y los servicios para encontrar habitaciones que coincidan.",
+        "Verifica": "Revisar", "Consulta i risultati e scegli una camera che risulta libera nell’archivio.": "Revisa los resultados y elige una habitación que figure como disponible.",
+        "Aggiorna": "Actualizar", "La prenotazione dimostrativa cambia lo stato della camera nel CSV locale.": "La reserva de demostración cambia el estado de la habitación en el CSV local.",
+        "Limiti in breve:": "Alcance:", "non gestisce date di soggiorno, tariffe, pagamenti o cancellazioni. La demo qui sotto è una simulazione browser, distinta dal programma Java.": "No gestiona fechas de estancia, tarifas, pagos ni cancelaciones. La demostración se ejecuta en el navegador y es distinta del programa Java.",
+        "Prova interattiva": "Demostración interactiva", "Prova la ricerca guidata": "Probar la búsqueda guiada",
+        "Avvia la simulazione con il CSV di esempio, incolla il tuo archivio oppure importane uno. La demo funziona nel browser e non modifica il file originale.": "Empieza con el CSV de ejemplo, pega tus datos o importa un archivo. La demostración funciona en el navegador y no modifica el archivo original.",
+        "Strumento opzionale": "Herramienta opcional", "Crea un archivio CSV": "Crear un archivo CSV",
+        "Genera un archivio compatibile con il programma. La modalità locale non richiede API; i provider esterni sono facoltativi.": "Genera un archivo compatible con el programa. El modo local no requiere API; los proveedores externos son opcionales.",
+        "Nota:": "Nota:", "il generatore valida il formato CSV; se usi un provider esterno, browser e provider ricevono la chiave e la richiesta. Non inviare dati personali o riservati.": "El generador valida el formato CSV. Si usas un proveedor externo, el navegador envía la clave y la solicitud. No envíes datos personales ni confidenciales.",
+        "Per chi vuole approfondire": "Para profundizar",
+        "Documentazione tecnica": "Documentación técnica",
+        "Flusso, architettura, codice, test e limiti del prototipo": "Flujo, arquitectura, código, pruebas y límites del prototipo",
+        "Informazioni per chi visita il sito": "Información para visitantes",
+        "Consulta le informative pubblicate da iubenda e verifica che descrivano correttamente il titolare e i servizi effettivamente usati dal sito.": "Consulta las políticas de iubenda y verifica que describan correctamente al responsable y los servicios que usa el sitio.",
+        "Trasparenza": "Transparencia", "Dettagli su dati, chat e cookie": "Detalles sobre datos, chat y cookies",
+        "Apri per consultare le informazioni operative e le verifiche necessarie": "Abre para consultar información práctica y verificaciones",
         "01 · Il prodotto": "01 · El proyecto", "Una ricerca alberghiera più rapida e controllata": "Una búsqueda de habitaciones más rápida y controlada",
         "Perimetro d’uso": "Alcance de uso", "Limiti attuali del progetto": "Límites actuales del proyecto",
         "È un prototipo didattico da provare con dati di esempio. Pubblicare il sito non trasforma il programma in un servizio di prenotazione pronto per hotel o clienti reali.": "Es un prototipo educativo para probar con datos de ejemplo. Publicar el sitio no convierte el programa en un sistema de reservas listo para hoteles o clientes reales.",
@@ -2145,7 +2242,7 @@
     function translatePage(language) {
       const dictionary = localeText[language] || {};
       document.documentElement.lang = language;
-      document.title = dictionary["Gestione Albergo — Progetto OOP completo"] || "Gestione Albergo — Progetto OOP completo";
+      document.title = dictionary["RoomFlow — Ricerca camere da archivio CSV"] || "RoomFlow — Ricerca camere da archivio CSV";
       for (const { node, value } of originalTextNodes) {
         const key = value.trim();
         if (!key) continue;
@@ -3021,7 +3118,7 @@
       const generate = document.getElementById("generateButton");
 
       const prompt =
-        "Crea esclusivamente un CSV compatibile con il progetto Java Gestione Albergo. " +
+        "Crea esclusivamente un CSV compatibile con il progetto Java RoomFlow. " +
         "Usa la prima riga esatta: " + HEADER + ". " +
         "Crea " + hotelCount + " strutture, " + roomCount + " camere per struttura e " +
         floorCount + " piani al massimo. Il piano deve essere un intero da 1 a " + floorCount + ". " +
